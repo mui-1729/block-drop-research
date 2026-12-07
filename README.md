@@ -15,6 +15,8 @@
 - **幅5の最小高さ障壁は $M_5=7$**。消去なしで全列の空き高さ7以上なら両手番とも左必勝。有限抽象化と整礎帰納法による無限範囲の証明であり、有限高さだけの探索ではない。一般幅リセット定理から幅5・高さ11以上の空盤面では全消去上限で左必勝。
 - [証明](proofs/capped-height-barrier.md)・[実行ログ](results/capped-height-barrier.md)・[C++実装](verification/capped_height_barrier.cpp)。
 
+- **幅5・非不偏の完全分類（全高さ・全消去上限）**：高さ7以上は常にL、高さ6は消去なしN・消去ありL。高さ1〜5も完全分類した。[分類と計算機援用証明](proofs/width-five-classification.md)・[Python再現コード](verification/width_five_classification.py)。
+
 ## 研究中の候補
 
 - 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
