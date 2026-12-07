@@ -10,9 +10,14 @@
 - **一般幅リセット定理**：幅 \(w\) の消去なし高さ障壁 \(M_w\) が証明できれば、高さ \(h\ge\max(6,M_w+4)\) で全消去上限 \(r\ge0\) に拡張できる。
 - **状態レベルの周期2**：幅5・高さ3の到達可能局面Aは、残り消去回数について最小周期2を持つ。元資料の到達手順の誤記を修正し、全状態表の周期を検証コードで確認した。
 
+## 計算機援用による新定理
+
+- **幅5の最小高さ障壁は $M_5=7$**。消去なしで全列の空き高さ7以上なら両手番とも左必勝。有限抽象化と整礎帰納法による無限範囲の証明であり、有限高さだけの探索ではない。一般幅リセット定理から幅5・高さ11以上の空盤面では全消去上限で左必勝。
+- [証明](proofs/capped-height-barrier.md)・[実行ログ](results/capped-height-barrier.md)・[C++実装](verification/capped_height_barrier.cpp)。
+
 ## 研究中の候補
 
-- **幅5の高さ障壁 \(M_5=9\)**：有限範囲の全探索では整合するが、基本形の無限範囲の証明と境界族の一部補題が不足している。定理としては扱わない。
+- 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
 - 幅4高さ6〜9の全消去上限に関するオートマトン証明は、完全な遷移表の追加待ち。
 
 ## 資料
@@ -25,7 +30,7 @@
 | [proofs/width-four-barrier.md](proofs/width-four-barrier.md) | 幅4の高さ障壁 \(M_4=6\) |
 | [proofs/general-reset-theorem.md](proofs/general-reset-theorem.md) | 一般幅リセット・高さ障壁帰着定理 |
 | [proofs/period-two-5x3.md](proofs/period-two-5x3.md) | 幅5×高さ3の状態レベル周期2 |
-| [research-notes/width-five-barrier.md](research-notes/width-five-barrier.md) | 幅5の高さ障壁候補と未解決点 |
+| [research-notes/width-five-barrier.md](research-notes/width-five-barrier.md) | 幅5の旧候補・手計算戦略の研究履歴 |
 | [results/computational-results.md](results/computational-results.md) | 正方形の勝敗、周期、初手、反例の記録 |
 | [results/width-four-classification.md](results/width-four-classification.md) | 幅4の報告分類と検証範囲 |
 | [results/claimed-regions.md](results/claimed-regions.md) | 証明資料待ちの追加領域 |
@@ -35,4 +40,4 @@
 
 ## 証明と計算結果の区別
 
-解析的に証明した命題、有限範囲の独立計算、元資料に記載された未再現の報告値を区別する。幅5の \(M_5=9\) や幅4小高さの全 \(r\) 分類など、証明に不足があるものを確立済み定理として扱わない。
+解析的に証明した命題、有限範囲の独立計算、元資料に記載された未再現の報告値を区別する。幅4小高さの全 \(r\) 分類など、証明に不足があるものを確立済み定理として扱わない。
