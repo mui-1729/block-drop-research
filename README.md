@@ -22,6 +22,8 @@
 
 - **7×7の最適正方形上限は3（全有限消去上限・両先手）**。消去中はVのみで進め、右手番に渡す盤面を7マス以下・非空列4以下に抑え、消去終了後にSを最大3個使えば必勝。左から2列目または右から2列目のVが共通初手。[証明](proofs/seven-three-squares.md)・[検証コード](verification/seven_three_squares.cpp)・[実行結果](results/seven-three-squares.md)。
 
+- **7×7の消去進行と手数上界**：左先手・正の消去上限と右先手・上限2以上では毎往復で消去を進め、消去後12手以内に勝てる。右先手・上限1では空往復1以下、消去後11手以内。正方形3個以下も同時保証。[証明](proofs/seven-progress.md)・[検証](verification/seven_progress_certificate.cpp)・[ログ](results/seven-progress.md)。
+
 ## 研究中の候補
 
 - 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
