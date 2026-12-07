@@ -17,6 +17,8 @@
 
 - **幅5・非不偏の完全分類（全高さ・全消去上限）**：高さ7以上は常にL、高さ6は消去なしN・消去ありL。高さ1〜5も完全分類した。[分類と計算機援用証明](proofs/width-five-classification.md)・[Python再現コード](verification/width_five_classification.py)。
 
+- **7×7・非不偏：任意の消去上限で左必勝**。左先手の共通初手は左端の縦長。安定盤面7312個から閉包6477個を構成し、任意の残数について帰納法で保証する。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)。
+
 ## 研究中の候補
 
 - 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
