@@ -25,6 +25,8 @@
 - **7×7の消去進行と手数上界**：左先手・正の消去上限と右先手・上限2以上では毎往復で消去を進め、消去後12手以内に勝てる。右先手・上限1では空往復1以下、消去後11手以内。正方形3個以下も同時保証。[証明](proofs/seven-progress.md)・[検証](verification/seven_progress_certificate.cpp)・[ログ](results/seven-progress.md)。
 - **7×7の応手証明書を左右反転で圧縮**：決定的な証明書ベースの方針で到達する状態は2,134組・盤面形状703種類。集計値だけでは応手列を決められない反例も確認。短い人間向け規則は引き続き未解決。[分析](proofs/seven-policy-simplification.md)・[検証コード](verification/seven_policy_compression.cpp)・[実行結果](results/seven-policy-compression.md)。
 
+- **7×7の必勝形状を314種類に削減（鏡像同一視）**：1736状態・19096条件を直接再検証。正方形を最大3個に制限して全初期条件に対応する固定許可位置は最低5種類、縦長はどの列も永久禁止できない。[証明](proofs/seven-shape-reduction.md)・[検証](verification/seven_shape_certificate.cpp)・[形状データ](results/seven-314-shapes.txt)。
+
 ## 研究中の候補
 
 - 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
