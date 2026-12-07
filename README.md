@@ -17,7 +17,7 @@
 
 - **幅5・非不偏の完全分類（全高さ・全消去上限）**：高さ7以上は常にL、高さ6は消去なしN・消去ありL。高さ1〜5も完全分類した。[分類と計算機援用証明](proofs/width-five-classification.md)・[Python再現コード](verification/width_five_classification.py)。
 
-- **7×7・非不偏：任意の消去上限で左必勝**。左先手の共通初手は左端の縦長。安定盤面7312個から閉包6477個を構成し、任意の残数について帰納法で保証する。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)。
+- **7×7・非不偏：任意の消去上限で左必勝**。安定盤面7312個から閉包6477個を構成。正の消去上限なら左の13通りの初手すべてが閉包に入る。応手の約99.97%は縦長で実現できる（構成した不変集合上の統計）。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)・[応手分析](proofs/seven-square-strategy-analysis.md)。
 
 ## 研究中の候補
 
