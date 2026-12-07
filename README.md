@@ -2,24 +2,37 @@
 
 縦長・横長・正方形のブロックを交互に落とし、一定長以上の連続マスを消去する有限二人零和完全情報ゲームを研究する。盤面サイズ、共有消去上限、使用可能なブロックの非対称性と勝敗の関係を扱う。
 
-## 主結果
+## 解析的な主結果
 
-- **定理1（手計算）**：幅2、高さ $h\ge4$、消去上限 $r\ge1$ の非不偏ゲームでは、左は先手・後手のどちらでも必勝。
-- **定理2（手計算）**：任意の固定有限盤面で、消去上限に関する勝敗は最終的に周期的になる。
-- **計算結果（提供された研究記録）**：非不偏の正方形で消去上限を辺長にすると、7×7は左必勝、9×9は右必勝。奇数サイズで常に左必勝という予想は反例を持つ。
-- **未解決**：7×7と9×9の簡潔な解析的戦略、10×10の勝敗、非不偏ゲームに周期2以上が存在するか。
+- **幅2・消去あり**：高さ \(h\ge4\)、消去上限 \(r\ge1\) の非不偏ゲームでは、左は先手・後手のどちらでも必勝。
+- **幅2・消去なし**：全高さ \(h\ge1\) の空盤面分類を幅2の補足証明に整理。
+- **幅4・消去なし**：全列の残り空き高さが6以上なら、両手番とも左必勝（高さ障壁 \(M_4=6\)）。
+- **一般幅リセット定理**：幅 \(w\) の消去なし高さ障壁 \(M_w\) が証明できれば、高さ \(h\ge\max(6,M_w+4)\) で全消去上限 \(r\ge0\) に拡張できる。
+- **状態レベルの周期2**：幅5・高さ3の到達可能局面Aは、残り消去回数について最小周期2を持つ。元資料の到達手順の誤記を修正し、全状態表の周期を検証コードで確認した。
+
+## 研究中の候補
+
+- **幅5の高さ障壁 \(M_5=9\)**：有限範囲の全探索では整合するが、基本形の無限範囲の証明と境界族の一部補題が不足している。定理としては扱わない。
+- 幅4高さ6〜9の全消去上限に関するオートマトン証明は、完全な遷移表の追加待ち。
 
 ## 資料
 
 | ファイル | 内容 |
 |---|---|
-| [RULES.md](RULES.md) | ルール・記号・勝敗分類 |
-| [proofs/width-two.md](proofs/width-two.md) | 幅2の必勝戦略の構成的証明 |
-| [proofs/periodicity.md](proofs/periodicity.md) | 有限性・後退解析・最終周期性の証明 |
+| [RULES.md](RULES.md) | ゲームの定義・座標表現 |
+| [proofs/width-two.md](proofs/width-two.md) | 幅2・消去ありの必勝戦略 |
+| [proofs/width-two-no-clear.md](proofs/width-two-no-clear.md) | 幅2・消去なしの全高さ分類 |
+| [proofs/width-four-barrier.md](proofs/width-four-barrier.md) | 幅4の高さ障壁 \(M_4=6\) |
+| [proofs/general-reset-theorem.md](proofs/general-reset-theorem.md) | 一般幅リセット・高さ障壁帰着定理 |
+| [proofs/period-two-5x3.md](proofs/period-two-5x3.md) | 幅5×高さ3の状態レベル周期2 |
+| [research-notes/width-five-barrier.md](research-notes/width-five-barrier.md) | 幅5の高さ障壁候補と未解決点 |
 | [results/computational-results.md](results/computational-results.md) | 正方形の勝敗、周期、初手、反例の記録 |
-| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | 未解決問題と今後の方針 |
-| [PROVENANCE.md](PROVENANCE.md) | 出典と再現性の状況 |
+| [results/width-four-classification.md](results/width-four-classification.md) | 幅4の報告分類と検証範囲 |
+| [results/claimed-regions.md](results/claimed-regions.md) | 証明資料待ちの追加領域 |
+| [results/verification-log.md](results/verification-log.md) | 独立検証の範囲と再現方法 |
+| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | 未解決問題 |
+| [PROVENANCE.md](PROVENANCE.md) | 出典と再現性 |
 
-## 結果の区別
+## 証明と計算結果の区別
 
-解析的定理と計算による報告値を区別する。計算結果については元の探索コード・データが本リポジトリに未収録であり、独立した再計算は未実施。未確定の結果を定理として扱わない。
+解析的に証明した命題、有限範囲の独立計算、元資料に記載された未再現の報告値を区別する。幅5の \(M_5=9\) や幅4小高さの全 \(r\) 分類など、証明に不足があるものを確立済み定理として扱わない。
