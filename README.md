@@ -27,6 +27,8 @@
 
 - **7×7の必勝形状を314種類に削減（鏡像同一視）**：1736状態・19096条件を直接再検証。正方形を最大3個に制限して全初期条件に対応する固定許可位置は最低5種類、縦長はどの列も永久禁止できない。[証明](proofs/seven-shape-reduction.md)・[検証](verification/seven_shape_certificate.cpp)・[形状データ](results/seven-314-shapes.txt)。
 
+- **7×7の2往復安全性規則**：消去中の7マス制限を外すとP_2=P_3。残数4以上なら安定コンパクト盤面7312個すべてで左必勝（消去中Vのみ、終了後S最大3個）。残数7以上では着地支持列へのV等の直接応手で1〜3回消去できる。[証明](proofs/seven-two-rounds.md)・[検証](verification/seven_two_rounds.cpp)・[実行結果](results/seven-two-rounds.md)。
+
 ## 研究中の候補
 
 - 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
