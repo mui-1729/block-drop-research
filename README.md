@@ -38,7 +38,7 @@
 
 - **7×7消去なし・第2列V後の正方形必要数の下界**：右手番で左はSを1個以下しか使えないと勝てない（$F_R\ge2$）。幅5・幅4の小さな応手表と16局面の閉集合による解析的な有限戦略証明。上界 $F_R\le2$ は未証明。[証明](proofs/seven-v2-lower-bound.md)。
 
-- **7×7・第2列V後の正方形上界2：4枝を解析的に処理**：右のS(1,2)・S(2,3)・H(1,2,3)・H(2,3,4)を、幅5の $F_R=1$ 定理または保護列予備手定理に帰着。H(1,2,3)枝は54状態の有限証明書でSを1個以内と証明。残り7枝は未解決。[3枝の部分証明](proofs/seven-v2-upper-bound-partial.md)・[H(1,2,3)枝の証明](proofs/seven-v2-h123-one-square.md)・[検証コード](verification/seven_v2_h123_one_square.py)。
+- **7×7・第2列V後の正方形上界2：6枝を解析的に処理**：右のS(1,2)・S(2,3)・S(3,4)・S(4,5)・H(1,2,3)・H(2,3,4)を有限戦略・幅5定理・保護列予備手定理に帰着。S(3,4)/S(4,5)は左右反転を使う15状態C・41状態Bの証明書で処理。残り5枝は未解決。[3枝](proofs/seven-v2-upper-bound-partial.md)・[H(1,2,3)枝](proofs/seven-v2-h123-one-square.md)・[S(3,4)/S(4,5)枝](proofs/seven-v2-s34-s45-two-square.md)・[検証コード](verification/seven_v2_s34_s45_two_square.py)。
 
 - **7×7の最適正方形上限は3（全有限消去上限・両先手）**。消去中はVのみで進め、右手番に渡す盤面を7マス以下・非空列4以下に抑え、消去終了後にSを最大3個使えば必勝。左から2列目または右から2列目のVが共通初手。[証明](proofs/seven-three-squares.md)・[検証コード](verification/seven_three_squares.cpp)・[実行結果](results/seven-three-squares.md)。
 
