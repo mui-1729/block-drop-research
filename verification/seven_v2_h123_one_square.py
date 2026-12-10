@@ -185,10 +185,10 @@ def verify_base():
                 q += run // 3
                 run = 0
         has_s = any(name.startswith("S") for name in rm)
-        if not rm:
-            counts["no right move"] += 1
-        elif t > q:
+        if t > q:
             counts["t>q"] += 1
+        elif not rm:
+            counts["no right move"] += 1
         elif not has_s and t >= q:
             counts["no S and t>=q"] += 1
         else:
