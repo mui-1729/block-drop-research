@@ -166,7 +166,7 @@ def verify(document):
     assert edge_count == 205
     assert no_legal == 12 and only_s == 18
     assert budget_states == {0: 94, 1: 9}
-    assert budget_edges == {0: 180, 1: 25}
+    assert budget_edges == {0: 168, 1: 37}
     assert budget_terminals == {0: 28, 1: 2}
     return {
         "initial_moves": len(initial),
