@@ -14,5 +14,5 @@ C++17、最適化 -O3、assert有効で実行して正常終了。
 
 証明の対象・計算手順は proofs/seven-three-squares.md を参照。
 
-追加の独立した下界証明書：空盤面・右先手の $F_R\ge3$ は [empty-board-right-first-lower-bound-3.md](../proofs/empty-board-right-first-lower-bound-3.md)、空盤面・左先手の $F_L\ge2$ は [empty-board-left-first-lower-bound-2.md](../proofs/empty-board-left-first-lower-bound-2.md) を参照。これらの下界証明は全 $8^7$ 状態の後退解析を使わず、有限な応手証明書を検査する。
+追加の有限戦略証明書：[空盤面・右先手の下界 $F_R\ge3$](../proofs/empty-board-right-first-lower-bound-3.md)、[空盤面・左先手の下界 $F_L\ge2$](../proofs/empty-board-left-first-lower-bound-2.md)。左先手の上界 $F_L\le2$ は初手V(2)で第2列V後の $F_R=2$ に帰着するため、$F_L=2$ は上下界とも有限戦略で証明済み。右先手の $F_R\le3$ は現状、全 $8^7$ 状態の後退解析に依存する。
 
