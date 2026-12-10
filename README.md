@@ -34,6 +34,8 @@
 - **7×7・非不偏：任意の消去上限で左必勝**。安定盤面7312個から閉包6477個を構成。正の消去上限なら左の13通りの初手すべてが閉包に入る。応手の約99.97%は縦長で実現できる（構成した不変集合上の統計）。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)・[応手分析](proofs/seven-square-strategy-analysis.md)。
 
 
+- **7×7消去なし・第2列V後の正方形必要数の下界**：右手番で左はSを1個以下しか使えないと勝てない（$F_R\ge2$）。幅5・幅4の小さな応手表と16局面の閉集合による解析的な有限戦略証明。上界 $F_R\le2$ は未証明。[証明](proofs/seven-v2-lower-bound.md)。
+
 - **7×7の最適正方形上限は3（全有限消去上限・両先手）**。消去中はVのみで進め、右手番に渡す盤面を7マス以下・非空列4以下に抑え、消去終了後にSを最大3個使えば必勝。左から2列目または右から2列目のVが共通初手。[証明](proofs/seven-three-squares.md)・[検証コード](verification/seven_three_squares.cpp)・[実行結果](results/seven-three-squares.md)。
 
 - **7×7の消去進行と手数上界**：左先手・正の消去上限と右先手・上限2以上では毎往復で消去を進め、消去後12手以内に勝てる。右先手・上限1では空往復1以下、消去後11手以内。正方形3個以下も同時保証。[証明](proofs/seven-progress.md)・[検証](verification/seven_progress_certificate.cpp)・[ログ](results/seven-progress.md)。
