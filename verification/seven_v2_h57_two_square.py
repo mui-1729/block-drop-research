@@ -245,6 +245,7 @@ def verify():
     b_map = {x: f"B{i}" for i, x in enumerate(B, 1)}
     assert len(C) == 15 and len(N) == 3 and len(B) == 75
     assert all(canon(x) == x for x in C + N + B)
+    assert {x for x in C if x in set(B)} == {C[6], C[10], C[12], C[13]}
     assert BUDGET == {i: (2 if i in (10, 15) else 1) for i in range(1, 16)}
 
     opening = (7, 4, 7, 7, 7, 7, 7)
