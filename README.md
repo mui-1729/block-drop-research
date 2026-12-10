@@ -38,7 +38,7 @@
 
 - **7×7消去なし・第2列V後の正方形必要数の下界**：右手番で左はSを1個以下しか使えないと勝てない（$F_R\ge2$）。幅5・幅4の小さな応手表と16局面の閉集合による解析的な有限戦略証明。上界 $F_R\le2$ は未証明。[証明](proofs/seven-v2-lower-bound.md)。
 
-- **7×7・第2列V後の正方形上界2：10枝を解析的に処理**：右のS(1,2)・S(2,3)・S(3,4)・S(4,5)・S(5,6)・S(6,7)・H(1,2,3)・H(2,3,4)・H(3,4,5)・H(5,6,7)を有限戦略・幅5定理・保護列予備手定理に帰着。S(6,7)枝はC=13・N=14・B=89状態、H(5,6,7)枝はC=15・N=3・B=75状態の有限証明書で処理。残りはH(4,5,6)の1枝。[3枝](proofs/seven-v2-upper-bound-partial.md)・[H(1,2,3)枝](proofs/seven-v2-h123-one-square.md)・[S(3,4)/S(4,5)枝](proofs/seven-v2-s34-s45-two-square.md)・[H(3,4,5)枝](proofs/seven-v2-h35-two-square.md)・[S(5,6)枝](proofs/seven-v2-s56-two-square.md)・[S(6,7)枝](proofs/seven-v2-s67-two-square.md)・[H(5,6,7)枝](proofs/seven-v2-h57-two-square.md)・[S(6,7)検証コード](verification/seven_v2_s67_two_square.py)。
+- **7×7・第2列V後の正方形上界2：11枝すべてを解析的に閉じた**：右のS(1,2)〜S(6,7)とH(1,2,3)〜H(5,6,7)の11応手を、有限戦略・幅5定理・保護列予備手定理に帰着。最後のS(6,7)枝はC=13・N=14・B=89状態、H(4,5,6)枝はC=20・N=19・B=83状態の有限証明書で処理。これにより下界と合わせて、第2列V後の右手番値 $F_R=2$ が解析的に確定。[3枝](proofs/seven-v2-upper-bound-partial.md)・[H(1,2,3)枝](proofs/seven-v2-h123-one-square.md)・[S(3,4)/S(4,5)枝](proofs/seven-v2-s34-s45-two-square.md)・[H(3,4,5)枝](proofs/seven-v2-h35-two-square.md)・[S(5,6)枝](proofs/seven-v2-s56-two-square.md)・[S(6,7)枝](proofs/seven-v2-s67-two-square.md)・[H(5,6,7)枝](proofs/seven-v2-h57-two-square.md)・[H(4,5,6)枝](proofs/seven-v2-h456-two-square.md)・[検証コード](verification/seven_v2_h456_two_square.py)。
 
 - **7×7の最適正方形上限は3（全有限消去上限・両先手）**。消去中はVのみで進め、右手番に渡す盤面を7マス以下・非空列4以下に抑え、消去終了後にSを最大3個使えば必勝。左から2列目または右から2列目のVが共通初手。[証明](proofs/seven-three-squares.md)・[検証コード](verification/seven_three_squares.cpp)・[実行結果](results/seven-three-squares.md)。
 
