@@ -36,7 +36,7 @@
 - **7×7・非不偏：任意の消去上限で左必勝**。安定盤面7312個から閉包6477個を構成。正の消去上限なら左の13通りの初手すべてが閉包に入る。応手の約99.97%は縦長で実現できる（構成した不変集合上の統計）。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)・[応手分析](proofs/seven-square-strategy-analysis.md)。
 
 
-- **7×7消去なし・第2列V後の正方形必要数の下界**：右手番で左はSを1個以下しか使えないと勝てない（$F_R\ge2$）。幅5・幅4の小さな応手表と16局面の閉集合による解析的な有限戦略証明。上界 $F_R\le2$ は未証明。[証明](proofs/seven-v2-lower-bound.md)。
+- **7×7消去なし・第2列V後の正方形必要数は2**：下界 $F_R\ge2$ は幅5・幅4の応手表と16局面の閉集合で証明し、上界 $F_R\le2$ は11応手すべての有限戦略証明書で閉じた。したがって $F_R(7,4,7,7,7,7,7)=2$。[下界](proofs/seven-v2-lower-bound.md)・[上界の11枝](research-notes/no-clear-2-3-2-analytic.md)。
 
 - **7×7・第2列V後の正方形上界2：11枝すべてを解析的に閉じた**：右のS(1,2)〜S(6,7)とH(1,2,3)〜H(5,6,7)の11応手を、有限戦略・幅5定理・保護列予備手定理に帰着。最後のS(6,7)枝はC=13・N=14・B=89状態、H(4,5,6)枝はC=20・N=19・B=83状態の有限証明書で処理。これにより下界と合わせて、第2列V後の右手番値 $F_R=2$ が解析的に確定。[3枝](proofs/seven-v2-upper-bound-partial.md)・[H(1,2,3)枝](proofs/seven-v2-h123-one-square.md)・[S(3,4)/S(4,5)枝](proofs/seven-v2-s34-s45-two-square.md)・[H(3,4,5)枝](proofs/seven-v2-h35-two-square.md)・[S(5,6)枝](proofs/seven-v2-s56-two-square.md)・[S(6,7)枝](proofs/seven-v2-s67-two-square.md)・[H(5,6,7)枝](proofs/seven-v2-h57-two-square.md)・[H(4,5,6)枝](proofs/seven-v2-h456-two-square.md)・[検証コード](verification/seven_v2_h456_two_square.py)。
 
@@ -58,7 +58,7 @@
 ## 研究中の候補
 
 - **7列の保護列・一正方形定理**：右が触れない高さ6以上の列があれば、左は両手番でSを高々1回使えば勝てる。コアの正の列幅合計が5以下になることと、長さ5以下のH区間の交差性による解析的証明。[証明](proofs/protected-column-one-square.md)。
-- 7×7消去なし終盤の $2,3,2$ を解析的に証明する試み：保護列・予備手定理で処理できる局所応手を整理したが、11応手全体と必要S数の下界は未解決。[研究ノート](research-notes/no-clear-2-3-2-analytic.md)。
+- 7×7消去なし終盤の $2,3,2$ のうち、第2列V後の右手番値 $F_R=2$ は上下界を解析的に証明済み。空盤面・左手番の $F_L=2$ と右手番の $F_R=3$ を、全初手を少数の構造ケースへまとめて純解析的に証明する問題は未解決。[研究ノート](research-notes/no-clear-2-3-2-analytic.md)。
 - 幅5の高さ障壁7について、今回の有限応手証明書よりさらに短い人間向け手計算戦略を探す。
 - 幅4高さ6〜9の全消去上限に関するオートマトン証明は、完全な遷移表の追加待ち。
 
