@@ -198,6 +198,13 @@ def verify_base():
 
 
 def verify():
+    # Verify the branch entrance: Right H(1,2,3), then Left V(3), reaches X0.
+    opening = (7, 4, 7, 7, 7, 7, 7)
+    opening_right = legal_moves(opening, "R")
+    assert "H1-3" in opening_right
+    after_left = apply_move(opening_right["H1-3"], "V3-3")
+    assert after_left == X0
+
     m_map, n_map, b_map = maps()
     assert len(M) == 6 and len(N) == 12 and len(B) == 35
     assert all(canon(x) == x for x in [X0] + M + N + B)
