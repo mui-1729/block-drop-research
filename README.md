@@ -29,6 +29,8 @@
 - **幅5の最小高さ障壁は $M_5=7$**。消去なしで全列の空き高さ7以上なら両手番とも左必勝。有限抽象化と整礎帰納法による無限範囲の証明であり、有限高さだけの探索ではない。一般幅リセット定理から幅5・高さ11以上の空盤面では全消去上限で左必勝。
 - [証明](proofs/capped-height-barrier.md)・[実行ログ](results/capped-height-barrier.md)・[C++実装](verification/capped_height_barrier.cpp)。
 
+- **幅5・高さ7・消去なしの右先手値は1**：C=17・D=11・B=42状態の応手証明書で上界、13状態の右必勝閉集合で下界を証明。全8^5状態の後退解析を証明には使用しない。[証明](proofs/width-five-h7-one-square.md)・[検証コード](verification/width_five_h7_one_square.py)。
+
 - **幅5・非不偏の完全分類（全高さ・全消去上限）**：高さ7以上は常にL、高さ6は消去なしN・消去ありL。高さ1〜5も完全分類した。[分類と計算機援用証明](proofs/width-five-classification.md)・[Python再現コード](verification/width_five_classification.py)。
 
 - **7×7・非不偏：任意の消去上限で左必勝**。安定盤面7312個から閉包6477個を構成。正の消去上限なら左の13通りの初手すべてが閉包に入る。応手の約99.97%は縦長で実現できる（構成した不変集合上の統計）。[証明](proofs/seven-square-all-budgets.md)・[C++検証](verification/seven_square_certificate.cpp)・[応手分析](proofs/seven-square-strategy-analysis.md)。
@@ -55,7 +57,7 @@
 
 - **7列の保護列・一正方形定理**：右が触れない高さ6以上の列があれば、左は両手番でSを高々1回使えば勝てる。コアの正の列幅合計が5以下になることと、長さ5以下のH区間の交差性による解析的証明。[証明](proofs/protected-column-one-square.md)。
 - 7×7消去なし終盤の $2,3,2$ を解析的に証明する試み：保護列・予備手定理で処理できる局所応手を整理したが、11応手全体と必要S数の下界は未解決。[研究ノート](research-notes/no-clear-2-3-2-analytic.md)。
-- 幅5の高さ障壁7について、計算機に頼らない短い手計算証明を探す。
+- 幅5の高さ障壁7について、今回の有限応手証明書よりさらに短い人間向け手計算戦略を探す。
 - 幅4高さ6〜9の全消去上限に関するオートマトン証明は、完全な遷移表の追加待ち。
 
 ## 資料
