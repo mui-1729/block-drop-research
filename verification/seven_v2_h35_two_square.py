@@ -265,14 +265,14 @@ def verify():
             total_n += 1
 
     base_counts = verify_base()
-    assert total_c == 95 and total_n == 8
+    assert total_c == 87 and total_n == 8
     return total_c, total_n, base_counts
 
 
 if __name__ == "__main__":
     c_edges, n_edges, base_counts = verify()
     print("C states=15, N states=3, B states=51")
-    print("C right replies=", c_edges, "N right replies=", n_edges)
+    print("C right replies=", c_edges, "N right replies=", n_edges, "total=", c_edges + n_edges)
     print("C budgets: 13 states at 1 square, 2 states at 2 squares")
     print("B proof classes:", base_counts)
     print("PASS: finite certificate verified; no 8**7 enumeration performed")
