@@ -110,7 +110,7 @@ def verify(document):
                 terminal_only_s += 1
                 assert budget == 0
                 assert all(name.startswith("S") for name in all_left)
-                assert entry["terminal"] == "終端：合法手はすべてS（残予算0）"
+                assert entry["terminal"] == "終端：合法手はSのみ（残予算0）"
             continue
 
         listed_left = [left for left, _, _ in entry["moves"]]
