@@ -1,0 +1,3 @@
+2026-12-12. Executed the verify() function in JavaScript; saved standalone Node command: node verification/verify_shared_budget_u_components.js
+{"values":66,"ups":21,"monoid":18491,"distinguish":361,"rawStates":266,"forms":322}
+All assertions passed. Finite checks are not the proof.
