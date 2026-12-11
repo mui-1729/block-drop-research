@@ -1,0 +1,10 @@
+$ python verification/verify_two_response_product.py
+t=1: sums=84 comparisons=3570 star=3570 outcomes={'=': 84, '<': 1226, '?': 2260}
+t=2: sums=35 comparisons=630 star=630 outcomes={'=': 35, '<': 249, '?': 346}
+t=1/2: sums=35 comparisons=630 star=630 outcomes={'=': 35, '<': 249, '?': 346}
+original width-two equality: 183
+original width-three and star equalities: 3
+original mixed cancellation outcomes: 2
+all assertions passed
+
+Total: 9848 checks, 0 mismatches.
