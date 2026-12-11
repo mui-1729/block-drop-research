@@ -1,3 +1,5 @@
+> **2026-12-11 6×6非不偏・全有限rの空盤面分類**：r=0はN、r≥1はR。到達可能22,236状態・173,812遷移を構成し、1手最大2消去、全状態ベクトルW5=W6=W7=0、右手番終端なしから無限尾部を固定点で閉じた。4×4・5×5と同じ有限状態消去予算帰納法に適合。[証明](proofs/square-six-nonimpartial-classification.md)・[検証器](verification/width_six_square_nonimpartial.py)・[実行ログ](results/square-six-nonimpartial-verification.txt)。
+
 > **2026-12-11** 端列1の対称族 W_n=F_R(1,n,n,n) を解析的に確定：n≡1,2 (mod 4) または n=3 は∞、それ以外は floor((n+1)/4)。幅3の合同族A_k (k≥1), B_k (k≥0) も端列1へ拡張。JavaScript独立再帰で789族局面と40対称局面を照合し不一致0。Python再現コードは追加済みだが未実行。一般の端列1およびB/C補助族は未解決。[証明](proofs/width-four-end-one-congruence.md)。
 
 > **2026-12-11 5×4非不偏・r≥8の右必勝戦略**：右手番750高さベクトルのうち743が右必勝、7が左必勝。右は原則H2、18例外だけH1/H3等に変える高さ規則で不変集合を維持。高残数1,149盤面、低残数境界1,450状態、有限閉包は右5,668・左2,089状態。空盤面の全r≥8で右必勝を構成的に証明。[研究ノート](research-notes/2026-12-11-width-five-by-four-positive-clear.md)・[検証器](verification/width_five_by_four_nonimpartial_hybrid.py)。
