@@ -6,7 +6,7 @@
 
 > **2026-12-11 5×5正の消去上限の解析的帰着**：左先手の中央V3と両先手の初手応手表により、5×5非不偏ゲームを11残余形へ帰着。残数0〜8の有限戦略閉包は296右手番状態・1,267左応手で検証。これは初期帰着と有限証明書であり、残余核を少数の一般補題に圧縮する純解析的証明は未完成。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証コード](verification/width_five_h5_strategy_reduction.py)。
 
-> **2026-12-11 4×4全r分類を完全証明**：非不偏はL（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏はN（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91安定状態の固定Boolean帰納式をゲーム規則から独立生成し、r=0,1の基底値も占有マスクから再計算。全掲載ベクトル一致と無限尾部の帰納閉包を検証。[完全証明](proofs/square-four-full-r-classification.md)・[規則由来検証器](verification/verify_square_four_rule_derived_recurrence.py)。
+> **2026-12-11 4×4全r分類を完全証明**：非不偏はL（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏はN（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91安定状態の固定Boolean帰納式をゲーム規則から独立生成し、r=0,1の基底値も規則から独立再計算（r=0は高さベクトル、r=1は占有マスク）。全掲載ベクトル一致と無限尾部の帰納閉包を検証。[完全証明](proofs/square-four-full-r-classification.md)・[規則由来検証器](verification/verify_square_four_rule_derived_recurrence.py)。
 
 > **2026-12-11 幅5の解析的証明**：5×3非不偏は全有限rでL（消去残数の帰納法）、5×3不偏はr=0でN、5×5非不偏はr=0でR（13種類の局所応手と強い帰納法）。正のrの5×5の純解析証明は未完成。[証明](proofs/width-five-rectangles-analytic.md)。
 
