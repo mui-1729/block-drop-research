@@ -306,6 +306,16 @@ def main():
     assert len(by_height) == 750
     assert len(right_winning_heights) == 743
     assert len(left_winning_heights) == 7
+    assert len(right_winning_heights) + len(left_winning_heights) == len(by_height)
+
+    # The opening move H2 is available after either player starts.
+    assert heights(0) in right_winning_heights
+    assert right_height_move(heights(0)) == ("H", 2)
+    for _, _, opening_seq in moves(0, 0):
+        opening_board, opening_rem = play(opening_seq, 14)
+        assert opening_rem == 14
+        assert heights(opening_board) in right_winning_heights
+        assert right_height_move(heights(opening_board)) == ("H", 2)
 
     # The height-only Right move is common to all board masks with a given
     # right-winning height vector, and is winning for r=10,11,12,13.
@@ -363,9 +373,16 @@ def main():
             assert rem == r
             low_seeds.add((board, 1, rem))
 
+    assert len(high_right_boards) == 1149
+    assert len(high_left_boards) == 917
+    assert len(boundary) == 1450
+    assert len(low_seeds) == 20
+
     right_states, left_states, right_policy = synthesize_right_policy(
         tables, low_seeds | boundary
     )
+    assert len(right_states) == 5668
+    assert len(left_states) == 2089
     verify_right_policy(tables, right_states, left_states, right_policy)
 
     print("stable board-turn states:", len(states))
