@@ -62,6 +62,8 @@
 - [E/Q/Pの厳密値代数](proofs/shared-budget-eq-exact-algebra.md)：Uなしの全混合で全rの厳密値、正残数の値一定性、繰り上がり付き合成と厳密値文脈における最小性。[検算](verification/verify_shared_budget_eq_values.js)・[実行ログ](results/shared-budget-eq-values.txt)。
 - [Q型個数の閾値合同](proofs/shared-budget-q-threshold-congruence.md)：Uを含む混合で旧Q二個打消しの厳密反例、q>=rの偶奇合同とr+2ラベルによるQ成分圧縮。永久隔離モデル。仕切りなし正方形への一般化は未証明。
 
+- [単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)：仕切りなし任意幅高さ、単調二層写像の比較可能性による周期閉包・部分上下包囲・反鎖周期上界。有限比較文脈も含む。4×4/5×5は有限比較例（C）。[検算](verification/check_monotone_tail_examples.js)・[ログ](results/monotone-tail-examples.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅3で実現される無限小の無限階層と辞書式合成](proofs/width-three-infinitesimal-hierarchy.md)。** P_k={0|{0|-k}} の任意の有限整数係数和は最小非零添字の係数符号で評価可能。k<lでは任意nについてnP_l<P_k、より一般に下位ラダーの任意有限和もP_k未満。幅3(6,1,3k+1)=-P_k、幅2(5,10)と幅3(1,1,1)の和=P_1。数値部0に制限しても文脈同値類は無限。406実行照合、不一致0。
