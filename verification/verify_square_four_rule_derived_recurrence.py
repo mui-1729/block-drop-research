@@ -3,7 +3,7 @@
 
 Unlike the exploratory full-position solver, this program derives the recurrence
 formulas directly from the legal move rules.  It then recomputes the r=0,1
-base layers from occupancy masks, evaluates the generated recurrences, and
+base layers from height-vector and occupancy-mask recursions, evaluates the generated recurrences, and
 checks the published finite vectors and periodicity identities.
 
 Only Python's standard library is used.
@@ -461,7 +461,7 @@ def main():
     assert impartial_classes[18] != impartial_classes[29]  # excludes period 11
 
     print("PASS: 91 compact stable states; both turn modes.")
-    print("PASS: U0,U1,P0,P1 independently recomputed from occupancy masks.")
+    print("PASS: U0,P0 recomputed by no-clear height recursion; U1,P1 recomputed by occupancy-mask recursion.")
     print("PASS: rule-derived formulas reproduce all published U00..U16 and P00..P62 vectors.")
     print("PASS: non-impartial classification: L (r=0..3), P (r=4..7), R (r>=8).")
     print("PASS: impartial classification: N (r=0..5), P (r=6..28), period 33 from r>=14.")
