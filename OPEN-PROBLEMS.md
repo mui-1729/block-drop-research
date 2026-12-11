@@ -27,6 +27,8 @@
 
 ## P2：共有消去予算を含む合成理論
 
+**追加成果（A）**：[活性列・穴和集合の統合商](proofs/shared-clear-active-hole-union-quotient.md)。mainの穴和集合商と research/shared-clear-conway-enclosures の活性窓合同を統合し、両方より粗い厳密文脈合同を得た。次は初回消去境界の値を変数とする比較・優越規則を幾何学的に簡約し、値の評価と必勝手抽出に結び付ける。ブランチ全体の統合・査読は別途行う。
+
 **追加成果（A）**：[穴和集合による厳密局面商](proofs/shared-clear-hole-union-quotient.md)で消去なしの着手も含む厳密評価・物理連結合同を構築。[Conway値の有限比較周期定理](proofs/shared-clear-conway-comparison-periodicity.md)で有限比較文脈の周期性、標準形birthday有界性との同値を証明。次は局面商をさらに粗くする優越・可逆手・資源依存の比較規則、正方形の標準形birthdayの有界性/非有界性を研究する。効率的な任意局面の勝敗公式は未解決。
 
 **達成済み（A）**：[共有消去残数の境界付き評価代数](proofs/shared-clear-boundary-algebra.md)。1イベント境界結合の厳密なモノイド、最大15列差分による正残数後続生成、全r単独値が物理連結で不十分な実到達反例、永久分離幅1区画の共有資源付き整数値公式。
