@@ -1,0 +1,5 @@
+Actual Python execution output:
+realization equalities: 41
+hierarchy single-level sum checks: 240
+signed lexicographic checks: 125
+All assertions passed. 406 checks, 0 mismatches.
