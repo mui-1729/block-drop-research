@@ -1,6 +1,6 @@
 > **2026-12-11 4×4全r分類証明書は監査中**：91状態の固定Boolean式とベクトルを記載した候補ファイルはあるが、各式の合法手木からの導出とr=0,1基底値の独立検証が未完了。従って非不偏r≥4、不偏r≥3の全r分類は未確定。詳細：[監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
 
-> **正方形盤面の完全分類**：3×3は両ルール・全rを解析的に証明済み。4×4は両ルール・全rの勝敗分類を有限状態Boolean帰納法で証明済み。個別のrを順に証明する作業は完了し、次の課題は91状態の式表を少数の戦略不変量へ圧縮すること。[4×4完全分類](proofs/square-four-complete-classification-certificate.md)・[構造定理](proofs/square-four-positive-budget-structure.md)。
+> **正方形盤面の証明状況**：3×3は両ルール・全rを解析的に証明済み。4×4はr=0,1,2を両ルールで証明済み、r=3は非不偏のみ証明済み。4×4全rの有限状態証明書は監査中であり、まだ証明済み範囲に含めない。[証明進捗](proofs/square-board-3x3-4x4.md)。
 
 > **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
 
