@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [穴和集合による厳密局面商](proofs/shared-clear-hole-union-quotient.md)
+- [Conway値の有限比較周期定理](proofs/shared-clear-conway-comparison-periodicity.md)
+
 - [shared-clear-boundary-algebra.md](proofs/shared-clear-boundary-algebra.md) — 正残数の境界消去モノイド・局所差分・共有資源合成
 - [verify_shared_clear_boundary_algebra.py](verification/verify_shared_clear_boundary_algebra.py)
 - [shared-clear-boundary-algebra.txt](results/shared-clear-boundary-algebra.txt)
