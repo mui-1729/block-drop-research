@@ -71,6 +71,10 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-two-universal-infinitesimal.md](proofs/width-two-universal-infinitesimal.md)
+- [verify_width_two_infinitesimal.py](verification/verify_width_two_infinitesimal.py)
+- [width-two-infinitesimal.txt](results/width-two-infinitesimal.txt)
+
 - [width-two-minimum-six-eight-exact.md](proofs/width-two-minimum-six-eight-exact.md)
 - [verify_width_two_minimum_six_eight.py](verification/verify_width_two_minimum_six_eight.py)
 - [width-two-minimum-six-eight.txt](results/width-two-minimum-six-eight.txt)
