@@ -69,6 +69,10 @@
 - [弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)：非消去V/Sは弱支持列数を減らし、Hは高々2増やす。任意出口値でH不能成分の局所深さは幅+1以下。22,729最大長条件照合。
 - [高さ14以上の幅2全コンパクト型の整数比較](proofs/shared-clear-width-two-tall-infinitesimals.md)：全r・h>=14の十一型は1+無限小。正残数の1との厳密比較を少数例外まで完全分類。通常独立和の限定評価。3,267比較、26,136包囲条件照合。[実行ログ](results/shared-clear-first-event-research-xv-xviii.txt)。
 
+- [占有数7打切り合同](proofs/shared-clear-saturated-count-congruence.md)：r>=2の安定盤面の厳密占有数打切り商（既存セル損失<=3、Dの4打切り不変性）。安定連結合同、r=1への反例、算術上の閾値の鋭さ。97,989合法手照合。
+- [一般消去出口のラベル付きゲーム積](proofs/shared-clear-labelled-exit-product.md)：相互作用成分の現在占有数・出口ラベルの可換結合積。任意の共有残数・継続値への厳密評価と文脈優越。520形式比較。
+- [任意n>=7の正方形における着手除去族](proofs/shared-clear-square-local-dominance-family.md)：原ゲームの任意n>=7の安定入力族で全r>=2の右S1除去。空からの到達は未証明。54盤面照合。[実行ログ](results/shared-clear-exit-research-xix-xxi.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[階層別積部分順序による数・スター応答ラダーの完全合成](proofs/multilevel-two-response-product-order.md)。** 全正二進有理数t、両色b=0,1、全添字jのラダーの任意符号付き有限和を、最小非零レベルの2色辞書式積部分順序で厳密比較。符号衝突も下位の任意有限和・差では解消しない。数値部・スター偶奇を含む完全な係数不変量。射影補題との同時帰納が核心。40750条件を実行照合、不一致0。t=0、別の摂動応答、任意連結盤面は別問題。
