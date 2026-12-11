@@ -42,6 +42,10 @@
 
 ## 共通構造・周期・長方形
 
+- [shared-clear-boundary-algebra.md](proofs/shared-clear-boundary-algebra.md) — 正残数の境界消去モノイド・局所差分・共有資源合成
+- [verify_shared_clear_boundary_algebra.py](verification/verify_shared_clear_boundary_algebra.py)
+- [shared-clear-boundary-algebra.txt](results/shared-clear-boundary-algebra.txt)
+
 - [finite-clear-budget-recurrence.md](proofs/finite-clear-budget-recurrence.md)
 - [general-compact-clear-structure.md](proofs/general-compact-clear-structure.md)
 - [general-reset-theorem.md](proofs/general-reset-theorem.md)
