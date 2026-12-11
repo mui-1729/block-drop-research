@@ -1,0 +1,3 @@
+2026-12-12. Executed verify() in JavaScript; standalone command: node verification/verify_shared_budget_eq_values.js
+{"algebra":819,"cells":175,"forms":10290,"abstractStates":1498,"cellStates":1005}
+All assertions passed; finite sanity checks only.
