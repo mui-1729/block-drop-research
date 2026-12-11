@@ -154,4 +154,7 @@ C_n^{(j)}\ge G_{n-3},
 
 ## 端列1の対称項の解決
 
-端列1の対称族 W_n=F_R(1,n,n,n) を解析的に確定：n≡1,2 (mod 4) または n=3 は∞、それ以外は floor((n+1)/4)。幅3の合同族A_k (k≥1), B_k (k≥0) も端列1へ拡張。JavaScript独立再帰で789族局面と40対称局面を照合し不一致0。Python再現コードは追加済みだが未実行。一般の端列1およびB/C補助族は未解決。[証明](../proofs/width-four-end-one-congruence.md)。
+端列1の対称族 W_n=F_R(1,n,n,n) を解析的に確定：n≡1,2 (mod 4) または n=3 は∞、それ以外は floor((n+1)/4)。幅3の合同族A_k (k≥1), B_k (k≥0) も端列1へ拡張。JavaScript独立再帰で789族局面と40対称局面を照合し不一致0。Python再現コードは追加済みだが未実行。端列1の一般分類は同証明の末節で解決済み。B/C補助族は未解決。[証明](../proofs/width-four-end-one-congruence.md)。
+
+
+> **幅4周期4の解析的下界（2026-12-11）**：G_n>=2 (n>=6, n≡2 mod4)、G_n>=3 (n>=9, n≡1 mod4)。従って右手番 A_n は n>=10, n≡2 mod4 で必要S>=3。全合法左初手と帰納法による証明。JavaScript独立再帰で高さ100まで70条件を照合、不一致0。Python再現コードは追加済み・未実行。上界は未証明。 [証明](../proofs/width-four-period-four-lower-bound.md)。
