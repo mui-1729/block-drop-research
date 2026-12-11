@@ -43,6 +43,9 @@
 - 永久分離幅1区画・高さ6以上の共有予算サブモデル：整数値Q+2r−δ（r≥1）、合成(加算,min)。元の障壁なし正方形の一般ゲーム値公式ではない。
 - [検算コード](verification/verify_shared_clear_boundary_algebra.py)・[実行ログ](results/shared-clear-boundary-algebra.txt)：反例の到達/終端枝、2,400組の三分割、36,847合法着手を確認。一般証明は解析的。
 
+- [穴和集合による厳密局面商](proofs/shared-clear-hole-union-quotient.md)：全合法着手と外部詰めを保存する集合式、全rでのConway値一致、端3列の追加による物理連結合同。6×6実到達例、幅7以上で指数的同値類を構成。三分割1200組・着手残数30,897件を実行検算。
+- [Conway値の有限比較周期定理](proofs/shared-clear-conway-comparison-periodicity.md)：有限個の任意短いConway比較文脈で一様な最終周期性。固定盤面の全r値列が最終周期的であることと標準形birthdayの一様有界性は同値。一般証明は解析的、具体的な標準形の上界は未解決。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅2・最小空き高さ5の厳密値](proofs/width-two-minimum-five-exact.md)。** G(5,M)=D_floor((M-4)/3)、D_0=0、D_(j+1)={D_j|{1|0}}。D_1=1、j>=2は厳密増加する1+正無限小。二進有理数値とこの族の独立和の勝敗を数値部と無限小の有無で判定できる。296局面・98順序・364上界の独立検算、不一致0。
