@@ -167,3 +167,8 @@ GitHub Actionsによる再実行： [verify-square-six](https://github.com/mui-1
 [解析的消去強制定理](square-six-analytic-clear-forcing.md)
 
 この補題は、消去までの手数を制限するが、消去後の手番・盤面形状を右必勝の不変集合に入れることまでは示していない。したがって、6×6空盤面の全 \(r\ge1\) の純解析的勝敗証明は依然として未完成である。
+
+
+## 9. 解析的補題の追加
+
+[任意幅の共通定理](general-compact-clear-structure.md) で最大2消去を全状態列挙なしに証明し、6×6の安定コンパクト盤面は2152個、反転1090類、両手番2180成分の消去境界表現へ帰着することを示した。[消去なしの構成的証明](square-six-no-clear-constructive.md) で空盤面r=0のNも全状態後退計算を前提とせず証明。正のrの右必勝性の解析的証明は残る。
