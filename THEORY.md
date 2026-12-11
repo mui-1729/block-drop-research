@@ -153,3 +153,8 @@ gの局所公式、仕切りによるxor、消去予算の有限転送・合同�
 ## 幅2・最小空き高さ6〜8：構造型の再利用
 
 [幅2・最小空き高さ6〜8の厳密値](proofs/width-two-minimum-six-eight-exact.md)で最小6のE型、最小7のU/T型、最小8の整数加算1+U型を証明。最小高さ0〜8を定数個の整数演算によって構造型とパラメータへ写せる。可逆手除去は任意の独立ゲームとの和で等式を保存する。任意の構造型の和の高速比較は未完成。
+
+
+## 消去なし：内部低列の境界包囲と最終周期（A）
+
+[内部低列境界と中央周期3](proofs/interior-ones-cut-and-period.md)：境界左右各2列が高さ0/1なら G(C)+G(D)-1≤G(CD)≤G(C)+G(D)。k区間の誤差は高々k-1。中央の1列区間について M=floor((sum A+sum B)/3), s>=max(9,3(M+1)) なら G(A1^(s+3)B)=G(A1^sB)-1。末端周期とNumber Translation Theoremによる解析的証明。s=2,3の反例を確認。検算器 verification/verify_interior_ones_cut_and_period.py で境界1296組、周期432組、反例2組を実行照合。最小閾値および空正方形一般は未解決。
