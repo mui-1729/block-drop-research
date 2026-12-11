@@ -42,6 +42,8 @@
 
 ## 共通構造・周期・長方形
 
+- [残数差付き一様比較証明](proofs/shared-clear-shifted-comparison-certificates.md)
+
 - [一様整数包囲と消去境界のConway優越](proofs/shared-clear-uniform-bounds-and-exit-dominance.md)
 
 - [活性列・穴和集合の統合商](proofs/shared-clear-active-hole-union-quotient.md)
