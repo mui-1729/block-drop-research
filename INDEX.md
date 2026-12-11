@@ -42,6 +42,13 @@
 
 ## 共通構造・周期・長方形
 
+- [異種2×4区画の全勝敗](proofs/shared-budget-mixed-height-four-outcomes.md)
+- [異種2×4の最小勝敗モノイド](proofs/shared-budget-mixed-height-four-minimal-monoid.md)
+- [E/Q/Pの厳密値代数](proofs/shared-budget-eq-exact-algebra.md)
+- [Q型個数の閾値合同](proofs/shared-budget-q-threshold-congruence.md)
+- [混合勝敗・商の検算](verification/verify_shared_budget_mixed_height_four.js)・[ログ](results/shared-budget-mixed-height-four.txt)
+- [E/Q厳密値の検算](verification/verify_shared_budget_eq_values.js)・[ログ](results/shared-budget-eq-values.txt)
+
 - [共有予算U型区画群の厳密値・最小勝敗モノイド](proofs/shared-budget-u-component-monoid.md)
 - [共有予算U型の検算](verification/verify_shared_budget_u_components.js)・[実行ログ](results/shared-budget-u-components.txt)
 
