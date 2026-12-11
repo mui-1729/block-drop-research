@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)
+- [単調尾部の有限比較例](verification/check_monotone_tail_examples.js)・[ログ](results/monotone-tail-examples.txt)
+
 - [異種2×4区画の全勝敗](proofs/shared-budget-mixed-height-four-outcomes.md)
 - [異種2×4の最小勝敗モノイド](proofs/shared-budget-mixed-height-four-minimal-monoid.md)
 - [E/Q/Pの厳密値代数](proofs/shared-budget-eq-exact-algebra.md)
