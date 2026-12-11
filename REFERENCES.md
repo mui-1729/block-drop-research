@@ -87,3 +87,8 @@ MIT Hardness Group, Josh Brunner, Erik D. Demaine, Della Hendrickson, and Jeffer
 ### 新規性に関する留保
 
 現時点で確認した上記文献の範囲では、本研究のルール全体（左右で異なる使用ブロック、重力落下、縦横4連以上の消去、共有された有限消去上限、通常プレイの2人対戦）と一致する文献は確認できていない。ただし、これは網羅的な先行研究調査を完了したという意味ではない。今後、引用文献・被引用文献・関連する学位論文や未公開プレプリントも追跡し、新規性の主張は慎重に行う。
+
+## 6. 局面の文脈同値と商モノイド（評価代数の方法論）
+
+- Aaron N. Siegel, “The Structure and Classification of Misère Quotients,” *Games of No Chance 4*. [出版社](https://www.cambridge.org/core/books/abs/games-of-no-chance-4/structure-and-classification-of-misere-quotients/E998F478A5C5C7E3F99A209D48D3C511)。
+- 文脈中の勝敗で局面を同値類にまとめ、独立和を可換モノイドで表す研究。今回の[5元評価代数](proofs/width-two-evaluation-monoid.md)と方法論的に近い。ただし先行文献は主に不偏misèreプレイ（最後の着手者が負け）、本研究は非不偏normalプレイであり、misère商をそのまま適用したわけではない。一般的な商構成自体の新規性は主張しない。本ゲームの具体的な5元公式とその証明が今回の成果。文脈の範囲拡張と既存研究の詳細調査は継続課題。
