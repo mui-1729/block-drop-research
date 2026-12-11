@@ -1,0 +1,3 @@
+2026-12-11. Python 3 local execution of verification/verify_width_two_height_six_values.py
+PASS: 1799 exact equality/order tests, r=0..20, F_0..F_40; 171 raw forms
+Finite sanity check only. The all-r proof is analytic.
