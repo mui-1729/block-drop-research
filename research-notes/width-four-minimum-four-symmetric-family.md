@@ -158,3 +158,6 @@ C_n^{(j)}\ge G_{n-3},
 
 
 > **幅4周期4の解析的下界（2026-12-11）**：G_n>=2 (n>=6, n≡2 mod4)、G_n>=3 (n>=9, n≡1 mod4)。従って右手番 A_n は n>=10, n≡2 mod4 で必要S>=3。全合法左初手と帰納法による証明。JavaScript独立再帰で高さ100まで70条件を照合、不一致0。Python再現コードは追加済み・未実行。上界は未証明。 [証明](../proofs/width-four-period-four-lower-bound.md)。
+
+
+> **2026-12-11 幅4中央対の監査修正**：中央(4,4)対のH枝で最小高さ3の幅2区間をSだけで処理する旧説明は誤り。孤立した高さ3列のVを予備手に使う直接応手に訂正し、必要S=1の結論は維持。JavaScriptで高さ4〜40の2,738枝を照合し不一致0。Python再現コード追加（未実行）。[修正証明](https://github.com/mui-1729/block-drop-research/blob/main/proofs/width-four-minimum-four-shared-pair.md)。周期4の上界は未解決。
