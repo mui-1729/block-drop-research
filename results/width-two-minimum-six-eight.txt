@@ -1,0 +1,7 @@
+$ python verification/verify_width_two_minimum_six_eight.py
+m6=295 m7=294 positions, all match
+79 strict comparisons, 312 infinitesimal bounds
+m8=293 positions, all match
+
+Total: 882 position equalities, 79 strict comparisons, 312 infinitesimal bounds; 0 mismatches.
+Previous minimum-five checks also rerun independently: 296 positions, 98 strict steps, 364 infinitesimal bounds, 0 mismatches.
