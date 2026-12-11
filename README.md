@@ -16,7 +16,7 @@
 | [REFERENCES.md](REFERENCES.md) | 既存研究・参考文献 |
 | [PROVENANCE.md](PROVENANCE.md) | 原資料・再現性 |
 
-正残数の評価理論では、[共有消去残数の境界付き評価代数](proofs/shared-clear-boundary-algebra.md)を証明済み（消去遷移の合成・限定資源和の公式）。任意局面の完全な勝敗評価代数は引き続き研究中。
+正残数の評価理論では、[共有消去残数の境界付き評価代数](proofs/shared-clear-boundary-algebra.md)を証明済み（消去遷移の合成・限定資源和の公式）。さらに[初回消去の幅ランク](proofs/shared-clear-absorbing-width-rank.md)と[相互作用グラフによる条件付き合成](proofs/shared-clear-interaction-graph-absorption-sum.md)を証明。任意局面の完全な勝敗評価代数は引き続き研究中。
 
 ## 現在の空盤面の主結果
 
