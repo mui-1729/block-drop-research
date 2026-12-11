@@ -1,0 +1,4 @@
+Actual Python execution output:
+c comparisons: 210
+b comparisons: 210
+All assertions passed. 420 conditions, 0 mismatches.
