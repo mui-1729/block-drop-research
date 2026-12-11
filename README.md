@@ -1,5 +1,8 @@
 > **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1を両ルールで証明し、r=2の非不偏Lも解析的に証明。4×4非不偏r≥3・不偏r≥2は未証明。次は4×4不偏r=2と非不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)。
 
+> **2026-12-11 幅4の追加結果**：中央2列がともに4の局面(a,4,4,d)は、右手番でS高々1回により左必勝。幅2の合同応手定理に帰着する直接証明。高さ4〜40の1,369状態を有限再帰で検算。[証明](proofs/width-four-minimum-four-shared-pair.md)・[研究ノート](research-notes/2026-12-11-width-four-followup.md)。
+
+
 # 消去ありブロック落としゲームの組合せゲーム理論的研究
 
 > **2026-12-11 幅4の最小高さ2・3を完全分類**：正の4列・右手番・消去なしで、最小高さ2なら右必勝。最小高さ3なら左がSを高々1回で勝つ唯一の形は中央2列が3で、端の最大が6以上の場合。それ以外は右必勝。高さ上限なしの直接証明。Python独立再帰で合計46,800状態を検算し不一致0。7×7証明書は364状態へ縮小。[最小2](proofs/width-four-minimum-two.md)・[最小3](proofs/width-four-minimum-three.md)・[研究ノート](research-notes/2026-12-11-width-four-low-minima.md)。
