@@ -94,7 +94,7 @@
 
 - \(r=1\)：非不偏L・不偏Nを両方解析的に証明。[完全証明](square-four-one-clear.md)
 - \(r=2\)：非不偏L・不偏Nを両方解析的に証明。[非不偏の完全証明](square-four-two-clears-partizan.md)・[不偏の完全証明](square-four-two-clears-impartial.md)
-- \(r\ge3\) の非不偏・不偏：以下は探索結果による予想であり、数学的証明ではない。
+- 非不偏の \\(r=3\\) はLを解析的に証明済み。[完全証明](square-four-three-clears-partizan.md)。非不偏の \\(r\\ge4\\) と不偏の \\(r\\ge3\\) は、以下の探索結果を予想として保持し、数学的証明は未完成。
 
 | 消去上限 \(r\) | 非不偏 | 不偏 |
 |---:|:---:|:---:|
