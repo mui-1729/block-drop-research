@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [2×4・2×9の厳密値とup/star評価](proofs/shared-clear-width-two-up-values.md)
+- [up値の検算](verification/verify_width_two_up_values.py)・[実行ログ](results/width-two-up-values.txt)
+
 - [幅2・高さ6の厳密値と非周期性](proofs/shared-clear-width-two-height-six-nonperiodic-values.md)
 - [2×6厳密値の検算](verification/verify_width_two_height_six_values.py)・[実行ログ](results/width-two-height-six-values.txt)
 
