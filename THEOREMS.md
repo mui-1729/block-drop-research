@@ -58,6 +58,10 @@
 
 - [共有予算U型区画群の厳密値・最小勝敗モノイド](proofs/shared-budget-u-component-monoid.md)：永久隔離2×4のU型(0,2)区画群に真の共有消去予算rを与え、個数kから全rの厳密Conway値・勝敗・必勝手を直接評価。固定r>=1の追加U型文脈で最小r+3元モノイド、r=0で偶奇群。一般正方形の物理連結への適用は未証明。[検算](verification/verify_shared_budget_u_components.js)・[実行ログ](results/shared-budget-u-components.txt)。
 
+- [異種2×4区画の全勝敗](proofs/shared-budget-mixed-height-four-outcomes.md)・[異種2×4の最小勝敗モノイド](proofs/shared-budget-mixed-height-four-minimal-monoid.md)：永久隔離2×4のE/Q/U/P型群で全混合・全有限rの解析的勝敗公式と最小勝敗合成モノイド（r=0:5、r=1:11、r>=2:r+8類）。[検算](verification/verify_shared_budget_mixed_height_four.js)・[実行ログ](results/shared-budget-mixed-height-four.txt)。
+- [E/Q/Pの厳密値代数](proofs/shared-budget-eq-exact-algebra.md)：Uなしの全混合で全rの厳密値、正残数の値一定性、繰り上がり付き合成と厳密値文脈における最小性。[検算](verification/verify_shared_budget_eq_values.js)・[実行ログ](results/shared-budget-eq-values.txt)。
+- [Q型個数の閾値合同](proofs/shared-budget-q-threshold-congruence.md)：Uを含む混合で旧Q二個打消しの厳密反例、q>=rの偶奇合同とr+2ラベルによるQ成分圧縮。永久隔離モデル。仕切りなし正方形への一般化は未証明。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅3で実現される無限小の無限階層と辞書式合成](proofs/width-three-infinitesimal-hierarchy.md)。** P_k={0|{0|-k}} の任意の有限整数係数和は最小非零添字の係数符号で評価可能。k<lでは任意nについてnP_l<P_k、より一般に下位ラダーの任意有限和もP_k未満。幅3(6,1,3k+1)=-P_k、幅2(5,10)と幅3(1,1,1)の和=P_1。数値部0に制限しても文脈同値類は無限。406実行照合、不一致0。
