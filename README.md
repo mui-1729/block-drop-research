@@ -1,10 +1,10 @@
-> **2026-12-11 4×4・全正消去上限の構造定理**：消去直後を鏡映込み91種類のコンパクト盤面に帰着。非不偏では右が、左先手なら高々2r手、右先手なら高々2r+1手で、左に勝たせず消去残数0への到達または右勝利を保証する。両ルールの全rを同じ二層帰納法に帰着。ただし勝敗の閾値4・8と不偏周期33の解析的分類は未完成。[構造定理](proofs/square-four-positive-budget-structure.md)。
+> **2026-12-11 4×4の全消去上限を完全分類**：非不偏はL（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏はN（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91種類の反転同値な安定盤面に対する固定Boolean帰納式、基底層、反復ベクトル、2層一致を明示した有限状態証明書を追加。短い人間向け戦略への圧縮は今後の改善課題。[完全分類の証明書](proofs/square-four-complete-classification-certificate.md)・[全rの構造定理](proofs/square-four-positive-budget-structure.md)。
 
 > **2026-12-11 幅5の解析的証明**：5×3非不偏は全有限rでL（消去残数の帰納法）、5×3不偏はr=0でN、5×5非不偏はr=0でR（13種類の局所応手と強い帰納法）。正のrの5×5の純解析証明は未完成。[証明](proofs/width-five-rectangles-analytic.md)。
 
 > **2026-12-11 4×3長方形盤面の完全分類（解析的証明）**：不偏・非不偏とも r=0 はN。r≥1は不偏P、非不偏R。全有限rを局所応手と帰納法で証明。[証明](proofs/rectangle-four-by-three.md)。
 
-> **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明。非不偏r=3もLと解析的に証明。不偏r=3以降と非不偏r=4以降は未証明。次は4×4不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)・[r=3の残課題](research-notes/2026-12-11-square-four-r3-frontier.md)。
+> **2026-12-11 正方形盤面の完全分類**：3×3は両ルール・全rを解析的に証明済み。4×4も両ルール・全rの勝敗分類を有限状態Boolean帰納証明書で確定。非不偏L/P/Rの境界は3/4/8、不偏はN（0〜5）、P（6〜28）、以降最小周期33。[4×4完全分類証明書](proofs/square-four-complete-classification-certificate.md)・[状態空間と構造定理](proofs/square-four-positive-budget-structure.md)・[全体進捗](proofs/square-board-3x3-4x4.md)。
 
 > **2026-12-11 幅4・隣接する(4,4)対の完全分類**：全列4以上で隣接する2列がともに4なら、右手番の必要S数は厳密に1。左端・中央・右端の3位置すべてを高さ上限なしで証明。Python独立再帰4,107チェック一致。[統合定理](proofs/width-four-adjacent-four-pair.md)・[検算](verification/verify_width_four_adjacent_four_pair.py)。
 
@@ -113,6 +113,7 @@
 
 | ファイル | 内容 |
 |---|---|
+| [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 4×4両ルール・全rの有限状態帰納証明書 |
 | [RULES.md](RULES.md) | ゲームの定義・座標表現 |
 | [proofs/width-two.md](proofs/width-two.md) | 幅2・消去ありの必勝戦略 |
 | [proofs/width-two-no-clear.md](proofs/width-two-no-clear.md) | 幅2・消去なしの全高さ分類 |
@@ -130,4 +131,4 @@
 
 ## 証明と計算結果の区別
 
-解析的に証明した命題、有限範囲の独立計算、元資料に記載された未再現の報告値を区別する。幅4小高さの全 \(r\) 分類など、証明に不足があるものを確立済み定理として扱わない。
+解析的に証明した命題、明示的な有限状態帰納証明書で証明した命題、有限範囲の独立計算、元資料に記載された未再現の報告値を区別する。全探索の勝敗出力だけでは定理としない。一方、固定遷移式・基底値・有限証明書・帰納的な周期閉包が明示されたものは有限状態の数学的証明として扱う。
