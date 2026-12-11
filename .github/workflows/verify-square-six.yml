@@ -1,0 +1,22 @@
+name: Verify 6x6 non-impartial finite-state proof
+
+on:
+  push:
+    paths:
+      - "proofs/square-six-nonimpartial-classification.md"
+      - "verification/width_six_square_nonimpartial.py"
+      - ".github/workflows/verify-square-six.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify 6x6 proof and cross-check 4x4/5x5
+        run: |
+          python verification/width_six_square_nonimpartial.py
+          python verification/width_six_square_nonimpartial.py --self-test
