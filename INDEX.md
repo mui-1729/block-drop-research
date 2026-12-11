@@ -56,6 +56,9 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-two-minimum-five-exact.md](proofs/width-two-minimum-five-exact.md)
+- [verify_width_two_minimum_five.py](verification/verify_width_two_minimum_five.py)
+
 - [capped-height-barrier.md](proofs/capped-height-barrier.md)
 - [local-width-reduction.md](proofs/local-width-reduction.md)
 - [low-core-capacity-and-width-two-response.md](proofs/low-core-capacity-and-width-two-response.md)
