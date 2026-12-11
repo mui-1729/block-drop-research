@@ -158,3 +158,12 @@ self-test は同じ実装で4×4・5×5の既知の空盤面分類も再現し�
 
 
 GitHub Actionsによる再実行： [verify-square-six](https://github.com/mui-1729/block-drop-research/actions/workflows/verify-square-six.yml)。
+
+
+## 8. 解析的証明への進展（2026-12-11）
+
+上記の22,236状態による有限状態帰納証明とは別に、安定コンパクト局面から右が次の縦消去を強制する局所定理を直接証明した。高さ最大列を含む \(2\times2\) 正方形を使う。幅2以上・高さ5以上で成立する。
+
+[解析的消去強制定理](square-six-analytic-clear-forcing.md)
+
+この補題は、消去までの手数を制限するが、消去後の手番・盤面形状を右必勝の不変集合に入れることまでは示していない。したがって、6×6空盤面の全 \(r\ge1\) の純解析的勝敗証明は依然として未完成である。
