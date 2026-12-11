@@ -1,0 +1,21 @@
+name: Verify 4x4 finite-state proof
+
+on:
+  push:
+    paths:
+      - "proofs/square-four-full-r-classification.md"
+      - "proofs/square-four-complete-classification-certificate.md"
+      - "verification/verify_square_four_rule_derived_recurrence.py"
+      - ".github/workflows/verify-square-four.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Re-derive and verify the 4x4 recurrence
+        run: python verification/verify_square_four_rule_derived_recurrence.py
