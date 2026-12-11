@@ -1,4 +1,4 @@
-> **正方形盤面の系統的解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明済み。次は非不偏r=3と不偏r=3。全探索は証明扱いしない。[証明・進捗](proofs/square-board-3x3-4x4.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)。
+> **正方形盤面の系統的解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明済み。次は非不偏r=3（未解決局面X2・Y2への帰着済み）と不偏r=3。全探索は証明扱いしない。[証明・進捗](proofs/square-board-3x3-4x4.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3の証明フロンティア](research-notes/2026-12-11-square-four-r3-frontier.md)。
 
 > **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
 
