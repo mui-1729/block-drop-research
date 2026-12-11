@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [共有予算U型区画群の厳密値・最小勝敗モノイド](proofs/shared-budget-u-component-monoid.md)
+- [共有予算U型の検算](verification/verify_shared_budget_u_components.js)・[実行ログ](results/shared-budget-u-components.txt)
+
 - [2×4・2×9の厳密値とup/star評価](proofs/shared-clear-width-two-up-values.md)
 - [up値の検算](verification/verify_width_two_up_values.py)・[実行ログ](results/width-two-up-values.txt)
 
