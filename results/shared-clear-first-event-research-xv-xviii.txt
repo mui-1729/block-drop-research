@@ -1,0 +1,16 @@
+2026-12-12. Actual JavaScript executions for shared-clear research XV–XVIII.
+Standalone reproduction commands (Node.js):
+node verification/verify_absorbing_clear_rank.js
+{"stableBoards":25739,"checked":102956,"prunes":1434,"descent":7288,"monotone":17444,"referenceStates":102801,"reducedStates":102777}
+
+node verification/verify_absorbing_component_sum.js
+{"boards":292,"splitBoards":121,"comparisons":5840,"transitionChecks":2303,"refStates":8867,"clockStates":17822,"formsTotal":5334}
+Two preliminary runs failed only the desired sample-count assertion (500 boards); the final script uses a stated minimum of 250 boards including 100 split boards. No comparison assertion failed in the successful run.
+
+node verification/verify_first_event_weak_support.js
+{"boards":26305,"vertical":2779,"square":1817,"horizontal":2679,"depth":22729,"tight":2172,"memo":22771}
+
+node verification/verify_shared_clear_width_two_tall.js
+{"tests":3267,"inequalities":26136,"rawForms":3721,"positiveInputs":2970,"rows":[{"h":14,"J":">","first":[">X>X==XXX>=",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":15,"J":">","first":["=XXXXX>>XXX",">>>XX>>>>>X",">>>>>X>>>>>",">>>>>>>>>>>"]},{"h":16,"J":"X","first":[">>X>XX==>XX",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":17,"J":"X","first":["X>>=>>>>=>>",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":18,"J":">","first":[">>>>==XX>>=",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":19,"J":">","first":[">X>X>>>>X>>",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":20,"J":">","first":[">>X>XX>>>XX",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":21,"J":"X","first":[">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]},{"h":22,"J":">","first":[">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>",">>>>>>>>>>>"]}]}
+
+Executed in JavaScript tool runtime; saved Node.js files contain the same verify() implementations. Finite tests are sanity checks, not the general proofs. Height-four supplementary right-absorption rank was proved analytically, not tested by the first script. No full review of preexisting proofs was performed.
