@@ -88,3 +88,5 @@
 - [4×4旧証明書監査](research-notes/2026-12-11-square-four-certificate-audit.md)、[7×7のS予算監査](research-notes/2026-12-11-upper-bound-audit.md)と[修正定理](proofs/protected-column-square-budget-correction.md)を参照。
 - 本整理では各大規模証明書を再実行していない。各文書の検算報告を参照し、第三者査読済みとは扱わない。
 - 旧READMEの定理・実験・進捗の原文は[整理前固定版](https://github.com/mui-1729/block-drop-research/blob/94d8e5b49a7200304b385ace50b54981a642a2b8/README.md)。
+
+幅4の両端高さ4では [一様上界2と部分厳密分類](proofs/width-four-end-four-pair.md)：内側最小値が8未満または3 mod 5でなければ厳密に1。例外類の下界2は未証明。
