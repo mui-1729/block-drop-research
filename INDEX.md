@@ -42,6 +42,11 @@
 
 ## 共通構造・周期・長方形
 
+- [占有数7打切り合同](proofs/shared-clear-saturated-count-congruence.md)
+- [一般消去出口のラベル付きゲーム積](proofs/shared-clear-labelled-exit-product.md)
+- [任意n>=7の正方形における着手除去族](proofs/shared-clear-square-local-dominance-family.md)
+- [占有数打切り検算](verification/verify_shared_clear_saturated_counts.js)・[出口積検算](verification/verify_shared_clear_exit_product.js)・[正方形優越検算](verification/verify_shared_clear_square_local_dominance.js)・[実行ログ](results/shared-clear-exit-research-xix-xxi.txt)
+
 - [吸収境界ゲームの幅ランク](proofs/shared-clear-absorbing-width-rank.md)
 - [初回消去の相互作用グラフと通常和](proofs/shared-clear-interaction-graph-absorption-sum.md)
 - [弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)
