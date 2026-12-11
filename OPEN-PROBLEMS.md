@@ -1,3 +1,5 @@
+> **2026-12-11 4×4・全正消去上限の構造定理**：消去直後を鏡映込み91種類のコンパクト盤面に帰着。非不偏では右が、左先手なら高々2r手、右先手なら高々2r+1手で、左に勝たせず消去残数0への到達または右勝利を保証する。両ルールの全rを同じ二層帰納法に帰着。ただし勝敗の閾値4・8と不偏周期33の解析的分類は未完成。[構造定理](proofs/square-four-positive-budget-structure.md)。
+
 > **正方形盤面の系統的解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明済み。4×4非不偏r=3は解析的に証明済み。次は4×4不偏r=3。全探索は証明扱いしない。[証明・進捗](proofs/square-board-3x3-4x4.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)。
 
 > **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
