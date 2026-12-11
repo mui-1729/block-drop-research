@@ -221,3 +221,6 @@
 
 - [幅3・正方形不能局面の厳密値](proofs/width-three-no-square-game-values.md)
 - [独立検算器](verification/verify_width_three_no_square_values.py)
+
+- [幅2・3の低い列の厳密値](proofs/width-two-three-low-exact-values.md)
+- [独立検算器](verification/verify_width_two_three_low_values.py)
