@@ -1,4 +1,4 @@
-> **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1を両ルールで解析的に証明。4×4のr≥2は探索結果のみで未証明。次はr=2の必勝戦略・不変量を構成する。[全体進捗](proofs/square-board-3x3-4x4.md)・[4×4 r=1の証明](proofs/square-four-one-clear.md)・[探索コード（参考）](verification/square_4x4_certificate.py)。
+> **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1を両ルールで証明し、r=2の非不偏Lも解析的に証明。4×4非不偏r≥3・不偏r≥2は未証明。次は4×4不偏r=2と非不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)。
 
 # 消去ありブロック落としゲームの組合せゲーム理論的研究
 
