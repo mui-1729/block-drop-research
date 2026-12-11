@@ -1,5 +1,8 @@
 > **正方形盤面の系統的解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1を両ルール、r=2の非不偏Lを解析的に証明済み。次は4×4不偏r=2と非不偏r=3。全探索は証明扱いしない。[証明・進捗](proofs/square-board-3x3-4x4.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)。
 
+> **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
+
+
 > **2026-12-11 幅4の追加結果**：中央2列がともに4の局面(a,4,4,d)は、右手番でS高々1回により左必勝。幅2の合同応手定理に帰着する直接証明。高さ4〜40の1,369状態を有限再帰で検算。[証明](proofs/width-four-minimum-four-shared-pair.md)・[研究ノート](research-notes/2026-12-11-width-four-followup.md)。
 
 
