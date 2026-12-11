@@ -41,3 +41,5 @@ Self-test:
 PASS 4x4: ((1,1),(1,1),(1,1),(1,1),(0,1),(0,1),(0,1),(0,1),(0,0))
 PASS 5x5: ((0,0),(1,1),(1,1),(1,1),(1,1),(1,1),(1,1),(1,1))
 PASS 6x6: ((1,0),(0,0),(0,0),(0,0),(0,0),(0,0),(0,0),(0,0))
+
+GitHub Actions: https://github.com/mui-1729/block-drop-research/actions/runs/48724046130 (success; Python 3.13; main commit bc80da61222a463d4ae487cf580ecb179c3e114c).
