@@ -115,7 +115,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 4×4両ルール・全rの有限状態帰納証明書 |
+| [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 4×4両ルール・全r分類の候補証明書（監査中） |
 | [verification/verify_square_four_classification_certificate.py](verification/verify_square_four_classification_certificate.py) | 4×4有限状態証明書の式・ベクトル・周期等式の検証器 |
 | [RULES.md](RULES.md) | ゲームの定義・座標表現 |
 | [proofs/width-two.md](proofs/width-two.md) | 幅2・消去ありの必勝戦略 |
