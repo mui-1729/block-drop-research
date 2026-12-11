@@ -1,3 +1,5 @@
+> **2026-12-11 5×5不偏・消去上限の最小周期930**：空盤面の勝敗列はr=337から最小周期930（1周期N=505、P=425）。全3,993到達可能安定盤面の勝敗表もr=365から最小周期930。r=5はP。直前2枚で決まる有限状態漸化式と周期一致証明書で確認。[証明](proofs/impartial-five-by-five-period-930.md)・[検証コード](verification/impartial_5x5_period.py)。
+
 > **2026-12-11 5×5非不偏・全有限r≥1のハイブリッド戦略証明書**：初期r≤9は低残数閉包（右620状態・左3,807応手）で処理。r≥10は高さだけで選ぶ左の必勝手と高残数閉包（左1,133盤面・右384盤面）で進み、境界1,474状態を低残数証明書へ接続。全有限r≥1の構成的コンピュータ援用証明が完成。低残数応手の純解析的圧縮は未完成。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証器](verification/width_five_h5_hybrid_all_budgets.py)。
 
 > **幅4証明監査（2026-12-11）**：左端(4,4)対の旧応手V2は k=8 で追加S2を要するため誤り。k≥7ではV3で同族の小さい局面へ帰着する強い帰納法に修正し、結論S1を維持。対称族(4,n,n,n)のS2/S3即時封鎖と端列1への幅3公式適用は撤回。周期予想は未証明。[修正証明](proofs/width-four-minimum-four-left-pair.md)・[対称族ノート](research-notes/width-four-minimum-four-symmetric-family.md)。
