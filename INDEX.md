@@ -74,6 +74,10 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-two-centered-seven-element-algebra.md](proofs/width-two-centered-seven-element-algebra.md)
+- [verify_width_two_centered_seven.py](verification/verify_width_two_centered_seven.py)
+- [width-two-centered-seven.txt](results/width-two-centered-seven.txt)
+
 - [width-two-universal-infinitesimal.md](proofs/width-two-universal-infinitesimal.md)
 - [verify_width_two_infinitesimal.py](verification/verify_width_two_infinitesimal.py)
 - [width-two-infinitesimal.txt](results/width-two-infinitesimal.txt)
