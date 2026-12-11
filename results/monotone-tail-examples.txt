@@ -1,0 +1,62 @@
+2026-12-12. JavaScript execution of run(4,12), run(5,8); standalone command node verification/check_monotone_tail_examples.js
+[
+  {
+    "n": 4,
+    "states": 91,
+    "counts": [
+      78,
+      75,
+      75,
+      75,
+      74,
+      64,
+      66,
+      56,
+      49,
+      44,
+      36,
+      29,
+      16
+    ],
+    "comparisons": [
+      {
+        "d": 2,
+        "r": 8,
+        "direction": "down",
+        "dif": 25
+      }
+    ],
+    "memo": 3284
+  },
+  {
+    "n": 5,
+    "states": 328,
+    "counts": [
+      307,
+      381,
+      459,
+      540,
+      612,
+      647,
+      656,
+      656,
+      656
+    ],
+    "comparisons": [
+      {
+        "d": 1,
+        "r": 5,
+        "direction": "up",
+        "dif": 44
+      },
+      {
+        "d": 2,
+        "r": 4,
+        "direction": "up",
+        "dif": 151
+      }
+    ],
+    "memo": 12605
+  }
+]
+Finite examples, not the proof of the general theorem.
