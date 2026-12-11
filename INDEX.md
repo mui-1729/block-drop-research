@@ -84,6 +84,11 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [mixed-ladder-lexicographic-group.md](proofs/mixed-ladder-lexicographic-group.md)
+- [width-three-escape-order.md](proofs/width-three-escape-order.md)
+- [verify_mixed_ladder_and_escape.py](verification/verify_mixed_ladder_and_escape.py)
+- [mixed-ladder-and-escape.txt](results/mixed-ladder-and-escape.txt)
+
 - [width-three-infinitesimal-hierarchy.md](proofs/width-three-infinitesimal-hierarchy.md)
 - [common-right-ladder-lexicographic.md](proofs/common-right-ladder-lexicographic.md)
 - [verify_width_three_infinitesimal_hierarchy.py](verification/verify_width_three_infinitesimal_hierarchy.py)
