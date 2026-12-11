@@ -68,6 +68,10 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-two-minimum-six-eight-exact.md](proofs/width-two-minimum-six-eight-exact.md)
+- [verify_width_two_minimum_six_eight.py](verification/verify_width_two_minimum_six_eight.py)
+- [width-two-minimum-six-eight.txt](results/width-two-minimum-six-eight.txt)
+
 - [width-two-minimum-five-exact.md](proofs/width-two-minimum-five-exact.md)
 - [verify_width_two_minimum_five.py](verification/verify_width_two_minimum_five.py)
 
