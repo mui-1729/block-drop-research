@@ -1,6 +1,6 @@
 > **2026-12-11 4×3長方形盤面の完全分類（解析的証明）**：不偏・非不偏とも r=0 はN。r≥1は不偏P、非不偏R。全有限rを局所応手と帰納法で証明。[証明](proofs/rectangle-four-by-three.md)。
 
-> **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明。r≥3は両ルールとも未証明。次は4×4非不偏r=3（未解決局面X2・Y2へ帰着）と不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)・[r=3の残課題](research-notes/2026-12-11-square-four-r3-frontier.md)。
+> **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明。非不偏r=3もLと解析的に証明。不偏r=3以降と非不偏r=4以降は未証明。次は4×4不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)・[r=3の残課題](research-notes/2026-12-11-square-four-r3-frontier.md)。
 
 > **2026-12-11 幅4・隣接する(4,4)対の完全分類**：全列4以上で隣接する2列がともに4なら、右手番の必要S数は厳密に1。左端・中央・右端の3位置すべてを高さ上限なしで証明。Python独立再帰4,107チェック一致。[統合定理](proofs/width-four-adjacent-four-pair.md)・[検算](verification/verify_width_four_adjacent_four_pair.py)。
 
