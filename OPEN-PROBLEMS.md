@@ -1,6 +1,6 @@
-> **2026-12-11 4×4・全正消去上限の構造定理**：消去直後を鏡映込み91種類のコンパクト盤面に帰着。非不偏では右が、左先手なら高々2r手、右先手なら高々2r+1手で、左に勝たせず消去残数0への到達または右勝利を保証する。両ルールの全rを同じ二層帰納法に帰着。ただし勝敗の閾値4・8と不偏周期33の解析的分類は未完成。[構造定理](proofs/square-four-positive-budget-structure.md)。
+> **2026-12-11 4×4の全消去上限を完全分類**：非不偏L（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏N（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91状態の固定Boolean帰納式・基底層・反復ベクトル・2層一致を明示した有限状態証明書で無限範囲を閉じた。残るのは式表を短い人間向け戦略へ圧縮すること。[完全分類証明書](proofs/square-four-complete-classification-certificate.md)。
 
-> **正方形盤面の系統的解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明済み。4×4非不偏r=3は解析的に証明済み。次は4×4不偏r=3。全探索は証明扱いしない。[証明・進捗](proofs/square-board-3x3-4x4.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)。
+> **正方形盤面の完全分類**：3×3は両ルール・全rを解析的に証明済み。4×4は両ルール・全rの勝敗分類を有限状態Boolean帰納法で証明済み。個別のrを順に証明する作業は完了し、次の課題は91状態の式表を少数の戦略不変量へ圧縮すること。[4×4完全分類](proofs/square-four-complete-classification-certificate.md)・[構造定理](proofs/square-four-positive-budget-structure.md)。
 
 > **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
 
