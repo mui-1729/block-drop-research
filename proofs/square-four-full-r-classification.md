@@ -131,7 +131,8 @@ W_r=\mathbf0\qquad(r\ge15).
 91状態の固定写像から得られる完全ベクトルは、次の2組の一致を満たす。
 
 \[
-P_{28}=P_{61},\qquad P_{29}=P_{62}.
+P_{28}=P_{61}=\texttt{3efd7ffddfef3caffedccdb},\qquad
+P_{29}=P_{62}=\texttt{6efd7bffffeb3caf5efeefb}.
 \]
 
 同じ決定的な二層写像 \(G\) を繰り返すので、2層に関する強い帰納法により
