@@ -269,10 +269,103 @@ def verify_closure(winning_right_states, edge_policy):
     return left_policy
 
 
+LOSING_HEIGHTS = {
+    (0, 4, 4, 4, 3),
+    (3, 4, 4, 4, 0),
+    (3, 4, 4, 4, 3),
+    (3, 4, 5, 5, 5),
+    (5, 5, 3, 5, 5),
+    (5, 5, 5, 4, 3),
+}
+ALL_HIGH_WIN_MOVES = {
+    (3, 3, 4, 4, 4): "S1",
+    (3, 3, 5, 5, 3): "S1",
+    (3, 5, 5, 3, 3): "S4",
+    (4, 4, 4, 3, 3): "S4",
+}
+
+
+def high_budget_height_move(h):
+    """Height-only Left move for the stable r>=6 layer."""
+    if h in LOSING_HEIGHTS:
+        return None
+    if all(x >= 3 for x in h):
+        return ALL_HIGH_WIN_MOVES[h]
+
+    if h[2] <= 2:
+        lower_adjacent = [
+            i for i in (1, 3)
+            if h[i] <= 2 and h[i] < h[2]
+        ]
+        if lower_adjacent:
+            i = min(lower_adjacent, key=lambda j: (h[j], abs(j - 2), j))
+        else:
+            i = 2
+    else:
+        i = min(
+            (i for i, x in enumerate(h) if x <= 2),
+            key=lambda j: (abs(j - 2), j),
+        )
+    return f"V{i + 1}"
+
+
+def verify_high_budget_height_rule():
+    """Verify that high-budget Left outcomes and moves depend only on heights."""
+    by_height = defaultdict(list)
+    for board, turn in STATES:
+        if turn == 0:
+            by_height[heights(board)].append(board)
+
+    assert len(by_height) == 762
+    winning_vectors = 0
+    losing_vectors = 0
+    winning_boards = 0
+
+    for h, boards in by_height.items():
+        values = {
+            TABLES[r][board, 0]
+            for board in boards
+            for r in (6, 7, 8)
+        }
+        assert len(values) == 1, ("height outcome depends on holes", h, values)
+        value = next(iter(values))
+        move_name = high_budget_height_move(h)
+
+        if h in LOSING_HEIGHTS:
+            assert not value
+            assert move_name is None
+            losing_vectors += 1
+            continue
+
+        assert value
+        assert move_name is not None
+        winning_vectors += 1
+        winning_boards += len(boards)
+
+        for board in boards:
+            seq = find_move(board, 0, move_name)
+            assert seq is not None, ("height move illegal", h, move_name, board)
+            for r in (6, 7, 8):
+                final, remaining = play(seq, r)
+                successor_wins = (
+                    win0(final, 1)
+                    if remaining == 0
+                    else TABLES[remaining][final, 1]
+                )
+                assert successor_wins, (
+                    "height-only move failed", h, move_name, r, board
+                )
+
+    assert winning_vectors == 756
+    assert losing_vectors == 6
+    return winning_vectors, losing_vectors, winning_boards
+
+
 def main():
     seeds = opening_seeds()
     winning_right_states, edge_policy = synthesize(seeds)
     left_policy = verify_closure(winning_right_states, edge_policy)
+    height_stats = verify_high_budget_height_rule()
 
     print("stable states:", len(STATES))
     print("r=6,7,8 tables identical:", TABLES[6] == TABLES[7] == TABLES[8])
@@ -281,6 +374,8 @@ def main():
     print("distinct right-turn boards:", len({b for b, _, _ in winning_right_states}))
     print("left-turn response nodes:", len(left_policy))
     print("closure verified: yes")
+    print("high-budget height vectors (win/lose):", height_stats[:2])
+    print("high-budget Left-turn boards covered:", height_stats[2])
 
 
 if __name__ == "__main__":
