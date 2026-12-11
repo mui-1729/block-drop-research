@@ -1,6 +1,6 @@
 # 4×4・全消去上限の構造定理：消去直後への帰着と右の消去強制
 
-2026-12-11。対象は RULES.md の4×4ゲーム。以下は全状態探索に依存しない構造定理であり、空盤面の全r勝敗分類は [有限状態帰納証明書](square-four-complete-classification-certificate.md) により確定した。
+2026-12-11。対象は RULES.md の4×4ゲーム。以下の消去強制定理は構造的な結果である。一方、空盤面の全r勝敗分類を主張する [有限状態証明書案](square-four-complete-classification-certificate.md) は監査中であり、分類は未確定として扱う。
 
 ## 1. 消去直後の共通状態空間
 
