@@ -169,13 +169,13 @@ P_r(00)=P_{r+33}(00)\qquad(14\le r\le28)
 
 次のコマンドで、基底値の独立再計算、ゲーム規則からのBoolean式生成、全掲載ベクトルとの成分ごとの一致、無限尾部を閉じる等式を再検査できる。
 
-\`\`\`bash
+~~~bash
 python3 verification/verify_square_four_rule_derived_recurrence.py
-\`\`\`
+~~~
 
 2026-12-11の実行結果：
 
-\`\`\`text
+~~~text
 PASS: 91 compact stable states; both turn modes.
 PASS: U0,U1,P0,P1 independently recomputed from occupancy masks.
 PASS: rule-derived formulas reproduce all published U00..U16 and P00..P62 vectors.
@@ -185,7 +185,7 @@ Formula SHA256 (partizan): bbd39105f9b5832a5c75a894398a446a2ad1dbf8d18d8f85adf49
 Formula SHA256 (impartial): ef82cdffd45dc82d454b25d4040e05b3c93c5eab3d595199229526b5baa7df32
 Episode states visited (partizan, impartial): 411 311
 Base recursion cache sizes: 866 411 556 311
-\`\`\`
+~~~
 
 この検証器は既存の探索プログラムの勝敗出力を読み込んでいない。合法手・落下・同時消去・詰め処理から、安定状態91個の各固定Boolean式をその場で再生成する。既存証明書から読み込むのは比較対象の明示ベクトルだけであり、式の生成や基底値の計算には使用しない。
 
