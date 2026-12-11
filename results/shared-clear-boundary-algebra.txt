@@ -1,0 +1,6 @@
+2026-12-11 local Python 3 execution (fixed seed 1729). Command: python3 verification/verify_shared_clear_boundary_algebra.py
+
+witness: two reachability paths, 5+7 terminal branches PASS
+summary triples: 2400 ; stable move cone checks: 36847 PASS
+
+The 36847 count is all legal moves sampled, including moves that do not clear; the patch assertions are applied to the clearing subset. The general theorems use analytic proofs, not the sampled checks.
