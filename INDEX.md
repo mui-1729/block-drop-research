@@ -73,6 +73,7 @@
 - [width-five-rectangles-analytic.md](proofs/width-five-rectangles-analytic.md)
 - [width-four-adjacent-four-pair.md](proofs/width-four-adjacent-four-pair.md)
 - [width-four-distance-two-four-pair.md](proofs/width-four-distance-two-four-pair.md)
+- [width-four-end-four-pair.md](proofs/width-four-end-four-pair.md)
 - [verify_width_four_distance_two_four_pair.py](verification/verify_width_four_distance_two_four_pair.py)
 - [width-four-barrier.md](proofs/width-four-barrier.md)
 - [width-four-budget-families.md](proofs/width-four-budget-families.md)
