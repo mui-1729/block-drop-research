@@ -42,6 +42,8 @@
 
 ## 共通構造・周期・長方形
 
+- [活性列・穴和集合の統合商](proofs/shared-clear-active-hole-union-quotient.md)
+
 - [穴和集合による厳密局面商](proofs/shared-clear-hole-union-quotient.md)
 - [Conway値の有限比較周期定理](proofs/shared-clear-conway-comparison-periodicity.md)
 
