@@ -1,0 +1,7 @@
+$ python verification/verify_multilevel_product.py
+levels=(1, 2): sums=165, comparisons=13695, star=13695, results={'=': 165, '<': 3972, '?': 4616, '>': 4942}
+levels=(0, 1, 2): sums=91, comparisons=4186, star=4186, results={'=': 91, '<': 945, '?': 818, '>': 2332}
+projection lemma checks: 4988
+all assertions passed
+
+Total: 40750 checks, 0 mismatches.
