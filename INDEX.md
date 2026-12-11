@@ -42,6 +42,12 @@
 
 ## 共通構造・周期・長方形
 
+- [吸収境界ゲームの幅ランク](proofs/shared-clear-absorbing-width-rank.md)
+- [初回消去の相互作用グラフと通常和](proofs/shared-clear-interaction-graph-absorption-sum.md)
+- [弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)
+- [高さ14以上の幅2全コンパクト型の整数比較](proofs/shared-clear-width-two-tall-infinitesimals.md)
+- [吸収ランク検算](verification/verify_absorbing_clear_rank.js)・[相互作用グラフ検算](verification/verify_absorbing_component_sum.js)・[弱支持ランク検算](verification/verify_first_event_weak_support.js)・[高さ14以上の幅2検算](verification/verify_shared_clear_width_two_tall.js)・[実行ログ](results/shared-clear-first-event-research-xv-xviii.txt)
+
 - [単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)
 - [単調尾部の有限比較例](verification/check_monotone_tail_examples.js)・[ログ](results/monotone-tail-examples.txt)
 
