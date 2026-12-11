@@ -64,6 +64,11 @@
 
 - [単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)：仕切りなし任意幅高さ、単調二層写像の比較可能性による周期閉包・部分上下包囲・反鎖周期上界。有限比較文脈も含む。4×4/5×5は有限比較例（C）。[検算](verification/check_monotone_tail_examples.js)・[ログ](results/monotone-tail-examples.txt)。
 
+- [吸収境界ゲームの幅ランク](proofs/shared-clear-absorbing-width-rank.md)：吸収境界の左右別の幅ランク、局所手除去、任意正残数の上下界。吸収基底の成立は別証明。102,956条件照合。
+- [初回消去の相互作用グラフと通常和](proofs/shared-clear-interaction-graph-absorption-sum.md)：原盤面の初回消去相互作用グラフの動的分割、整数時計を使った吸収勝敗の通常和。一般出口は占有数差分で保持。5,840勝敗照合。
+- [弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)：非消去V/Sは弱支持列数を減らし、Hは高々2増やす。任意出口値でH不能成分の局所深さは幅+1以下。22,729最大長条件照合。
+- [高さ14以上の幅2全コンパクト型の整数比較](proofs/shared-clear-width-two-tall-infinitesimals.md)：全r・h>=14の十一型は1+無限小。正残数の1との厳密比較を少数例外まで完全分類。通常独立和の限定評価。3,267比較、26,136包囲条件照合。[実行ログ](results/shared-clear-first-event-research-xv-xviii.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[異なる数値応答の統合辞書式順序群](proofs/mixed-ladder-lexicographic-group.md)。** 各正二進有理数tに一種類の右応答c_t={0|-t+無限小}を選ぶ。L_(t,j+1)={L_(t,j)|c_t}の任意符号付き有限和を、t昇順・各階層内(sum n_j,-n_1,-n_2,...)の統合辞書式ベクトルで厳密比較。核心は同階層の任意非零差が全下位レベルの有限和を超える隔離定理。整数t・無摂動の3976順序対を実行照合、不一致0。同一tの異種応答は除外。
