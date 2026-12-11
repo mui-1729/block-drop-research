@@ -1,3 +1,5 @@
+> **2026-12-11 5×5非不偏・全有限r≥1のハイブリッド戦略証明書**：初期r≤9は低残数閉包（右620状態・左3,807応手）で処理。r≥10は高さだけで選ぶ左の必勝手と高残数閉包（左1,133盤面・右384盤面）で進み、境界1,474状態を低残数証明書へ接続。全有限r≥1の構成的コンピュータ援用証明が完成。低残数応手の純解析的圧縮は未完成。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証器](verification/width_five_h5_hybrid_all_budgets.py)。
+
 > **幅4証明監査（2026-12-11）**：左端(4,4)対の旧応手V2は k=8 で追加S2を要するため誤り。k≥7ではV3で同族の小さい局面へ帰着する強い帰納法に修正し、結論S1を維持。対称族(4,n,n,n)のS2/S3即時封鎖と端列1への幅3公式適用は撤回。周期予想は未証明。[修正証明](proofs/width-four-minimum-four-left-pair.md)・[対称族ノート](research-notes/width-four-minimum-four-symmetric-family.md)。
 
 > **2026-12-11 5×5非不偏・高消去残数の高さベクトル定理**：左手番ではr≥6の勝敗が内部の穴に依存せず、762種類の到達可能高さベクトルのうち756が左必勝、6が右必勝。750個の低列を含む勝ち形には高さだけで選べるV規則、残る4形にはS1/S4の規則を得た。1手最大2消去とr=6,7,8表の一致で全r≥6へ拡張。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証コード](verification/width_five_h5_strategy_reduction.py)。
