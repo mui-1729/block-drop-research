@@ -55,7 +55,7 @@
 | 幅2/3・空き高さ0〜6 | [左手番の右必勝条件と合成](proofs/square-six-local-right-second-classification.md) |
 | 独立成分・保護列 | [幅による帰着](proofs/local-width-reduction.md)、[予備手](proofs/seven-direct-patterns.md)、[S予算付き修正版](proofs/protected-column-square-budget-correction.md)、[幅4と幅2のゲーム値の和](proofs/seven-four-column-sum.md) |
 
-幅4の隣接(4,4)対で F_R=1。幅3の合同公式は右手番・独立した正の3列・外部予備Vなしの条件付き。F値の一般合成法は未完成。保護列の t>q はS無制限の場合の勝利条件であり、S=0保証としては使用しない。
+幅4の高さ4の対が距離1または2なら F_R=1（[距離2の直接証明](proofs/width-four-distance-two-four-pair.md)）。幅3の合同公式は右手番・独立した正の3列・外部予備Vなしの条件付き。F値の一般合成法は未完成。保護列の t>q はS無制限の場合の勝利条件であり、S=0保証としては使用しない。
 
 ## 4. 消去ありの局所・長方形
 
