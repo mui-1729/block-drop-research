@@ -8,7 +8,7 @@
 
 ## P0：消去なしの評価理論
 
-進展：[幅2・3の低い列の厳密ゲーム値](proofs/width-two-three-low-exact-values.md)。幅2最小値0〜4、幅3の端1・残り最小2/3、中央2を任意高さで完全値公式化。[幅2最小値5の厳密値](proofs/width-two-minimum-five-exact.md)も完成。次は幅2最小値6以上、幅3中央3以上の残り族、C/T/D型と数・非数の独立和の比較を研究する。
+進展：[幅2・3の低い列の厳密ゲーム値](proofs/width-two-three-low-exact-values.md)。幅2最小値0〜4、幅3の端1・残り最小2/3、中央2を任意高さで完全値公式化。[幅2最小値5の厳密値](proofs/width-two-minimum-five-exact.md)も完成。[幅2・最小空き高さ6〜8の厳密値](proofs/width-two-minimum-six-eight-exact.md)も完成。次は幅2最小値9以上、幅3中央3以上の残り族、C/T/D/E/U型と数・非数の独立和の比較を研究する。
 
 1. 幅2以下の非不偏独立和については[5元評価代数](proofs/width-two-evaluation-monoid.md)を解析的に証明済み。幅2の任意Conway文脈での完全値は別課題。今後はSG数やmexに限定せず、ゲームに適した合成可能な評価を優先する。
 2. 幅3では[正方形不能の厳密値公式と有限評価不可能性](proofs/width-three-no-square-game-values.md)を証明済み。残るSが合法な3列について、既存mod4/mod5のF_R公式、H/Sオプションの優越、整数・二進有理数・構造型Tの合成を調べる。幅2の5元ラベルは幅3文脈では分裂するため、非有界パラメータを含む評価へ移行する。F_Rとゲーム値を同一視しない。
