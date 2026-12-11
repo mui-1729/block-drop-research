@@ -38,9 +38,9 @@
 
 不偏の幅2・高さ5は消去上限1から先手・先手・後手を繰り返す（周期3）。不偏の5×5は上限337から周期930と報告されている。
 
-### 4×4（完全分類は有限状態帰納法で証明済み）
+### 4×4（全探索による報告値・未証明）
 
-[完全分類の証明書](../proofs/square-four-complete-classification-certificate.md)により、次の結果は全ての有限rについて数学的に証明された。
+以下は `verification/square_4x4_certificate.py` による候補探索結果であり、数学的証明としては未確定である。[候補証明書の監査](../research-notes/2026-12-11-square-four-certificate-audit.md)を参照。
 
 非不偏：上限0〜3はL、4〜7はP、8以上はR。
 
