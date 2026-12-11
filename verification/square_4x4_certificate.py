@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Exact finite-state certificate for the 4x4 block-drop game.
+"""Exploratory finite-state search for the 4x4 block-drop game.
+
+IMPORTANT: Output is conjectural evidence only, not an analytic proof.
 
 partisan: Left={V,S}, Right={S,H}
 impartial: both players={V,S,H}
