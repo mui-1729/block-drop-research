@@ -212,7 +212,7 @@ P_r(00)=P_{r+33}(00)\qquad(14\le r\le28)
 python3 verification/verify_square_four_rule_derived_recurrence.py
 ~~~
 
-2026-12-11の実行結果：
+2026-12-11の実行結果（ローカル実行と[GitHub Actions](https://github.com/mui-1729/block-drop-research/actions/runs/48716810985)の両方で成功）：
 
 ~~~text
 PASS: 91 compact stable states; both turn modes.
