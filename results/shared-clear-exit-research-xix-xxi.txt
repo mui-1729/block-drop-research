@@ -1,0 +1,12 @@
+2026-12-12. JavaScript tool-runtime executions; same saved verify() functions can be reproduced using Node.js.
+
+node verification/verify_shared_clear_saturated_counts.js
+{"boards":5004,"moves":97989,"clearMoves":71872,"nonclearMoves":26117,"saturated":390935,"second":70669,"maxOld":3,"capChecks":765656}
+
+node verification/verify_shared_clear_exit_product.js
+{"boards":260,"multi":257,"triple":253,"comparisons":520,"associations":1012,"projection":260,"totalForms":6459,"events":2206}
+
+node verification/verify_shared_clear_square_local_dominance.js
+{"boards":54,"transitionChecks":162,"externalComponents":392}
+
+All executed assertions passed. These are finite sanity checks; the general theorems follow from analytic proofs. The dominance family consists of arbitrary stable inputs, not established reachable from the empty board. The square-family verification checks local geometry rather than recursively evaluating all budget layers.
