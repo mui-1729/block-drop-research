@@ -1,0 +1,8 @@
+2026-12-12
+Actual local Python output (same algorithm as verification/verify_mixed_ladder_and_escape.py):
+mixed 2 3 3 84 3570
+mixed 3 2 2 28 406
+escape comparisons 3136
+escape realization 56
+All assertions passed: 7168 conditions, 0 mismatches.
+Mixed ladder checks use integer t and v=-t only; the general dyadic perturbation theorem is analytic.
