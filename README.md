@@ -1,5 +1,8 @@
 # 消去ありブロック落としゲームの組合せゲーム理論的研究
 
+> **2026-12-11 幅3の完全分類**：消去なし・右手番・正の独立3列で、予備Vなしの勝敗と必要S数を最小高さmod4と隣接最小値差mod5で完全に証明。さらに最小高さ3/4の予備V1・S1保証を証明。7×7固定表は378状態へ縮小。[完全分類](proofs/width-three-mod4-exact.md)・[予備手定理](proofs/width-three-one-reserve.md)・[進捗](research-notes/2026-12-11-width-three-exact.md)。
+
+
 > **2026-12-11 局所戦略の構造化**：幅3直接規則、幅を順位とする1往復分解、幅2合同応手、幅4のS予算付き直接形を証明。旧幅4障壁の中央S後の手番も修正。右先手の固定応手表は855→379状態、4462→2469応手に縮小し、保存済み証明書を独立照合した。序盤からの完全な直接戦略は未完成。[研究ノート](research-notes/2026-12-11-local-width-structural.md)・[構造化証明書](verification/seven_right_first_upper3_structural_certificate.json)。
 
 
