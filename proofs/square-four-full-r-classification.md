@@ -92,6 +92,44 @@ P_r=G(P_{r-1},P_{r-2})
 
 左右反転を同一視しても合法手集合・手番・勝敗は保存されるため、この写像の成分数は非不偏版182、不偏版91である。
 
+### 3.1 固定式を生成する再帰
+
+次の再帰が各状態のBoolean式そのものを定義する。\(B\) は占有マスク、\(t\in\{L,R\}\)、\(\bar t\) は相手手番、\(Z_{k,j,\bar t}\) は「\(k\) 回消去後の安定状態 \(j\)、次の手番 \(\bar t\)」の変数である。
+
+~~~text
+Episode(B,t):
+    M := B からの全合法手
+    if M が空:
+        return (t=R)          # 左が勝つか
+    C := []
+    for m in M:
+        B1 := m を B に落とした盤面
+        (B2,k) := ClearChain(B1)
+        if k=0:
+            x := Episode(B2, opposite(t))
+        else:
+            x := Z[k, canonical_state(B2), opposite(t)]
+        C に x を追加
+    if t=L: return OR(C)
+    if t=R: return AND(C)
+
+ImpartialEpisode(B):
+    M := B からの全合法手
+    if M が空: return 0
+    C := []
+    for m in M:
+        B1 := m を B に落とした盤面
+        (B2,k) := ClearChain(B1)
+        if k=0:
+            x := ImpartialEpisode(B2)
+        else:
+            x := P[k, canonical_state(B2)]
+        C に NOT(x) を追加
+    return OR(C)
+~~~
+
+ClearChainは全ての完成行・列を同時に消して列を詰める操作を、次の消去がなくなるまで繰り返す。補題1により \(k\le2\)。同じ消去段階内の再帰は、消去なし着手ごとに占有数が3以上増えるため停止する。したがって上の再帰は有限であり、各式は合法手のOR/ANDと終端値から一意に定まる。コード内の式簡約は結合律・冪等律・吸収律・ド・モルガン則だけを使い、論理値を変えない。
+
 ## 4. 基底層の独立計算
 
 \(r=0\) は消去を一切行わない。穴があっても、ブロックの落下位置は対象列の最上部高さの最大値で決まるため、列高さベクトルだけで厳密に後退解析できる。
