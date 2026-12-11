@@ -50,7 +50,7 @@
 
 ## 追記：2026-12-11、独立再導出による監査完了
 
-新しい `proofs/square-four-full-r-classification.md` と `verification/verify_square_four_rule_derived_recurrence.py` を追加した。新検証器は旧式表を使わず、占有マスクでr=0,1の全91状態・両手番の基底値を再計算し、安定盤面から次の消去までの合法手列を展開して固定Boolean式をゲーム規則から直接生成する。生成した式から全状態ベクトルを反復し、旧資料のU00〜U16・P00〜P62と全成分一致することを確認した。
+新しい `proofs/square-four-full-r-classification.md` と `verification/verify_square_four_rule_derived_recurrence.py` を追加した。新検証器は旧式表を使わず、r=0は高さベクトル、r=1は占有マスクを使って全91状態・両手番の基底値を再計算し、安定盤面から次の消去までの合法手列を展開して固定Boolean式をゲーム規則から直接生成する。生成した式から全状態ベクトルを反復し、旧資料のU00〜U16・P00〜P62と全成分一致することを確認した。
 
 実行結果は、非不偏L（r=0〜3）、P（r=4〜7）、R（r≥8）、不偏N（r=0〜5）、P（r=6〜28）、r≥14の最小周期33。非不偏はU15=U16=0とF(0,0)=0、不偏はP28=P61・P29=P62および空盤面のr=14〜28と47〜61の一致で無限範囲を閉じた。
 
