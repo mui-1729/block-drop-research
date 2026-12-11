@@ -130,6 +130,7 @@
 | ファイル | 内容 |
 |---|---|
 | [proofs/square-four-full-r-classification.md](proofs/square-four-full-r-classification.md) | 4×4両ルール・全r分類の有限状態帰納証明 |
+| [proofs/finite-clear-budget-recurrence.md](proofs/finite-clear-budget-recurrence.md) | 4×4・5×5・6×6に共通する有限消去予算帰納法 |
 | [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 旧候補Boolean式表・比較用ベクトルの保管資料（式表は正式証明に不使用） |
 | [verification/verify_square_four_rule_derived_recurrence.py](verification/verify_square_four_rule_derived_recurrence.py) | 4×4の規則由来式生成・基底再計算・周期閉包の検証器 |
 | [results/square-four-rule-derived-recurrence-verification.txt](results/square-four-rule-derived-recurrence-verification.txt) | 4×4有限状態帰納証明の実行ログ |
