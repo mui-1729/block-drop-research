@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Verify the explicit 4x4 finite-state recurrence certificate.
+"""Check internal consistency of the provisional 4x4 recurrence data.
 
-This is a certificate checker, not a game-tree searcher: it parses the
-91-state Boolean formulas and checks that their iterations reproduce every
-published vector and the stated infinite-tail identities.
+This is NOT a proof checker. It parses the published 91-state formulas and
+checks whether their iterations reproduce the published vectors and stated
+identities. It does not derive formulas from legal moves or recompute the
+r=0,1 base vectors from the game rules.
 """
 from __future__ import annotations
 
