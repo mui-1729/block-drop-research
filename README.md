@@ -6,7 +6,7 @@
 
 > **2026-12-11 4×3長方形盤面の完全分類（解析的証明）**：不偏・非不偏とも r=0 はN。r≥1は不偏P、非不偏R。全有限rを局所応手と帰納法で証明。[証明](proofs/rectangle-four-by-three.md)。
 
-> **2026-12-11 正方形盤面の証明状況**：3×3は両ルール・全rを解析的に証明済み。4×4はr=0,1,2を両ルールで証明済み、r=3は非不偏のみ証明済み。r≥3の残りは未証明。4×4全rのBoolean証明書は監査中であり、現時点では定理として扱わない。[全体進捗](proofs/square-board-3x3-4x4.md)・[証明書監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
+> **2026-12-11 正方形盤面の証明状況**：3×3は両ルール・全rを解析的に証明済み。4×4はr=0,1,2を両ルールで証明済み、r=3は非不偏のみ証明済み。不偏r≥3・非不偏r≥4は未証明。4×4全rのBoolean証明書は監査中であり、現時点では定理として扱わない。[全体進捗](proofs/square-board-3x3-4x4.md)・[証明書監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
 
 > **2026-12-11 幅4・隣接する(4,4)対の完全分類**：全列4以上で隣接する2列がともに4なら、右手番の必要S数は厳密に1。左端・中央・右端の3位置すべてを高さ上限なしで証明。Python独立再帰4,107チェック一致。[統合定理](proofs/width-four-adjacent-four-pair.md)・[検算](verification/verify_width_four_adjacent_four_pair.py)。
 
