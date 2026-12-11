@@ -1,4 +1,4 @@
-> **2026-12-11 4×4の全消去上限を完全分類**：非不偏L（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏N（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91状態の固定Boolean帰納式・基底層・反復ベクトル・2層一致を明示した有限状態証明書で無限範囲を閉じた。残るのは式表を短い人間向け戦略へ圧縮すること。[完全分類証明書](proofs/square-four-complete-classification-certificate.md)。
+> **2026-12-11 4×4全r分類証明書は監査中**：91状態の固定Boolean式とベクトルを記載した候補ファイルはあるが、各式の合法手木からの導出とr=0,1基底値の独立検証が未完了。従って非不偏r≥4、不偏r≥3の全r分類は未確定。詳細：[監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
 
 > **正方形盤面の完全分類**：3×3は両ルール・全rを解析的に証明済み。4×4は両ルール・全rの勝敗分類を有限状態Boolean帰納法で証明済み。個別のrを順に証明する作業は完了し、次の課題は91状態の式表を少数の戦略不変量へ圧縮すること。[4×4完全分類](proofs/square-four-complete-classification-certificate.md)・[構造定理](proofs/square-four-positive-budget-structure.md)。
 
