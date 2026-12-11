@@ -1,0 +1,10 @@
+2026-12-12; actual local Python runs, using direct Conway comparison and the same routines as verification/verify_width_two_centered_seven.py.
+local equalities/order classifications: 3371
+ordinary sum checks: 171
+exception (11,13): positive, twice fuzzy with star
+exceptional ladder equalities: 429
+sum size 1 : 11
+sum size 2 : 66
+sum size 3 : 286
+associativity 343, separation 21; mismatches=0
+4-term direct expansion timed out and is excluded from the successful counts. The general proof is analytic.
