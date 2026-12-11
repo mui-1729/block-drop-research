@@ -211,3 +211,8 @@
 
 - [README固定版](https://github.com/mui-1729/block-drop-research/blob/94d8e5b49a7200304b385ace50b54981a642a2b8/README.md)
 - [未解決問題固定版](https://github.com/mui-1729/block-drop-research/blob/94d8e5b49a7200304b385ace50b54981a642a2b8/OPEN-PROBLEMS.md)
+
+## 追加：評価代数
+
+- [幅2以下の5元評価代数](proofs/width-two-evaluation-monoid.md)
+- [独立検算](verification/verify_width_two_evaluation_monoid.py)
