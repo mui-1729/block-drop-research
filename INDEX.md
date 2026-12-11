@@ -216,3 +216,6 @@
 
 - [幅2以下の5元評価代数](proofs/width-two-evaluation-monoid.md)
 - [独立検算](verification/verify_width_two_evaluation_monoid.py)
+
+- [幅3・正方形不能局面の厳密値](proofs/width-three-no-square-game-values.md)
+- [独立検算器](verification/verify_width_three_no_square_values.py)
