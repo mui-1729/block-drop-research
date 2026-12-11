@@ -116,7 +116,7 @@ def build_tables(max_r=8):
     return states, tables
 
 
-STATES, TABLES = build_tables(8)
+STATES, TABLES = build_tables(9)
 assert len(STATES) == 3496
 assert TABLES[6] == TABLES[7] == TABLES[8]
 
@@ -325,7 +325,7 @@ def verify_high_budget_height_rule():
         values = {
             TABLES[r][board, 0]
             for board in boards
-            for r in (6, 7, 8)
+            for r in (6, 7, 8, 9)
         }
         assert len(values) == 1, ("height outcome depends on holes", h, values)
         value = next(iter(values))
@@ -345,7 +345,7 @@ def verify_high_budget_height_rule():
         for board in boards:
             seq = find_move(board, 0, move_name)
             assert seq is not None, ("height move illegal", h, move_name, board)
-            for r in (6, 7, 8):
+            for r in (6, 7, 8, 9):
                 final, remaining = play(seq, r)
                 successor_wins = (
                     win0(final, 1)
