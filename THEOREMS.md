@@ -56,6 +56,8 @@
 
 - [2×4・2×9の厳密値とup/star評価](proofs/shared-clear-width-two-up-values.md)：高さ4,9の幅2空盤面の全r値、C_j=1+j↑+(j偶数)*の等式、高さ6以上の共通6型再帰におけるup鎖継続の十分条件。通常独立和の(K,m,ε)評価は加算・xorで厳密合成。共有予算合成とは区別。[検算](verification/verify_width_two_up_values.py)・[実行ログ](results/width-two-up-values.txt)：498件一致。
 
+- [共有予算U型区画群の厳密値・最小勝敗モノイド](proofs/shared-budget-u-component-monoid.md)：永久隔離2×4のU型(0,2)区画群に真の共有消去予算rを与え、個数kから全rの厳密Conway値・勝敗・必勝手を直接評価。固定r>=1の追加U型文脈で最小r+3元モノイド、r=0で偶奇群。一般正方形の物理連結への適用は未証明。[検算](verification/verify_shared_budget_u_components.js)・[実行ログ](results/shared-budget-u-components.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅2の任意高さに対する無限小包囲と整数比較](proofs/width-two-universal-infinitesimal.md)。** 最小高さm>=5で任意の正二進有理数eに対しG<1+e、m>=10で1-e<G<1+e。m>=18では常に1+正無限小で閾値18は最小。m>=8の整数1との比較を全高さで完全分類。限定された独立和で区間数と正成分有無の加算・論理和評価が可能。新規40,199条件、旧2,031条件の実行検算は全て一致。厳密な無限小値の一般公式は未解決。
