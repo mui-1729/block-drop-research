@@ -35,6 +35,8 @@
 
 ## P2：共有消去予算を含む合成理論
 
+**追加成果（A）**：[占有数7打切り合同](proofs/shared-clear-saturated-count-congruence.md)でr>=2の占有数を7、初回消去出口を4で打ち切れる厳密合同を証明。[一般消去出口のラベル付きゲーム積](proofs/shared-clear-labelled-exit-product.md)で吸収勝者一定の仮定を外し、任意継続値を保存するラベル付き成分積と文脈優越を構成。[任意n>=7の正方形における着手除去族](proofs/shared-clear-square-local-dominance-family.md)でその優越を任意n>=7の仕切りなし正方形の具体的着手削除に適用。次は積を全直積展開しない数値的・構造的評価、r=1の圧縮、実到達局面での優越の発見・解析証明、空正方形の低残数基底。厳密合成の存在と高速評価公式の完成を区別する。
+
 **追加成果（A）**：[吸収境界ゲームの幅ランク](proofs/shared-clear-absorbing-width-rank.md)・[初回消去の相互作用グラフと通常和](proofs/shared-clear-interaction-graph-absorption-sum.md)で原盤面の初回消去に関する幅ランクと動的分割、吸収色一定での普通和による合成を証明。[弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)は一般の出口値に対してH不能成分の深度を高さ・残数と無関係に制限。[高さ14以上の幅2全コンパクト型の整数比較](proofs/shared-clear-width-two-tall-infinitesimals.md)は幅2のh>=14で全コンパクト型の無限小中心と整数比較を完成。次は一定色を仮定しない出口評価の合成、H可能成分の局所深度・値簡約、低残数4×4・5×5の境界基底の解析化、無限小型の厳密比較。上記は任意正方形の完全な評価公式ではない。
 
 **追加成果（A）**：[単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)。原ゲームに戻り、任意サイズの単調二層転送から比較可能な残数差dによる周期閉包、部分包囲からの高残数の勝敗保証、同一周期軌道の反鎖上界を証明。次は空盤面を含む小部分の上下包囲を幾何戦略で構成する。全状態ベクトルの比較例は有限計算であり、全正方形への条件の成立は未証明。
