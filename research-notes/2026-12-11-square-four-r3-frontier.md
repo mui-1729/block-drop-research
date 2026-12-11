@@ -1,6 +1,6 @@
 # 2026-12-11：4×4非不偏 r=3 の証明フロンティア（全r分類に統合）
 
-この研究ノートの未解決項目は、[4×4完全分類・有限状態帰納証明書](../proofs/square-four-complete-classification-certificate.md) に統合され、空盤面の全消去上限の分類まで確定した。
+この研究ノートの未解決項目は、[4×4全r分類の完全証明](../proofs/square-four-full-r-classification.md) に統合され、空盤面の全消去上限の分類まで確定した。
 
 ## 確定した空盤面の分類
 
