@@ -118,7 +118,7 @@ def build_tables(max_r=8):
 
 STATES, TABLES = build_tables(9)
 assert len(STATES) == 3496
-assert TABLES[6] == TABLES[7] == TABLES[8]
+assert TABLES[6] == TABLES[7] == TABLES[8] == TABLES[9]
 
 
 def value(board, turn, r):
@@ -368,7 +368,7 @@ def main():
     height_stats = verify_high_budget_height_rule()
 
     print("stable states:", len(STATES))
-    print("r=6,7,8 tables identical:", TABLES[6] == TABLES[7] == TABLES[8])
+    print("r=6..9 tables identical:", TABLES[6] == TABLES[7] == TABLES[8] == TABLES[9])
     print("opening seeds:", len(seeds))
     print("right-turn state/budget nodes:", len(winning_right_states))
     print("distinct right-turn boards:", len({b for b, _, _ in winning_right_states}))
