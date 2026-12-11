@@ -190,6 +190,7 @@ def main():
     # Equality at two consecutive indices proves the period forever.
     assert tables[table_preperiod] == tables[table_preperiod + period]
     assert tables[table_preperiod + 1] == tables[table_preperiod + period + 1]
+    assert tables[table_preperiod - 1] != tables[table_preperiod - 1 + period]
 
     # The first 28 terms before the full-table cycle already align with it.
     for r in range(empty_preperiod, table_preperiod):
