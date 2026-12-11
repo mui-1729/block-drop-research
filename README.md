@@ -1,3 +1,5 @@
+> **2026-12-11 幅5の解析的証明**：5×3非不偏は全有限rでL（消去残数の帰納法）、5×3不偏はr=0でN、5×5非不偏はr=0でR（13種類の局所応手と強い帰納法）。正のrの5×5の純解析証明は未完成。[証明](proofs/width-five-rectangles-analytic.md)。
+
 > **2026-12-11 4×3長方形盤面の完全分類（解析的証明）**：不偏・非不偏とも r=0 はN。r≥1は不偏P、非不偏R。全有限rを局所応手と帰納法で証明。[証明](proofs/rectangle-four-by-three.md)。
 
 > **2026-12-11 正方形盤面の解析的証明**：3×3は両ルール・全rを証明済み。4×4はr=0,1,2を両ルールで解析的に証明。非不偏r=3もLと解析的に証明。不偏r=3以降と非不偏r=4以降は未証明。次は4×4不偏r=3。[全体進捗](proofs/square-board-3x3-4x4.md)・[r=1証明](proofs/square-four-one-clear.md)・[r=2非不偏証明](proofs/square-four-two-clears-partizan.md)・[r=2不偏証明](proofs/square-four-two-clears-impartial.md)・[r=3非不偏の完全証明](proofs/square-four-three-clears-partizan.md)・[r=3の残課題](research-notes/2026-12-11-square-four-r3-frontier.md)。
