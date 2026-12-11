@@ -108,7 +108,7 @@ P\quad(6\le r\le28),
 \]
 であり、\(r\ge14\) では最小周期33を持つ。
 
-両定理の証明は、[4×4完全分類・有限状態帰納証明書](square-four-complete-classification-certificate.md)に記載した。証明の構成は次のとおり。
+これらの候補分類は[有限状態証明書案](square-four-complete-classification-certificate.md)に記載されているが、現時点では証明として未検証である。
 
 1. 消去後の安定盤面175種類を列高さベクトルで完全表現し、左右反転で91状態に正規化。
 2. 1着手の連鎖消去は最大2回。
