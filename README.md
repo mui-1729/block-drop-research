@@ -108,6 +108,7 @@
 | [results/verification-log.md](results/verification-log.md) | 独立検証の範囲と再現方法 |
 | [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | 未解決問題 |
 | [PROVENANCE.md](PROVENANCE.md) | 出典と再現性 |
+| [REFERENCES.md](REFERENCES.md) | 関連する既存研究・参考文献と本研究との相違点 |
 
 ## 証明と計算結果の区別
 
