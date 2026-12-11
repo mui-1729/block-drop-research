@@ -1,0 +1,43 @@
+6×6非不偏ゲームの独立再現ログ
+Date: 2026-12-11
+Environment: Python 3.13, standard library only
+Command: python3 verification/width_six_square_nonimpartial.py
+
+board=6x6
+reachable states (with turn)=22236
+states by turn: Left=11819, Right=10417
+transitions=173812
+transitions by clear events={0: 25494, 1: 88036, 2: 60282}
+maximum clear events in one move=2
+no-clear height states memoized=141056
+terminal states by turn: Left=264, Right=0
+state graph SHA256=435cab95d8d386e43d7a28550b70cecaf410e94997c5f68e7b6ae359035e89e3
+transition graph SHA256=e27bfe5f07686e82a0d8232ee2e0b48282b1b7a7d5edf7077fe83ce5ef56757b
+full state-vector SHA256 by r:
+r=0 61cdfd1e30a0d4c69b277d163d4793deff545f3d1a098b0b1554940cae4ffb2e
+r=1 0c9eed18adf1b1b84466f1e1d9ff699cac5a148f3f20244e75f582c56fd1f326
+r=2 7e2ff1592cfaf8e8d0d6d1a222571ac943b3a88d03a0834fa3c0f303ad6d7813
+r=3 cacc9004c2c9afa517a4db4b37a7ae88a46b0606f3aab64cba9d676c6a89fb0a
+r=4 1d2e15b7147a8477f4936ac1382d792eb610aa20fe06655233e3edd585e27b57
+r=5 84bc1f66c1e62e7b023c6dba1c1d56008027fd1dea715d90202fcf7cffce3141
+r=6 84bc1f66c1e62e7b023c6dba1c1d56008027fd1dea715d90202fcf7cffce3141
+r=7 84bc1f66c1e62e7b023c6dba1c1d56008027fd1dea715d90202fcf7cffce3141
+
+left-winning states by r=[10522, 10207, 4734, 1330, 14, 0, 0, 0]
+empty board, Left to move=[1, 0, 0, 0, 0, 0, 0, 0]
+empty board, Right to move=[0, 0, 0, 0, 0, 0, 0, 0]
+
+PASS: W_5 = W_6 = W_7 = 0 on every reachable state.
+PASS: the all-zero vector is a fixed point (no Right terminal states).
+PASS: at r=0 Left's unique winning opening is central S3; Right can win with H1.
+Right response after Left's first move (1-based positions):
+  V1->H1, V2->H2, V3->H2, V4->H3, V5->H3, V6->H4
+  S1->H4, S2->H4, S3->H1 (except r=2: H2), S4->H1, S5->H1
+PASS: for r=1..7 every Left opening loses; this H-response rule defeats all 11 openings.
+PASS: Right can open with S1 for every r>=1.
+CONCLUSION: empty 6x6 is N at r=0 and R for every finite r>=1.
+
+Self-test:
+PASS 4x4: ((1,1),(1,1),(1,1),(1,1),(0,1),(0,1),(0,1),(0,1),(0,0))
+PASS 5x5: ((0,0),(1,1),(1,1),(1,1),(1,1),(1,1),(1,1),(1,1))
+PASS 6x6: ((1,0),(0,0),(0,0),(0,0),(0,0),(0,0),(0,0),(0,0))
