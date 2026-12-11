@@ -1,8 +1,8 @@
 > **幅4証明監査（2026-12-11）**：左端(4,4)対の旧応手V2は k=8 で追加S2を要するため誤り。k≥7ではV3で同族の小さい局面へ帰着する強い帰納法に修正し、結論S1を維持。対称族(4,n,n,n)のS2/S3即時封鎖と端列1への幅3公式適用は撤回。周期予想は未証明。[修正証明](proofs/width-four-minimum-four-left-pair.md)・[対称族ノート](research-notes/width-four-minimum-four-symmetric-family.md)。
 
-> **2026-12-11 4×4全r分類証明書は監査中**：91状態の固定Boolean式とベクトルを記載した候補ファイルはあるが、各式の合法手木からの導出とr=0,1基底値の独立検証が未完了。従って非不偏r≥4、不偏r≥3の全r分類は未確定。詳細：[監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
+> **2026-12-11 4×4全r分類：証明済み**。非不偏L（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏N（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。[完全証明](proofs/square-four-full-r-classification.md)。この項目は未解決問題から除外。
 
-> **正方形盤面の証明状況**：3×3は両ルール・全rを解析的に証明済み。4×4はr=0,1,2を両ルールで証明済み、r=3は非不偏のみ証明済み。4×4全rの有限状態証明書は監査中であり、まだ証明済み範囲に含めない。[証明進捗](proofs/square-board-3x3-4x4.md)。
+> **正方形盤面の証明状況**：3×3は不偏・非不偏とも全r、4×4も両ルールとも全有限rの空盤面分類を証明済み。[4×4完全証明](proofs/square-four-full-r-classification.md)。
 
 > **幅4一様高さの新予想（未証明）**：右手番・消去なしで \(F_R(h,h,h,h)=1\) if \(h\equiv0,4\pmod5\)、otherwise 2。高さ4〜50の47値で有限minimaxと一致。数学的証明は未完成。[研究ノート](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)・[再現コード](verification/discover_width_four_uniform_period5.py)。
 
