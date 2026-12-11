@@ -6,13 +6,13 @@
 
 > **2026-12-11 5×5正の消去上限の解析的帰着**：左先手の中央V3と両先手の初手応手表により、5×5非不偏ゲームを11残余形へ帰着。残数0〜8の有限戦略閉包は296右手番状態・1,267左応手で検証。これは初期帰着と有限証明書であり、残余核を少数の一般補題に圧縮する純解析的証明は未完成。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証コード](verification/width_five_h5_strategy_reduction.py)。
 
-> **2026-12-11 4×4完全分類証明書の監査中**：91状態のBoolean式と反復ベクトルをまとめた候補証明書を追加したが、式がゲーム規則から正しく導かれること、および基底ベクトルが実際のゲーム値であることの独立検証が未完了。したがって全r分類は未確定として扱う。[監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)・[候補証明書](proofs/square-four-complete-classification-certificate.md)。
+> **2026-12-11 4×4全r分類を完全証明**：非不偏はL（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏はN（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91安定状態の固定Boolean帰納式をゲーム規則から独立生成し、r=0,1の基底値も占有マスクから再計算。全掲載ベクトル一致と無限尾部の帰納閉包を検証。[完全証明](proofs/square-four-full-r-classification.md)・[規則由来検証器](verification/verify_square_four_rule_derived_recurrence.py)。
 
 > **2026-12-11 幅5の解析的証明**：5×3非不偏は全有限rでL（消去残数の帰納法）、5×3不偏はr=0でN、5×5非不偏はr=0でR（13種類の局所応手と強い帰納法）。正のrの5×5の純解析証明は未完成。[証明](proofs/width-five-rectangles-analytic.md)。
 
 > **2026-12-11 4×3長方形盤面の完全分類（解析的証明）**：不偏・非不偏とも r=0 はN。r≥1は不偏P、非不偏R。全有限rを局所応手と帰納法で証明。[証明](proofs/rectangle-four-by-three.md)。
 
-> **2026-12-11 正方形盤面の証明状況**：3×3は両ルール・全rを解析的に証明済み。4×4はr=0,1,2を両ルールで証明済み、r=3は非不偏のみ証明済み。不偏r≥3・非不偏r≥4は未証明。4×4全rのBoolean証明書は監査中であり、現時点では定理として扱わない。[全体進捗](proofs/square-board-3x3-4x4.md)・[証明書監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)。
+> **2026-12-11 正方形盤面の証明状況**：3×3は両ルール・全r、4×4も両ルール・全有限rの空盤面勝敗分類を証明済み。[4×4完全証明](proofs/square-four-full-r-classification.md)・[全体進捗](proofs/square-board-3x3-4x4.md)。
 
 > **2026-12-11 幅4・隣接する(4,4)対の完全分類**：全列4以上で隣接する2列がともに4なら、右手番の必要S数は厳密に1。左端・中央・右端の3位置すべてを高さ上限なしで証明。Python独立再帰4,107チェック一致。[統合定理](proofs/width-four-adjacent-four-pair.md)・[検算](verification/verify_width_four_adjacent_four_pair.py)。
 
@@ -121,8 +121,9 @@
 
 | ファイル | 内容 |
 |---|---|
-| [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 4×4両ルール・全r分類の候補証明書（監査中） |
-| [verification/verify_square_four_classification_certificate.py](verification/verify_square_four_classification_certificate.py) | 4×4候補式・掲載ベクトルの内部整合性チェッカー（規則からの導出は未検証） |
+| [proofs/square-four-full-r-classification.md](proofs/square-four-full-r-classification.md) | 4×4両ルール・全r分類の有限状態帰納証明 |
+| [proofs/square-four-complete-classification-certificate.md](proofs/square-four-complete-classification-certificate.md) | 旧候補Boolean式表・比較用ベクトルの保管資料（式表は正式証明に不使用） |
+| [verification/verify_square_four_rule_derived_recurrence.py](verification/verify_square_four_rule_derived_recurrence.py) | 4×4の規則由来式生成・基底再計算・周期閉包の検証器 |
 | [RULES.md](RULES.md) | ゲームの定義・座標表現 |
 | [proofs/width-two.md](proofs/width-two.md) | 幅2・消去ありの必勝戦略 |
 | [proofs/width-two-no-clear.md](proofs/width-two-no-clear.md) | 幅2・消去なしの全高さ分類 |
