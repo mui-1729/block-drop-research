@@ -94,7 +94,7 @@
 
 4×4全r分類を主張する候補の有限状態証明書は[監査中](../research-notes/2026-12-11-square-four-certificate-audit.md)であり、現段階では定理として採用しない。
 
-**定理5（非不偏）。** 空盤面の4×4非不偏ゲームは
+**未証明の予想（非不偏・探索値）。** 空盤面の4×4非不偏ゲームは
 \[
 L\quad(0\le r\le3),\qquad
 P\quad(4\le r\le7),\qquad
