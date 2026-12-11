@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [幅2・高さ6の厳密値と非周期性](proofs/shared-clear-width-two-height-six-nonperiodic-values.md)
+- [2×6厳密値の検算](verification/verify_width_two_height_six_values.py)・[実行ログ](results/width-two-height-six-values.txt)
+
 - [残数差付き一様比較証明](proofs/shared-clear-shifted-comparison-certificates.md)
 
 - [一様整数包囲と消去境界のConway優越](proofs/shared-clear-uniform-bounds-and-exit-dominance.md)
