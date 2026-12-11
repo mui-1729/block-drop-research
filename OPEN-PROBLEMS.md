@@ -27,6 +27,8 @@
 
 ## P2：共有消去予算を含む合成理論
 
+**追加成果（A）**：[一様整数包囲と消去境界のConway優越](proofs/shared-clear-uniform-bounds-and-exit-dominance.md)。w>=2,h>=5で空盤面・安定コンパクト盤面の全r値を±floor(wh/3)に一様包囲、任意生盤面へ拡張。初回消去出口ラベルの包含による全正残数のConway優越を証明。次は出口変数間の順序を局所幾何から導出し、無消去形式の優越・可逆手を簡約する。整数包囲だけでは値の最終周期性は従わないので、birthday/無限小構造の制約は別課題。
+
 **追加成果（A）**：[活性列・穴和集合の統合商](proofs/shared-clear-active-hole-union-quotient.md)。mainの穴和集合商と research/shared-clear-conway-enclosures の活性窓合同を統合し、両方より粗い厳密文脈合同を得た。次は初回消去境界の値を変数とする比較・優越規則を幾何学的に簡約し、値の評価と必勝手抽出に結び付ける。ブランチ全体の統合・査読は別途行う。
 
 **追加成果（A）**：[穴和集合による厳密局面商](proofs/shared-clear-hole-union-quotient.md)で消去なしの着手も含む厳密評価・物理連結合同を構築。[Conway値の有限比較周期定理](proofs/shared-clear-conway-comparison-periodicity.md)で有限比較文脈の周期性、標準形birthday有界性との同値を証明。次は局面商をさらに粗くする優越・可逆手・資源依存の比較規則、正方形の標準形birthdayの有界性/非有界性を研究する。効率的な任意局面の勝敗公式は未解決。
