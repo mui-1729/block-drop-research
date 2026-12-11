@@ -1,0 +1,3 @@
+2026-12-12. Executed with Python 3: python verification/verify_width_two_up_values.py
+PASS: 498 equality/order conditions; r=0..20, C_0..C_44; 2983 raw forms
+Finite sanity checks only; the all-budget proof is analytic.
