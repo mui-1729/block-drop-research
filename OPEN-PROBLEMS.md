@@ -1,3 +1,7 @@
+> **2026-12-11 5×5不偏の周期930を独立再現・証明書化**：空盤面列はr=337から最小周期930、全安定状態表はr=365から最小周期930。有限状態漸化式で厳密確認。未解決は周期930をGrundy数や少数の組合せゲーム理論的補題に還元すること。[証明](proofs/impartial-five-by-five-period-930.md)。
+
+> **2026-12-11 5×5非不偏・全有限r≥1の構成的戦略証明書**：高残数の高さベクトル不変量と低残数の有限応手閉包を接続。純解析的な低残数応手の圧縮は継続課題。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)。
+
 > **幅4証明監査（2026-12-11）**：左端(4,4)対の旧応手V2は k=8 で追加S2を要するため誤り。k≥7ではV3で同族の小さい局面へ帰着する強い帰納法に修正し、結論S1を維持。対称族(4,n,n,n)のS2/S3即時封鎖と端列1への幅3公式適用は撤回。周期予想は未証明。[修正証明](proofs/width-four-minimum-four-left-pair.md)・[対称族ノート](research-notes/width-four-minimum-four-symmetric-family.md)。
 
 > **2026-12-11 4×4全r分類：証明済み**。非不偏L（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏N（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。[完全証明](proofs/square-four-full-r-classification.md)。この項目は未解決問題から除外。
