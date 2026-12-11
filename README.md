@@ -1,3 +1,5 @@
+> **幅4証明監査（2026-12-11）**：左端(4,4)対の旧応手V2は k=8 で追加S2を要するため誤り。k≥7ではV3で同族の小さい局面へ帰着する強い帰納法に修正し、結論S1を維持。対称族(4,n,n,n)のS2/S3即時封鎖と端列1への幅3公式適用は撤回。周期予想は未証明。[修正証明](proofs/width-four-minimum-four-left-pair.md)・[対称族ノート](research-notes/width-four-minimum-four-symmetric-family.md)。
+
 > **2026-12-11 5×5非不偏・高消去残数の高さベクトル定理**：左手番ではr≥6の勝敗が内部の穴に依存せず、762種類の到達可能高さベクトルのうち756が左必勝、6が右必勝。750個の低列を含む勝ち形には高さだけで選べるV規則、残る4形にはS1/S4の規則を得た。1手最大2消去とr=6,7,8表の一致で全r≥6へ拡張。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証コード](verification/width_five_h5_strategy_reduction.py)。
 
 > **2026-12-11 5×5正の消去上限の解析的帰着**：左先手の中央V3と両先手の初手応手表により、5×5非不偏ゲームを11残余形へ帰着。残数0〜8の有限戦略閉包は296右手番状態・1,267左応手で検証。これは初期帰着と有限証明書であり、残余核を少数の一般補題に圧縮する純解析的証明は未完成。[研究ノート](research-notes/2026-12-11-width-five-positive-clear-reduction.md)・[検証コード](verification/width_five_h5_strategy_reduction.py)。
