@@ -4,6 +4,7 @@ python3 verification/verify_square_four_rule_derived_recurrence.py
 Environment:
 Python 3.13, standard library only.
 GitHub Actions run: https://github.com/mui-1729/block-drop-research/actions/runs/48716810985 (success, commit 517309b840f9a3b9a2ae8945cb6504694d43ada0).
+Latest proof-document run: https://github.com/mui-1729/block-drop-research/actions/runs/48717050882 (success, commit b47cfc35be8a6fc8481286b55090ba6d34b8e21d).
 Input vector archive: proofs/square-four-complete-classification-certificate.md
 
 Output:
