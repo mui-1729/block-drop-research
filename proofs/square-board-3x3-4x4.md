@@ -95,17 +95,19 @@
 [4×4全r分類の完全証明](square-four-full-r-classification.md)により、両ルールのすべての有限な消去上限が確定した。証明は91種類の安定盤面に対する規則由来の固定Boolean帰納式、独立に再計算した基底層、および周期・固定点の帰納閉包による。
 
 **非不偏：**
-\\[
-L\\ (0\\le r\\le3),\\qquad P\\ (4\\le r\\le7),\\qquad R\\ (r\\ge8).
-\\]
+
+\[
+L\ (0\le r\le3),\qquad P\ (4\le r\le7),\qquad R\ (r\ge8).
+\]
 
 **不偏：**
-\\[
-N\\ (0\\le r\\le5),\\qquad P\\ (6\\le r\\le28),
-\\]
-かつ空盤面の勝敗列は \\(r\\ge14\\) で最小周期33。1周期 \\(r=14,\\ldots,46\\) のP区間は14〜28、32、36〜39、N区間は29〜31、33〜35、40〜46。
 
-検証器： [規則由来の独立再導出](../verification/verify_square_four_rule_derived_recurrence.py)。旧候補式表は正式証明の根拠に使用しない。
+\[
+N\ (0\le r\le5),\qquad P\ (6\le r\le28),
+\]
+かつ空盤面の勝敗列は \(r\ge14\) で最小周期33。1周期 \(r=14,\ldots,46\) のP区間は14〜28、32、36〜39、N区間は29〜31、33〜35、40〜46。
+
+検証器：[規則由来の独立再導出](../verification/verify_square_four_rule_derived_recurrence.py)。旧候補式表は正式証明の根拠に使用しない。
 
 ## 研究方針
 
