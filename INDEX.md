@@ -62,6 +62,8 @@
 - [width-five-positive-budget-structure.md](proofs/width-five-positive-budget-structure.md)
 - [width-five-rectangles-analytic.md](proofs/width-five-rectangles-analytic.md)
 - [width-four-adjacent-four-pair.md](proofs/width-four-adjacent-four-pair.md)
+- [width-four-distance-two-four-pair.md](proofs/width-four-distance-two-four-pair.md)
+- [verify_width_four_distance_two_four_pair.py](verification/verify_width_four_distance_two_four_pair.py)
 - [width-four-barrier.md](proofs/width-four-barrier.md)
 - [width-four-budget-families.md](proofs/width-four-budget-families.md)
 - [width-four-end-one-congruence.md](proofs/width-four-end-one-congruence.md)
