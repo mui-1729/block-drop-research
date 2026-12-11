@@ -74,6 +74,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-infinitesimal-hierarchy.md](proofs/width-three-infinitesimal-hierarchy.md)
+- [common-right-ladder-lexicographic.md](proofs/common-right-ladder-lexicographic.md)
+- [verify_width_three_infinitesimal_hierarchy.py](verification/verify_width_three_infinitesimal_hierarchy.py)
+- [verify_common_right_ladder_lexicographic.py](verification/verify_common_right_ladder_lexicographic.py)
+- [width-three-infinitesimal-hierarchy.txt](results/width-three-infinitesimal-hierarchy.txt)
+- [common-right-ladder-lexicographic.txt](results/common-right-ladder-lexicographic.txt)
+
 - [width-two-centered-seven-element-algebra.md](proofs/width-two-centered-seven-element-algebra.md)
 - [verify_width_two_centered_seven.py](verification/verify_width_two_centered_seven.py)
 - [width-two-centered-seven.txt](results/width-two-centered-seven.txt)
