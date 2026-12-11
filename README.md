@@ -1,3 +1,5 @@
+> **2026-12-11 5×5正の消去予算の構造定理**：安定コンパクト盤面は列高さベクトル619個（左右反転328類）に厳密に帰着。1手の連鎖消去は最大2回。右は安定状態から高々3手で消去または左の着手不能を強制する。いずれも高さ5のゲーム規則からの直接証明で、全状態探索に依存しない。4×4の91類・二層帰納と同じ核を5×5へ拡張。[証明](proofs/width-five-positive-budget-structure.md)。空盤面の全r≥1を手計算の局所補題だけで閉じる課題は継続。
+
 > **2026-12-11 6×6非不偏・全有限rの空盤面分類**：r=0はN、r≥1はR。到達可能22,236状態・173,812遷移を構成し、1手最大2消去、全状態ベクトルW5=W6=W7=0、右手番終端なしから無限尾部を固定点で閉じた。4×4・5×5と同じ有限状態消去予算帰納法に適合。[証明](proofs/square-six-nonimpartial-classification.md)・[検証器](verification/width_six_square_nonimpartial.py)・[実行ログ](results/square-six-nonimpartial-verification.txt)。
 
 > **2026-12-11** 端列1の対称族 W_n=F_R(1,n,n,n) を解析的に確定：n≡1,2 (mod 4) または n=3 は∞、それ以外は floor((n+1)/4)。幅3の合同族A_k (k≥1), B_k (k≥0) も端列1へ拡張。JavaScript独立再帰で789族局面と40対称局面を照合し不一致0。Python再現コードは追加済みだが未実行。一般の端列1およびB/C補助族は未解決。[証明](proofs/width-four-end-one-congruence.md)。
