@@ -1,0 +1,24 @@
+Command:
+python3 verification/verify_square_four_rule_derived_recurrence.py
+
+Environment:
+Python 3.13, standard library only.
+Input vector archive: proofs/square-four-complete-classification-certificate.md
+
+Output:
+PASS: 91 compact stable states; both turn modes.
+PASS: U0,U1,P0,P1 independently recomputed from occupancy masks.
+PASS: rule-derived formulas reproduce all published U00..U16 and P00..P62 vectors.
+PASS: non-impartial classification: L (r=0..3), P (r=4..7), R (r>=8).
+PASS: impartial classification: N (r=0..5), P (r=6..28), period 33 from r>=14.
+Formula SHA256 (partizan): bbd39105f9b5832a5c75a894398a446a2ad1dbf8d18d8f85adf493691d5670d2
+Formula SHA256 (impartial): ef82cdffd45dc82d454b25d4040e05b3c93c5eab3d595199229526b5baa7df32
+Episode states visited (partizan, impartial): 411 311
+Base recursion cache sizes: 866 411 556 311
+
+Interpretation:
+- All 91 stable reflection classes are covered.
+- Both r=0 and r=1 base layers are recomputed from the move/clear rules.
+- The two-layer Boolean recurrence is regenerated from the legal move rules, not loaded from the legacy formula table.
+- Every published full-state vector U00..U16 and P00..P62 matches component by component.
+- The non-impartial zero tail and impartial period-33 closure are verified.
