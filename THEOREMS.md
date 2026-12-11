@@ -54,6 +54,8 @@
 
 - [幅2・高さ6の厳密値と非周期性](proofs/shared-clear-width-two-height-six-nonperiodic-values.md)：元ルールの2×6空長方形でE_0=1、E_r=F_(2r−1)、F_0=1+*、F_(j+1)={2|F_j}。全rの解析的帰納証明。値は厳密増加、r>=2で2<E_r<3、birthday=2r+1。固定有限盤面のConway標準形の非周期性を証明（正方形は別問題）。[検算コード](verification/verify_width_two_height_six_values.py)・[実行ログ](results/width-two-height-six-values.txt)：1799件一致。
 
+- [2×4・2×9の厳密値とup/star評価](proofs/shared-clear-width-two-up-values.md)：高さ4,9の幅2空盤面の全r値、C_j=1+j↑+(j偶数)*の等式、高さ6以上の共通6型再帰におけるup鎖継続の十分条件。通常独立和の(K,m,ε)評価は加算・xorで厳密合成。共有予算合成とは区別。[検算](verification/verify_width_two_up_values.py)・[実行ログ](results/width-two-up-values.txt)：498件一致。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅2・最小空き高さ6〜8の厳密値](proofs/width-two-minimum-six-eight-exact.md)。** G(6,M)=E_(floor(M/3)−2)、E_0=1、E_(j+1)={E_j|{1|*}}。最小7は剰余類別U/T型、最小8は1+U_floor((M−8)/3)。最小6・8はL、最小7はN。E_j−1はj>=1で正の無限小。882局面・79順序・312上界の実行検算、不一致0。
