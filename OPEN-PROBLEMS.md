@@ -31,6 +31,8 @@
 
 ## P2：共有消去予算を含む合成理論
 
+**追加成果（A）**：[吸収境界ゲームの幅ランク](proofs/shared-clear-absorbing-width-rank.md)・[初回消去の相互作用グラフと通常和](proofs/shared-clear-interaction-graph-absorption-sum.md)で原盤面の初回消去に関する幅ランクと動的分割、吸収色一定での普通和による合成を証明。[弱支持列ランクとH不能区間](proofs/shared-clear-weak-support-rank.md)は一般の出口値に対してH不能成分の深度を高さ・残数と無関係に制限。[高さ14以上の幅2全コンパクト型の整数比較](proofs/shared-clear-width-two-tall-infinitesimals.md)は幅2のh>=14で全コンパクト型の無限小中心と整数比較を完成。次は一定色を仮定しない出口評価の合成、H可能成分の局所深度・値簡約、低残数4×4・5×5の境界基底の解析化、無限小型の厳密比較。上記は任意正方形の完全な評価公式ではない。
+
 **追加成果（A）**：[単調二層転送の高残数周期・部分包囲定理](proofs/shared-clear-monotone-tail-theorems.md)。原ゲームに戻り、任意サイズの単調二層転送から比較可能な残数差dによる周期閉包、部分包囲からの高残数の勝敗保証、同一周期軌道の反鎖上界を証明。次は空盤面を含む小部分の上下包囲を幾何戦略で構成する。全状態ベクトルの比較例は有限計算であり、全正方形への条件の成立は未証明。
 
 **追加成果（A）**：[異種2×4区画の全勝敗](proofs/shared-budget-mixed-height-four-outcomes.md)・[異種2×4の最小勝敗モノイド](proofs/shared-budget-mixed-height-four-minimal-monoid.md)でE/Q/U/P型の全混合の勝敗と最小勝敗商を証明。[E/Q/Pの厳密値代数](proofs/shared-budget-eq-exact-algebra.md)でUなしの厳密値、正残数の値一定性、全r共通の繰り上がり合成を証明。[Q型個数の閾値合同](proofs/shared-budget-q-threshold-congruence.md)でUを追加すると旧Q打消しが不成立な反例、q>=rでの厳密偶奇合同を証明。次はU混合の厳密値、e,uの圧縮、および原ゲームにおける分離条件（境界横消去・外部詰めを保存するインターフェース）へ進む。永久隔離モデルから空の正方形の勝敗を直ちに導けるとは主張しない。
