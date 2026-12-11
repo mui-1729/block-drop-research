@@ -52,6 +52,8 @@
 
 - [残数差付き一様比較証明](proofs/shared-clear-shifted-comparison-certificates.md)：異なる残数・消費数、同成分応手を許す有限比較証明の整礎帰納定理（A）。同期比較の特殊形を4×4の231代表状態で探索し1,541順序対を保証（計算による候補発見）。実到達兄弟手の非自明な削減は未達。任意安定入力で厳密優越の直接例。
 
+- [幅2・高さ6の厳密値と非周期性](proofs/shared-clear-width-two-height-six-nonperiodic-values.md)：元ルールの2×6空長方形でE_0=1、E_r=F_(2r−1)、F_0=1+*、F_(j+1)={2|F_j}。全rの解析的帰納証明。値は厳密増加、r>=2で2<E_r<3、birthday=2r+1。固定有限盤面のConway標準形の非周期性を証明（正方形は別問題）。[検算コード](verification/verify_width_two_height_six_values.py)・[実行ログ](results/width-two-height-six-values.txt)：1799件一致。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅2・最小空き高さ5の厳密値](proofs/width-two-minimum-five-exact.md)。** G(5,M)=D_floor((M-4)/3)、D_0=0、D_(j+1)={D_j|{1|0}}。D_1=1、j>=2は厳密増加する1+正無限小。二進有理数値とこの族の独立和の勝敗を数値部と無限小の有無で判定できる。296局面・98順序・364上界の独立検算、不一致0。
