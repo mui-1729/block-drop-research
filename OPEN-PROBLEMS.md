@@ -1,5 +1,8 @@
 # 未解決問題・証明待ち
 
+> **2026-12-11 幅4の最小高さ2・3を完全分類**：正の4列・右手番・消去なしで、最小高さ2なら右必勝。最小高さ3なら左がSを高々1回で勝つ唯一の形は中央2列が3で、端の最大が6以上の場合。それ以外は右必勝。高さ上限なしの直接証明。Python独立再帰で合計46,800状態を検算し不一致0。7×7証明書は364状態へ縮小。[最小2](proofs/width-four-minimum-two.md)・[最小3](proofs/width-four-minimum-three.md)・[研究ノート](research-notes/2026-12-11-width-four-low-minima.md)。
+
+
 > **2026-12-11 幅3の完全分類**：消去なし・右手番・正の独立3列で、予備Vなしの勝敗と必要S数を最小高さmod4と隣接最小値差mod5で完全に証明。さらに最小高さ3/4の予備V1・S1保証を証明。7×7固定表は378状態へ縮小。[完全分類](proofs/width-three-mod4-exact.md)・[予備手定理](proofs/width-three-one-reserve.md)・[進捗](research-notes/2026-12-11-width-three-exact.md)。
 
 
