@@ -1,4 +1,4 @@
-> **2026-12-11 4×4の全消去上限を完全分類**：非不偏はL（r=0〜3）、P（r=4〜7）、R（r≥8）。不偏はN（r=0〜5）、P（r=6〜28）、r≥14で最小周期33。91種類の反転同値な安定盤面に対する固定Boolean帰納式、基底層、反復ベクトル、2層一致を明示した有限状態証明書を追加。短い人間向け戦略への圧縮は今後の改善課題。[完全分類の証明書](proofs/square-four-complete-classification-certificate.md)・[全rの構造定理](proofs/square-four-positive-budget-structure.md)。
+> **2026-12-11 4×4完全分類証明書の監査中**：91状態のBoolean式と反復ベクトルをまとめた候補証明書を追加したが、式がゲーム規則から正しく導かれること、および基底ベクトルが実際のゲーム値であることの独立検証が未完了。したがって全r分類は未確定として扱う。[監査ノート](research-notes/2026-12-11-square-four-certificate-audit.md)・[候補証明書](proofs/square-four-complete-classification-certificate.md)。
 
 > **2026-12-11 幅5の解析的証明**：5×3非不偏は全有限rでL（消去残数の帰納法）、5×3不偏はr=0でN、5×5非不偏はr=0でR（13種類の局所応手と強い帰納法）。正のrの5×5の純解析証明は未完成。[証明](proofs/width-five-rectangles-analytic.md)。
 
