@@ -1,0 +1,6 @@
+$ python verification/verify_width_two_infinitesimal.py
+previous exact formulas: 1178 equalities
+previous strict and infinitesimal checks: 853
+comparison with 1: 5621
+dyadic upper bounds: 18954 lower bounds: 15624
+threshold 18 sharp; mismatches=0
