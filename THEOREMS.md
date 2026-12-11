@@ -1,0 +1,70 @@
+# 定理一覧と証明の水準
+
+[README](README.md) / [数理モデル](THEORY.md) / [今後の方向性](OPEN-PROBLEMS.md) / [全ファイル索引](INDEX.md)
+
+2026-12-11 の整理時点。A=構造的な解析証明、B=有限戦略・有限状態証明書、C=計算による予想/報告。以下は既存文書が主張する証明とその水準の整理であり、全証明の新規査読ではない。旧ノートで「未完成」と書かれた問題は、後続証明書があればその水準に限って更新する。
+
+## 1. 非不偏・正方形・空盤面
+
+| サイズ | 全有限rの勝敗 | 水準 | 正本 |
+|---|---|---|---|
+| 3×3 | L | A | [3×3直接証明](proofs/square-board-3x3-4x4.md) |
+| 4×4 | L:0〜3、P:4〜7、R:8以上 | B | [全r明示戦略](proofs/square-four-all-clears-direct-strategy.md) |
+| 5×5 | R:0、L:1以上 | B | [全r明示戦略](proofs/square-five-all-clears-direct-strategy.md) |
+| 6×6 | N:0、R:1以上 | B | [全r明示戦略](proofs/square-six-all-clears-direct-strategy.md) |
+| 7×7 | L | B | [全r明示戦略](proofs/seven-all-clears-direct-strategy.md) |
+
+戦略表の規模：4×4は390行（887展開条件）、5×5は高残数14形と低残数境界を含む新規71行および既存の基底証明、6×6は8,704行、局所定理による[圧縮版](proofs/square-six-all-clears-local-compression-table.md)は5,007行。7×7は正残数395条件・残数0の23,263行（[正残数](results/seven-explicit-positive-strategy.txt)・[終盤](results/seven-explicit-zero-strategy.txt)）。これらの行数は表現形式が異なるため直接の計算量比較には使わない。7×7の証明は正方形使用数の最適上限3を同時に保証するものではない。
+
+### 不偏版
+
+| サイズ | 結果 | 水準・証明 |
+|---|---|---|
+| 3×3 | 全有限rでN | A：[直接証明](proofs/square-board-3x3-4x4.md) |
+| 4×4 | r=0〜5でN、6〜28でP、r>=14で最小周期33 | B：[完全分類](proofs/square-four-full-r-classification.md) |
+| 5×5 | 空盤面の勝敗列はr=337から最小周期930、到達可能安定盤面の勝敗表はr=365から最小周期930 | B：[周期930証明](proofs/impartial-five-by-five-period-930.md) |
+| 6×6・7×7 | 本一覧では全r証明を確定していない | 未解決 |
+
+4×4のr=14〜46のPは14〜28,32,36〜39、その他N。5×5の周期は勝敗の周期であり、SG数の周期そのものとは異なる。
+
+## 2. 任意幅・高さの共通定理（A）
+
+- [有限性・最終周期性](proofs/periodicity.md)：(r,空きマス数) の辞書式順位と勝敗表の二層漸化式。
+- [消去写像・安定盤面数・右の消去強制](proofs/general-compact-clear-structure.md)：一手最大2消去、コンパクト消去写像の冪等性、安定状態の数え上げ。
+- [有限状態帰納法](proofs/finite-clear-budget-recurrence.md)：固定点と周期の十分条件。今回の整理で固定点の条件を修正。
+- [一般リセット定理](proofs/general-reset-theorem.md)：消去なしの高さ障壁から全rへ帰着。
+- [低高さリセット](proofs/low-compact-reset-height-two.md)：占有高さ2以下の局所応手と基底への帰着（勝敗の基底は別証明）。
+- [THEORY.md](THEORY.md)：SG表の最終周期性の一般証明、Conway値、独立和の条件。
+
+## 3. 消去なしの局所理論
+
+すべて空き高さベクトル。F_R(x) は右手番で左が勝つための最小最悪S使用数、F_L(x) は左手番での値。勝てない場合は∞。これらはゲーム値そのものではない。
+
+| テーマ | 主結果と入口 |
+|---|---|
+| 幅2 | [空盤面の分類](proofs/width-two-no-clear.md)、[合同応手と予備V/Sの共有](proofs/width-two-pooled-responses.md) |
+| 幅3 | [mod4・mod5の厳密F_R分類](proofs/width-three-mod4-exact.md)、[予備手1回の保証](proofs/width-three-one-reserve.md) |
+| 幅4 | [高さ障壁6](proofs/width-four-barrier.md)、[最小2](proofs/width-four-minimum-two.md)、[最小3](proofs/width-four-minimum-three.md)、[隣接(4,4)対](proofs/width-four-adjacent-four-pair.md)、[内部1](proofs/width-four-interior-one.md)、[端1](proofs/width-four-end-one-congruence.md) |
+| 幅4の未解決族 | [一様高さ周期5予想](research-notes/2026-12-11-width-four-uniform-period5-conjecture.md)、[最小4の対称族](research-notes/width-four-minimum-four-symmetric-family.md)、[周期4下界](proofs/width-four-period-four-lower-bound.md) |
+| 幅5 | [全高さ分類（B）](proofs/width-five-classification.md)、[高さ障壁7（B）](proofs/capped-height-barrier.md)、[高さ7のS必要数1（B）](proofs/width-five-h7-one-square.md) |
+| 幅2/3・空き高さ0〜6 | [左手番の右必勝条件と合成](proofs/square-six-local-right-second-classification.md) |
+| 独立成分・保護列 | [幅による帰着](proofs/local-width-reduction.md)、[予備手](proofs/seven-direct-patterns.md)、[S予算付き修正版](proofs/protected-column-square-budget-correction.md)、[幅4と幅2のゲーム値の和](proofs/seven-four-column-sum.md) |
+
+幅4の隣接(4,4)対で F_R=1。幅3の合同公式は右手番・独立した正の3列・外部予備Vなしの条件付き。F値の一般合成法は未完成。保護列の t>q はS無制限の場合の勝利条件であり、S=0保証としては使用しない。
+
+## 4. 消去ありの局所・長方形
+
+- 幅2、高さ4以上、r>=1で非不偏L：[証明](proofs/width-two.md)。
+- 4×3はr=0で両ルールN、r>=1で不偏P・非不偏R：[証明](proofs/rectangle-four-by-three.md)。
+- 5×3非不偏は全rでL：[直接証明](proofs/width-five-rectangles-analytic.md)。
+- 幅5・全高さの分類は有限状態証明を含む：[分類](proofs/width-five-classification.md)。
+- 5×3の中間局面の周期2：[証明](proofs/period-two-5x3.md)。
+- 7×7のS使用上限3、消去中Vのみの制約付き戦略：[証明書](proofs/seven-three-squares.md)、[手数上界](proofs/seven-progress.md)、[高残数直接リセット](proofs/seven-two-rounds.md)。消去なしの2・3・2の上界は[修復済み左先手](proofs/seven-v2-repaired-upper-bound.md)と[右先手](proofs/seven-right-first-upper3.md)の有限証明書。数値は空盤面左先手2、右先手3、第2列V後右手番2。
+
+## 5. 監査・参照方針
+
+- 全rの主張を確認する際は本一覧の正本を優先。旧研究ノートは過程として保存。
+- 証明書の合法手網羅性、停止条件、閉包、初期条件、残数境界、順位減少の全項目を確認する。
+- [4×4旧証明書監査](research-notes/2026-12-11-square-four-certificate-audit.md)、[7×7のS予算監査](research-notes/2026-12-11-upper-bound-audit.md)と[修正定理](proofs/protected-column-square-budget-correction.md)を参照。
+- 本整理では各大規模証明書を再実行していない。各文書の検算報告を参照し、第三者査読済みとは扱わない。
+- 旧READMEの定理・実験・進捗の原文は[整理前固定版](https://github.com/mui-1729/block-drop-research/blob/94d8e5b49a7200304b385ace50b54981a642a2b8/README.md)。
