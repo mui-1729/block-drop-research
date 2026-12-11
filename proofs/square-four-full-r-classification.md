@@ -136,7 +136,7 @@ ClearChainは全ての完成行・列を同時に消して列を詰める操作�
 
 \(r=1\) は占有マスクで再帰する。着手後に完成している全行・列を同時に1回だけ消し、列を詰める。残数は0なので、その後に新たな4連が残っていても消さず、列高さベクトルによる消去なしゲームへ移る。
 
-この規則を91状態・両手番に適用して \(W_0,W_1,P_0,P_1\) を独立に再計算した。掲載ベクトルとの比較は全成分一致した。再計算は verification/verify_square_four_rule_derived_recurrence.py が行う。
+この規則を91状態・両手番に適用して \(W_0,W_1,P_0,P_1\) を独立に再計算した。掲載ベクトルとの比較は全成分一致した。再計算は verification/verify_square_four_rule_derived_recurrence.py が行う。 実行結果は[検証ログ](../results/square-four-rule-derived-recurrence-verification.txt)に記録した。
 
 ## 5. 非不偏版の無限範囲
 
