@@ -1,0 +1,9 @@
+Actual container execution 2026-12-12 (same routines as published standalone verifier):
+s= 1/2 vectors= 961 comparisons= 3844 lower outcomes= {'?': 535, '>': 1387}
+nodes= 79355 cache= CacheInfo(hits=137099, misses=104930, maxsize=None, currsize=104930)
+s= 1 vectors= 961 comparisons= 3844 lower outcomes= {'?': 535, '>': 1387}
+nodes= 122214 cache= CacheInfo(hits=210244, misses=161638, maxsize=None, currsize=161638)
+s= 2 vectors= 961 comparisons= 3844 lower outcomes= {'?': 535, '>': 1387}
+nodes= 190417 cache= CacheInfo(hits=327407, misses=259798, maxsize=None, currsize=259798)
+total comparisons: 11532
+All assertions passed.
