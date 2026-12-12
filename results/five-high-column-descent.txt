@@ -1,0 +1,3 @@
+2026-12-12. Executed verify() in JavaScript; reproduction: node verification/verify_five_high_column_descent.js
+{"boards":1760,"branches":12320,"chosen":{"right clear":10984,"H0":8,"S0":168,"S1":768,"H1":96,"H2":296}}
+All assertions passed. All-height proof is geometric and independent of finite checks.
