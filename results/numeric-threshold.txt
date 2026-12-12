@@ -1,0 +1,14 @@
+Actual container execution, 2026-12-13:
+$ python /tmp/verify_numeric_threshold.py
+all-resource partition equalities width 6 : 378
+all-resource partition equalities width 9 : 9963
+arbitrary-width certificate equalities: 320
+threshold and bound checks: {'integer floor': 459, 'exact threshold solver': 459, 'threshold comparison': 2295, 'Lipschitz': 3353, 'partition upper bound': 459} positions: 459
+physical Conway equalities: 160
+strict partition bound witness: 3 -21/16 -81/64 -5/4
+strict partition bound witness: 4 -81/64 -321/256 -9/8
+strict partition bound witness: 5 -321/256 -1281/1024 -17/16
+total successful cases: 17849
+caches baseline: CacheInfo(hits=567739, misses=42491, maxsize=None, currsize=42491) threshold: CacheInfo(hits=27016, misses=17692, maxsize=None, currsize=17692) value: CacheInfo(hits=28189, misses=2167, maxsize=None, currsize=2167)
+
+All assertions passed. Counts are conditions or case groups (some have multiple assertions), not distinct boards. The three strict witnesses refute the proposed general partition equality. The published verifier is the local source. Cache counts combine different test workloads, not a speed benchmark.
