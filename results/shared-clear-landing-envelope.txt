@@ -1,0 +1,6 @@
+2026-12-12. JavaScript tool runtime: verify() functions saved unchanged as standalone Node.js scripts.
+node verification/verify_shared_clear_landing_signature.js
+{"boards":2538,"moves":59607,"events":33690,"safe":25917,"examples":19,"reachablePivot":true}
+node verification/verify_shared_clear_landing_concatenation.js
+{"boards":4000,"checks":16000,"changed":2246}
+All assertions passed. The all-r reachable 5x5 pivot and landing quotient proofs are analytic. The candidate search was not a proof. The reachable pivot lemma was corrected after initial commit to require the common child to be available on both sides of both games as specified in the proof.
