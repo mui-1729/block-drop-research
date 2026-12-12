@@ -1,0 +1,8 @@
+Actual container Python execution, 2026-12-12:
+all positive triples (reflection reduced): 32800
+two-hand outcome checks: 65600
+minimum>=4 two-hand S-cost checks: 52022
+central minimum>=4 two-hand closed-form cost checks: 18278 positions: 9139 by residue: {0: 2560, 1: 2370, 2: 2190, 3: 2019}
+all assertions passed; recursive cache: CacheInfo(hits=250129, misses=74228, maxsize=None, currsize=74228)
+
+135900 checks, including overlapping assertions on the same positions, no mismatches.
