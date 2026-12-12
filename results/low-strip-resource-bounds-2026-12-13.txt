@@ -1,0 +1,19 @@
+# 2026-12-13 right-bank and longest-play bounds verification
+
+Actually executed in local container:
+python /mnt/data/block_research/verify_low_strip_resource_bounds.py
+
+Repository command:
+python verification/verify_low_strip_resource_bounds.py
+
+all vectors width 0..8: longest Right-only and bank/lower/upper bounds: 9841
+all connected words width 9..12: same conditions: 7680
+random width 9..22: same conditions: 220
+pure-2 linear DP vs arithmetic: 104 lengths (up to 10000)
+
+All completed assertions passed. Total 17,845 board/length conditions.
+Each of the first three sets jointly checks several inequalities and
+the Right-only maximum against raw legal successor recursion. The
+large-width pure-2 tests compare the 9-state DP with the arithmetic
+formula; they are not raw game-tree checks. General proofs do not
+depend on these finite checks. No external proof audit or main merge.
