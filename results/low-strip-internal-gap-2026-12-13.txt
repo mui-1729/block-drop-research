@@ -1,0 +1,15 @@
+# 2026-12-13 internal gap and mixed integer verification
+
+Actually executed in local container: python /mnt/data/block_research/verify_low_strip_internal_gap.py
+Repository equivalent: python verification/verify_low_strip_internal_gap.py
+
+terminal triple identities rerun: 1022
+internal gap exact identities: 5766
+gap-one counterexample: 1
+all compression identities width 0..7: 3280
+random compression identities width 8..22: 240
+integer/star context direct Conway comparisons: 17488
+random integer/star boundary comparisons: 1093
+four-threshold noncongruence witness: L vs N at +2+star
+
+All assertions completed successfully. Total 28,891 reported conditions, some overlapping; the two counterexample checks deliberately verify inequalities/different outcomes. The two entries of each outcome pair are checked jointly in integer/star comparisons. Raw game construction and exact Conway order are independent of the compression and threshold prediction. Earlier exploratory searches are not counted here. Only the old terminal identities in the listed range were rerun, not the entire previous suite. No third-party audit or main merge.
