@@ -1,0 +1,15 @@
+2026-12-13. Actual JavaScript execution; reproduce: node verification/verify_raw_birthday_maxplus.js
+{
+  "graphs": 350,
+  "vertices": 1368,
+  "zeroSlopes": 236,
+  "nonintegral": 424,
+  "maxDenom": 5,
+  "cycleChecks": 16871,
+  "rangeChecks": 616968,
+  "periodChecks": 606571,
+  "maxPeriod": 5,
+  "largestTransient": 28,
+  "seed": 451729
+}
+Random graph sanity checks, not a proof of the general theorem.
