@@ -1,0 +1,269 @@
+2026-12-13. Actual JavaScript execution; reproduce with node verification/verify_five_reset_phase_algebra.js
+{
+  "boards": 99,
+  "branches": 693,
+  "returnOptions": 2933,
+  "baseChecks": 594,
+  "phaseIdentities": 198,
+  "localSymbolicChecks": 196,
+  "ordinaryMemo": 6538,
+  "results": [
+    {
+      "cap": 7,
+      "counts": {
+        "0": 32,
+        "5": 4,
+        "7": 1,
+        "10": 4,
+        "13": 1,
+        "15": 57
+      },
+      "baseCounts": [
+        47,
+        59,
+        50,
+        57,
+        54,
+        57,
+        58,
+        63,
+        63,
+        63,
+        62,
+        63,
+        62
+      ],
+      "critical": [
+        {
+          "shape": "01120",
+          "mask": 13,
+          "name": "S3",
+          "terms": [
+            "00211:2"
+          ]
+        },
+        {
+          "shape": "00201",
+          "mask": 5,
+          "name": "H2",
+          "terms": [
+            "10202:1"
+          ]
+        },
+        {
+          "shape": "10201",
+          "mask": 10,
+          "name": "H2",
+          "terms": [
+            "00201:1"
+          ]
+        },
+        {
+          "shape": "01201",
+          "mask": 10,
+          "name": "H3",
+          "terms": [
+            "00201:1",
+            "10221:1"
+          ]
+        },
+        {
+          "shape": "02201",
+          "mask": 15,
+          "name": "H3",
+          "terms": [
+            "00201:1",
+            "10201:1"
+          ]
+        },
+        {
+          "shape": "00211",
+          "mask": 7,
+          "name": "S3",
+          "terms": [
+            "00201:2",
+            "01120:2"
+          ]
+        },
+        {
+          "shape": "10211",
+          "mask": 15,
+          "name": "S3",
+          "terms": [
+            "01120:2",
+            "10201:2"
+          ]
+        },
+        {
+          "shape": "10221",
+          "mask": 5,
+          "name": "S2",
+          "terms": [
+            "10221:2"
+          ]
+        },
+        {
+          "shape": "10202",
+          "mask": 10,
+          "name": "H2",
+          "terms": [
+            "00201:1"
+          ]
+        },
+        {
+          "shape": "01202",
+          "mask": 10,
+          "name": "H3",
+          "terms": [
+            "12202:1"
+          ]
+        },
+        {
+          "shape": "02202",
+          "mask": 5,
+          "name": "H3",
+          "terms": [
+            "10202:1"
+          ]
+        },
+        {
+          "shape": "12202",
+          "mask": 5,
+          "name": "S1",
+          "terms": [
+            "02202:2"
+          ]
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "counts": {
+        "0": 31,
+        "5": 4,
+        "7": 1,
+        "10": 4,
+        "13": 1,
+        "15": 58
+      },
+      "baseCounts": [
+        48,
+        59,
+        50,
+        58,
+        55,
+        58,
+        59,
+        64,
+        64,
+        64,
+        63,
+        64,
+        63
+      ],
+      "critical": [
+        {
+          "shape": "01120",
+          "mask": 13,
+          "name": "S3",
+          "terms": [
+            "00211:2"
+          ]
+        },
+        {
+          "shape": "00201",
+          "mask": 5,
+          "name": "H2",
+          "terms": [
+            "10202:1"
+          ]
+        },
+        {
+          "shape": "10201",
+          "mask": 10,
+          "name": "H2",
+          "terms": [
+            "00201:1"
+          ]
+        },
+        {
+          "shape": "01201",
+          "mask": 10,
+          "name": "H3",
+          "terms": [
+            "00201:1",
+            "10221:1"
+          ]
+        },
+        {
+          "shape": "02201",
+          "mask": 15,
+          "name": "H3",
+          "terms": [
+            "00201:1",
+            "10201:1"
+          ]
+        },
+        {
+          "shape": "00211",
+          "mask": 7,
+          "name": "S3",
+          "terms": [
+            "00201:2",
+            "01120:2"
+          ]
+        },
+        {
+          "shape": "10211",
+          "mask": 15,
+          "name": "S3",
+          "terms": [
+            "01120:2",
+            "10201:2"
+          ]
+        },
+        {
+          "shape": "10221",
+          "mask": 5,
+          "name": "S2",
+          "terms": [
+            "10221:2"
+          ]
+        },
+        {
+          "shape": "10202",
+          "mask": 10,
+          "name": "H2",
+          "terms": [
+            "00201:1"
+          ]
+        },
+        {
+          "shape": "01202",
+          "mask": 10,
+          "name": "H3",
+          "terms": [
+            "12202:1"
+          ]
+        },
+        {
+          "shape": "02202",
+          "mask": 5,
+          "name": "H3",
+          "terms": [
+            "10202:1"
+          ]
+        },
+        {
+          "shape": "12202",
+          "mask": 5,
+          "name": "S1",
+          "terms": [
+            "02202:2"
+          ]
+        }
+      ]
+    }
+  ]
+}
+Finite local identity and base checks. The all-budget extension is analytic induction.
