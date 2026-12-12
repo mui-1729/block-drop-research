@@ -1,0 +1,11 @@
+Actual container execution, 2026-12-12:
+$ python /tmp/verify_switch_complete.py
+positions: 6090 enclosure: 60900 hot residual: 2279 counts: {(8, '<'): 61, (8, '?'): 100, (9, '<'): 59, (9, '='): 5, (9, '>'): 54, (10, '<'): 2000}
+central-nine exact ladder equations: 100
+centered ladder equations: 62
+cross-width equalities: 30
+all passed; nodes: 21224
+exact switch-ladder algebra comparisons: 1860
+all passed; nodes: 25132
+
+65231 conditions, 0 mismatches. The published standalone verifier uses the same combined routines.
