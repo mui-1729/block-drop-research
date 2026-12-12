@@ -1,0 +1,7 @@
+Actual container execution, 2026-12-12:
+$ python /tmp/verify_width_three_all_minimum_period.py
+numbers sampled: 17 edge positions by residue: {0: 1360, 1: 1088, 2: 1088, 3: 1088}
+translation equality checks: {0: 23120, 1: 18496, 2: 18496, 3: 18496} 78608
+explicit formula/bound checks: {0: 10880, 1: 18496, 2: 18496, 3: 8704} 56576
+low-gap boundary comparisons: 16065 nodes: 66526
+all checks passed
