@@ -1,0 +1,81 @@
+# 2026-12-13: shared-clear numeric-envelope certificates, actual execution
+
+Executed locally in /mnt/data/research_numeric using Python 3.
+Repository filenames are the same except check_independent.py is
+verification/check_shared_numeric_independent.py.
+
+## Exact transfer and uniform saturation (M=3)
+
+python shared_numeric.py n 30 3
+
+n | stable roots | no-clear closure | zero-phase height states | tested layers | repeated pair | tail
+4 | 91 | 231 | 325 | 0..17 | 16=17 | 15
+5 | 328 | 2029 | 3996 | 0..8 | 7=8 | 6
+6 | 1090 | 21579 | 58996 | 0..6 | 5=6 | 4
+
+At every computed layer all intermediate numeric_at_cap=0 and
+zero_phase_numeric_at_cap=0. Tail assertions succeeded.
+At cap 2, at least one numerical profile occurs in each size (hence cap 2 cannot be uniform across all budgets and all closed states).
+Witnesses: n4 r2 mask (0,3,0,7); n5 r1 mask (1,5,7,4,3);
+n6 r1 mask (0,1,3,6,7,5), with 145 numerical profiles at m=2 in r1.
+Additional cap9 trials were completed for n4,n5 but are not counted as independent tests.
+
+## Independent simulation and direct normal-play outcome
+
+python check_independent.py 4
+independent fraction/cell-board layer comparisons 4 6552
+direct two-start normal-play dyadic comparisons 4 402
+tail stable type multiplicities: (0,false,0,true) 260;
+(-1,true,0,true) 78; (-1,false,0,true) 26.
+
+python check_independent.py 5
+independent fraction/cell-board layer comparisons 5 11808
+direct two-start normal-play dyadic comparisons 5 378
+tail stable type multiplicities: (0,true,0,false) 1312.
+
+Total 18360 layer comparisons, 780 direct two-start comparisons.
+Independent full-layer cell-board verification was not performed for 6x6.
+
+## External moves / board passes force strategy
+
+python verify_force_pass.py
+w h roots own starts opponent replies incl pass
+2 5 10 20 52
+2 6 10 20 56
+3 5 40 80 326
+3 6 40 80 352
+4 5 91 182 1165
+4 6 91 182 1239
+5 5 328 656 5312
+5 6 328 656 5645
+6 5 1090 2180 22357
+6 6 1090 2180 23728
+7 5 3730 7460 89966
+7 6 3730 7460 95352
+total 21156 245550
+All assertions passed.
+
+## Arbitrary-board high-budget representative substitution
+
+python arbitrary_tail.py 4
+32896 reflection representatives, m2,m3,m4: each numeric=0, types=16.
+actual finite layer vs representative substitution 4 1050
+
+python arbitrary_tail.py 5
+501 selected boards, m2,m3,m4: each numeric=0, types=8.
+actual finite layer vs representative substitution 5 1050
+
+python arbitrary_tail.py 6
+501 selected boards, m2,m3,m4: each numeric=0, types=7.
+actual finite layer vs representative substitution 6 1050
+
+These are implementation comparisons using common legal moves and E arithmetic, not independent normal-play checks. Only 4x4 all masks were enumerated. Random samples in 5x5/6x6 are not a proof of cap2.
+
+python check_arbitrary_four_signatures.py
+joint signatures 24
+individual profiles 31
+largest denominator 4
+endpoints ['-1', '-1/2', '-1/4', '0', '1', '2']
+
+All completed assertions passed. Tests are heterogeneous and may overlap.
+General theorems use mathematical induction, finite size-specific bases use computational certificates. No main merge or third-party proof audit.
