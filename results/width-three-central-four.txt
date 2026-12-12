@@ -1,0 +1,11 @@
+$ python verification/verify_width_three_central_four.py
+square-free one-column exit equalities: 120
+central-three exact equalities: 1650
+end-one sign/star cases: 1443 negative dyadic bounds: 12987
+end-two interior rational comparisons: 3393 outer rational bounds: 15834
+all assertions passed; nodes: 5203
+central-four center and sign: 2538 dyadic upper bounds: 25380
+all assertions passed
+
+27918 new cases, plus 35427 earlier cases repeated by import.
+Executed locally, not GitHub Actions.
