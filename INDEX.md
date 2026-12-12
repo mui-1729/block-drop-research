@@ -111,6 +111,15 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-all-minimum-period-and-gap-saturation.md](proofs/width-three-all-minimum-period-and-gap-saturation.md)
+- [width-three-ten-numeric-types.md](proofs/width-three-ten-numeric-types.md)
+- [verify_width_three_all_minimum_period.py](verification/verify_width_three_all_minimum_period.py)
+- [verify_width_three_large_gap.py](verification/verify_width_three_large_gap.py)
+- [verify_width_three_ten_numeric_types.py](verification/verify_width_three_ten_numeric_types.py)
+- [width-three-all-minimum-period.txt](results/width-three-all-minimum-period.txt)
+- [width-three-large-gap.txt](results/width-three-large-gap.txt)
+- [width-three-ten-numeric-types.txt](results/width-three-ten-numeric-types.txt)
+
 - [width-three-central-period-four.md](proofs/width-three-central-period-four.md)
 - [width-three-numeric-period-context-counterexample.md](proofs/width-three-numeric-period-context-counterexample.md)
 - [verify_width_three_central_period_four.py](verification/verify_width_three_central_period_four.py)
