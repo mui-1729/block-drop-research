@@ -84,6 +84,11 @@
 - [低コンパクト維持戦略の最小切替残数](proofs/shared-clear-five-low-reset-cutoff.md)・[任意手番での終盤切替](proofs/shared-clear-five-flexible-reset-cutoff.md)：一往復最大3イベントを解析証明。制約付き戦略の最小終盤切替残数を有限証明書B＋帰納で確定（右手番のみ空2、任意手番空1、全低3）。[旧検算](verification/verify_five_low_reset_cutoff.js)・[改良検算](verification/verify_five_flexible_reset_cutoff.js)。
 - [消費3イベントの出口圧縮](proofs/shared-clear-five-three-event-boundary.md)（A）：h>=5でSの2消去条件、H消去出口、3イベント往復出口の総占有数3以下を幾何証明。第三層を反転29類に制限。[検算](verification/verify_five_three_event_boundary.js)・[ログ](results/five-three-event-boundary.txt)。
 
+- [低占有量障壁と反復強制](proofs/shared-clear-five-reset-mass-obstruction.md)：R_1の最小占有量上限7、重み付き反復障壁（B＋A）。[検算](verification/verify_five_reset_mass_obstruction.js)・[ログ](results/five-reset-mass-obstruction.txt)。
+- [六種位相マスクと周期4](proofs/shared-clear-five-reset-phase-algebra.md)：高残数r>=11の六種位相マスク・18支持条件、全境界成否の最小周期4（B＋A）。[検算](verification/verify_five_reset_phase_algebra.js)・[ログ](results/five-reset-phase-algebra.txt)。
+- [全有限周期の応手障壁](proofs/shared-clear-five-reset-periodic-policy-obstruction.md)：余りのみの全予算統一応手は任意有限周期で不可能（B＋A）。[検算](verification/verify_five_reset_periodic_policy_obstruction.js)・[ログ](results/five-reset-periodic-policy-obstruction.txt)。
+- [最小の正確残数観測帯](proofs/shared-clear-five-reset-minimal-exact-band.md)：右手番観測帯の最小q=6、最小p=2、q=7ならp=1（B＋A）。[検算](verification/verify_five_reset_minimal_exact_band.js)・[ログ](results/five-reset-minimal-exact-band.txt)。いずれもR_1制約付き戦略についての定理。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[3の倍数幅の4資源完全公式・3占有ブロック定理](proofs/square-free-four-resource-multiple-of-three.md)。** 3倍数幅で正資源が高々3固定ブロックにあるなら資源量・列数任意で固定分割の厳密値。非隣接4資源が別4ブロックにある場合、境界横断2ペアの開始剰余が非減少の例外幾何だけ分割破壊可能。例外ではs=min(ペア資源和), t=max, k=max(s,t-max(0,4-s)), G=min(F,3-d-2^(-s)-2^(-k))。分割破壊 iff Σε_i-1<=2^(-s)。268103実行条件全一致（初回検算転記ミス修正済）。
