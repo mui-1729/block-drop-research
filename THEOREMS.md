@@ -76,6 +76,9 @@
 - [実到達5×5の全残数着手優越](proofs/shared-clear-reachable-five-dominance.md)：空5×5から3手で到達する局面の右S3をH3が全有限rで優越。共通S1の左右条件と消去集合の直接証明。
 - [合法着地高・支持長による厳密局面商](proofs/shared-clear-landing-envelope-quotient.md)：単独安定盤面の旧統合商より厳密に粗い全rの署名、境界5列付き安定連結、r=0の合法足跡容量商。59,607遷移条件、16,000連結条件照合。[検算ログ](results/shared-clear-landing-envelope.txt)。
 
+- [5×5コンパクト起点の無消去長4](proofs/shared-clear-five-compact-epoch-four.md)：全コンパクト起点・両手番の無消去長4を解析証明。r=1の実到達局面は既存r=0式との接続で固定深さ評価。[検算](verification/verify_five_compact_epoch_four.js)・[ログ](results/five-compact-epoch-four.txt)：1238起点条件、3496閉包条件。
+- [幅5・高さ3列の降下ランク](proofs/shared-clear-five-high-column-descent.md)：h>=5、コンパクト境界の局所降下、十分な予算で高さ2以下へ帰着。高残数勝敗の基底は別問題。[検算](verification/verify_five_high_column_descent.js)・[ログ](results/five-high-column-descent.txt)：12320応手。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[中央5〜8の全二進有理数比較](proofs/width-three-central-five-eight-numeric-profile.md)。** a,c>=b、b=5..8。中央5で両端2 mod3なら厳密負二進分数、他の非例外は負無限小、端7の例外は数比較不能区間を算術式で評価。中央6/7の全数比較区間、中央8の0/1/1+正無限小を証明。3572主局面、133834数比較、1067境界条件の実行検算に一致。
