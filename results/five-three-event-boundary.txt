@@ -1,0 +1,26 @@
+2026-12-12. Executed verify() in JavaScript; reproduce: node verification/verify_five_three_event_boundary.js
+{
+  "boards": 895,
+  "rightMoves": 6265,
+  "rounds": 54786,
+  "three": 630,
+  "lowDouble": 220,
+  "hClear": 410,
+  "threeExitReflectionShapes": [
+    "00000",
+    "00001",
+    "00002",
+    "00010",
+    "00011",
+    "00020",
+    "00100",
+    "00101",
+    "00110",
+    "00200",
+    "01001",
+    "01010",
+    "01101",
+    "01110"
+  ]
+}
+All assertions passed; analytic proofs independent of these finite checks.
