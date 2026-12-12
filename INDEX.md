@@ -111,6 +111,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-switch-center-decomposition.md](proofs/width-three-switch-center-decomposition.md)
+- [width-three-switch-ladder-complete.md](proofs/width-three-switch-ladder-complete.md)
+- [verify_width_three_switch_center.py](verification/verify_width_three_switch_center.py)
+- [verify_width_three_switch_ladder_complete.py](verification/verify_width_three_switch_ladder_complete.py)
+- [width-three-switch-center.txt](results/width-three-switch-center.txt)
+- [width-three-switch-ladder-complete.txt](results/width-three-switch-ladder-complete.txt)
+
 - [width-three-all-minimum-period-and-gap-saturation.md](proofs/width-three-all-minimum-period-and-gap-saturation.md)
 - [width-three-ten-numeric-types.md](proofs/width-three-ten-numeric-types.md)
 - [verify_width_three_all_minimum_period.py](verification/verify_width_three_all_minimum_period.py)
