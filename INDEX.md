@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [幅5低コンパクトの総占有数降下と有界帰還](proofs/shared-clear-five-low-mass-descent.md)
+- [検算](verification/verify_five_low_mass_descent.js)・[ログ](results/five-low-mass-descent.txt)
+
 - [5×5コンパクト起点の無消去長4](proofs/shared-clear-five-compact-epoch-four.md)
 - [幅5・高さ3列の降下ランク](proofs/shared-clear-five-high-column-descent.md)
 - [5×5エポック検算](verification/verify_five_compact_epoch_four.js)・[ログ](results/five-compact-epoch-four.txt)
