@@ -89,6 +89,10 @@
 - [全有限周期の応手障壁](proofs/shared-clear-five-reset-periodic-policy-obstruction.md)：余りのみの全予算統一応手は任意有限周期で不可能（B＋A）。[検算](verification/verify_five_reset_periodic_policy_obstruction.js)・[ログ](results/five-reset-periodic-policy-obstruction.txt)。
 - [最小の正確残数観測帯](proofs/shared-clear-five-reset-minimal-exact-band.md)：右手番観測帯の最小q=6、最小p=2、q=7ならp=1（B＋A）。[検算](verification/verify_five_reset_minimal_exact_band.js)・[ログ](results/five-reset-minimal-exact-band.txt)。いずれもR_1制約付き戦略についての定理。
 
+- [鋭い二点up境界](proofs/birthday-up-frontier.md)：全短いゲームの片側無限小条件に対する二点極大境界、鋭いbirthday障壁、有限独立和の二点包囲（A）。4/5の標準形下界の改善は研究ブランチのup成長定理B＋Aに依存。
+- [4〜6正方形の生形式birthday](proofs/square-raw-birthday-456.md)・[7正方形の生形式birthday](proofs/seven-raw-birthday.md)：n=4〜7空正方形の全r生形式birthday=nr+floor(n²/3)、任意安定コンパクト起点の占有数補正上界（A）。
+- [最大平均消去サイクルと最終アフィン周期](proofs/raw-birthday-maxplus.md)：任意固定安定盤面の生形式birthdayの有理傾きと最終アフィン周期（A）。標準形値そのものは別問題。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[3の倍数幅の4資源完全公式・3占有ブロック定理](proofs/square-free-four-resource-multiple-of-three.md)。** 3倍数幅で正資源が高々3固定ブロックにあるなら資源量・列数任意で固定分割の厳密値。非隣接4資源が別4ブロックにある場合、境界横断2ペアの開始剰余が非減少の例外幾何だけ分割破壊可能。例外ではs=min(ペア資源和), t=max, k=max(s,t-max(0,4-s)), G=min(F,3-d-2^(-s)-2^(-k))。分割破壊 iff Σε_i-1<=2^(-s)。268103実行条件全一致（初回検算転記ミス修正済）。
