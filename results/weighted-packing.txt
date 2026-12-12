@@ -1,0 +1,10 @@
+Actual container execution, 2026-12-13:
+$ python /tmp/verify_weighted_packing.py
+two-resource exact formulas: 5694 {'joint': 1308, 'separate': 4386}
+long-width exact samples: 112
+general group lower bounds: 3668 exact certificate instances: 1042 block upper bounds: 917 positions: 917
+physical exact Conway equalities: 65
+total successful cases: 11498
+baseline cache: CacheInfo(hits=769007, misses=40083, maxsize=None, currsize=40083)
+
+All assertions passed. The published verifier is the local source. Conditions overlap, and sampled positions can repeat.
