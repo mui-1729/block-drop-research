@@ -107,6 +107,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-central-period-four.md](proofs/width-three-central-period-four.md)
+- [width-three-numeric-period-context-counterexample.md](proofs/width-three-numeric-period-context-counterexample.md)
+- [verify_width_three_central_period_four.py](verification/verify_width_three_central_period_four.py)
+- [verify_width_three_period_counterexample.py](verification/verify_width_three_period_counterexample.py)
+- [width-three-central-period-four.txt](results/width-three-central-period-four.txt)
+- [width-three-period-counterexample.txt](results/width-three-period-counterexample.txt)
+
 - [width-three-central-five-eight-numeric-profile.md](proofs/width-three-central-five-eight-numeric-profile.md)
 - [width-three-all-central-outcomes.md](proofs/width-three-all-central-outcomes.md)
 - [verify_width_three_central_five_eight.py](verification/verify_width_three_central_five_eight.py)
