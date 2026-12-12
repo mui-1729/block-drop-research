@@ -1,0 +1,9 @@
+Actual container execution 2026-12-12:
+$ python /tmp/verify_width_two_all_exact.py
+exact all-row identities: 5508
+tower and ladder order checks: 1640
+nodes: 9773 comparison cache: CacheInfo(hits=1675219, misses=1644786, maxsize=None, currsize=1644786)
+complete pair comparisons: 18528
+all assertions passed; nodes: 9773 comparison cache: CacheInfo(hits=1752597, misses=1681366, maxsize=None, currsize=1681366)
+
+Total 25676 successful comparison conditions. Initial conjecture that Z(r,j) strictly increases failed after all 5508 value equalities passed; revised comparison formula passed the tests above. The counterexample was retained in the proof discussion, not counted as a success.
