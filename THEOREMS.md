@@ -81,6 +81,9 @@
 
 - [幅5低コンパクトの総占有数降下と有界帰還](proofs/shared-clear-five-low-mass-descent.md)：幅5・高さh>=5、占有高さ0..2の安定コンパクト右手番で総占有数M>4なら、右の任意手への局所左応手でMを厳密減少できる。ただし10202（反転含む）へのH345のみ一時増加し、21202を経由して高々3往復でM<=4へ戻す。占有数収支により全179形からM<=4の94形（反転53類）へ最大11イベントで帰着。94形からも1〜8イベントで帰還できるので、連続8残数層の勝敗基底から全高残数を帰納できる。基底は未証明で、99類×3層より総条件数が減るとは限らない。最小閾値6や全正残数の閉形式は未完成。[検算](verification/verify_five_low_mass_descent.js)・[ログ](results/five-low-mass-descent.txt)：2,975通常/例外分岐、35補助形分岐、一致。
 
+- [低コンパクト維持戦略の最小切替残数](proofs/shared-clear-five-low-reset-cutoff.md)・[任意手番での終盤切替](proofs/shared-clear-five-flexible-reset-cutoff.md)：一往復最大3イベントを解析証明。制約付き戦略の最小終盤切替残数を有限証明書B＋帰納で確定（右手番のみ空2、任意手番空1、全低3）。[旧検算](verification/verify_five_low_reset_cutoff.js)・[改良検算](verification/verify_five_flexible_reset_cutoff.js)。
+- [消費3イベントの出口圧縮](proofs/shared-clear-five-three-event-boundary.md)（A）：h>=5でSの2消去条件、H消去出口、3イベント往復出口の総占有数3以下を幾何証明。第三層を反転29類に制限。[検算](verification/verify_five_three_event_boundary.js)・[ログ](results/five-three-event-boundary.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[中央最小幅3の全二進有理数比較の周期4定理](proofs/width-three-central-period-four.md)。** a,c>=b>=8で任意二進有理数xとの比較 (<,>,=,∥) は全3列同時+4で不変。中央のmod4、準備V回数、端差のみで全比較を決定。開始点8と最小正周期4は鋭い。境界(m,m+1,u),m≡0 mod4,m>=8の中心値も証明。567315比較を実行照合し全一致、周期前4反例も確認。
