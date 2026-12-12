@@ -1,0 +1,14 @@
+Actual container execution 2026-12-12:
+$ python /tmp/verify_width_two_cold_basis.py
+tower and shift equations: 1722
+increment and U equations: 80
+hierarchy checks: 272
+signed coefficient/star outcome checks: 834
+all passed; nodes: 136649 order cache: CacheInfo(hits=11474174, misses=7877932, maxsize=None, currsize=7877932)
+
+$ python /tmp/verify_cold_hot_separation.py
+mixed lower-tier sum checks: 300
+mixed signed and noncritical star comparisons: 816 excluded exact cold-prefix boundary: 84
+all passed; nodes: 60922 order cache: CacheInfo(hits=57561, misses=43940, maxsize=None, currsize=43940)
+
+4024 completed conditions. 84 deliberately excluded boundary conditions not counted.
