@@ -42,6 +42,11 @@
 
 ## 共通構造・周期・長方形
 
+- [低占有量障壁と反復強制](proofs/shared-clear-five-reset-mass-obstruction.md)・[検算](verification/verify_five_reset_mass_obstruction.js)・[ログ](results/five-reset-mass-obstruction.txt)
+- [六種位相マスクと周期4](proofs/shared-clear-five-reset-phase-algebra.md)・[検算](verification/verify_five_reset_phase_algebra.js)・[ログ](results/five-reset-phase-algebra.txt)
+- [全有限周期の応手障壁](proofs/shared-clear-five-reset-periodic-policy-obstruction.md)・[検算](verification/verify_five_reset_periodic_policy_obstruction.js)・[ログ](results/five-reset-periodic-policy-obstruction.txt)
+- [最小の正確残数観測帯](proofs/shared-clear-five-reset-minimal-exact-band.md)・[検算](verification/verify_five_reset_minimal_exact_band.js)・[ログ](results/five-reset-minimal-exact-band.txt)
+
 - [低コンパクト維持戦略の最小切替残数](proofs/shared-clear-five-low-reset-cutoff.md)・[ログ](results/five-low-reset-cutoff.txt)
 - [任意手番での終盤切替](proofs/shared-clear-five-flexible-reset-cutoff.md)・[ログ](results/five-flexible-reset-cutoff.txt)
 - [消費3イベントの出口圧縮](proofs/shared-clear-five-three-event-boundary.md)・[検算](verification/verify_five_three_event_boundary.js)・[ログ](results/five-three-event-boundary.txt)
