@@ -42,6 +42,10 @@
 
 ## 共通構造・周期・長方形
 
+- [実到達5×5の全残数着手優越](proofs/shared-clear-reachable-five-dominance.md)
+- [合法着地高・支持長による厳密局面商](proofs/shared-clear-landing-envelope-quotient.md)
+- [着地署名検算](verification/verify_shared_clear_landing_signature.js)・[連結検算](verification/verify_shared_clear_landing_concatenation.js)・[検算ログ](results/shared-clear-landing-envelope.txt)
+
 - [占有数7打切り合同](proofs/shared-clear-saturated-count-congruence.md)
 - [一般消去出口のラベル付きゲーム積](proofs/shared-clear-labelled-exit-product.md)
 - [任意n>=7の正方形における着手除去族](proofs/shared-clear-square-local-dominance-family.md)
