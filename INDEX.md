@@ -111,6 +111,15 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [square-free-four-resource-multiple-of-three.md](proofs/square-free-four-resource-multiple-of-three.md)
+- [square-free-packing-defect-and-asymptote.md](proofs/square-free-packing-defect-and-asymptote.md)
+- [verify_four_resource_multiple_of_three.py](verification/verify_four_resource_multiple_of_three.py)
+- [verify_four_resource_physical.py](verification/verify_four_resource_physical.py)
+- [verify_packing_defect.py](verification/verify_packing_defect.py)
+- [verify_general_packing_asymptote.py](verification/verify_general_packing_asymptote.py)
+- [four-resource-multiple-of-three.txt](results/four-resource-multiple-of-three.txt)
+- [general-packing-asymptote.txt](results/general-packing-asymptote.txt)
+
 - [square-free-partition-and-numeric-threshold.md](proofs/square-free-partition-and-numeric-threshold.md)
 - [square-free-weighted-packing.md](proofs/square-free-weighted-packing.md)
 - [square-free-three-resource-columns.md](proofs/square-free-three-resource-columns.md)
