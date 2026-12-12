@@ -1,0 +1,12 @@
+$ python /tmp/verify_width_three_period_counterexample.py
+G(1,1,1) = -1 : =
+G(9,9,9) = -Q : =
+G(13,13,13) > -Q : >
+G(16,16) = 1+Q : =
+context = Q : =
+G(9,9,9) vs -context : =
+G(13,13,13) vs -context : >
+G(9,9,9) < G(13,13,13) : <
+8 exact checks passed; first composite P, second composite L; nodes: 599
+
+Actual container execution, 2026-12-12.
