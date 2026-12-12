@@ -1,0 +1,50 @@
+# 2026-12-13 shared-clear numeric/nimber profile transfer log
+
+Executed in local Python 3. Exact fractions, no float comparisons.
+Commands:
+    python verification/verify_shared_clear_numeric_profiles.py 4 3 30
+    python verification/verify_shared_clear_numeric_profiles.py 5 3 30
+    python verification/verify_shared_clear_numeric_raw.py
+The last command's original run checked the raw profiles and geometry; the two final cap2 assertions were also executed in a separate direct Python invocation.
+
+## Exact transfer, M=3
+
+n=4: each layer evaluates 924 profiles (231 epoch states *4).
+r:                 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+stable max denom:  8  4  4  4  4  1  1  1  1  1  1  1  1  1  1  1  1
+numeric_at_cap:    0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+REPEATED PAIR: r 17 previous 16 period 1
+Equality tested on whole ordered pair of exact tuples, not hash only.
+Empty profiles (lo,lo_closed,hi,hi_closed), m=0,1,2,3:
+r=1: (0,T,1/2,F); (0,T,1/2,T); (0,T,1/2,T); (0,T,1/2,T).
+r=2,3: (0,T,0,F); (0,T,0,F); (0,F,0,F); (0,F,0,F).
+r=4..7: (0,T,0,T); (0,F,0,F); (0,F,0,F); (0,F,0,F).
+r=8..17: (0,F,0,T) for all four m.
+
+n=5: each layer evaluates 8116 profiles (2029 epoch states *4).
+r:                 1  2  3  4  5  6  7  8
+stable max denom: 16 16  8  1  1  1  1  1
+numeric_at_cap:    0  0  0  0  0  0  0  0
+REPEATED PAIR: r 8 previous 7 period 1
+Empty profiles for all r=1..8 and all four m: (0,T,0,F).
+
+80636 positive-clear profile evaluations, excluding duplicated runs.
+All numeric_at_cap values zero. The fixed pair plus the saturation lemma establishes all finite r, not only tested r.
+
+## Independent cell geometry and raw Conway checks
+n 4 independent cell-vs-mask epoch nodes 231 side-labelled edges 1130
+n 4 empty r=0 exact value 3/4
+n 4 all zero-clear vectors m=2 saturation 625
+n 4 raw shared-clear profiles r=1,2 96 numeric comparisons 504
+n 5 independent cell-vs-mask epoch nodes 2029 side-labelled edges 15647
+n 5 empty r=0 exact value -1/2
+n 5 all zero-clear vectors m=2 saturation 7776
+n 5 raw shared-clear profiles r=1,2 96 numeric comparisons 378
+cap2 fails: n 4 r 2 B (0, 3, 0, 7) G+nim2= 0
+cap2 fails: n 5 r 1 B (1, 5, 7, 4, 3) G+nim2= 0
+
+## Supplementary overlapping runs
+M=6 for n=4 and M=9 for n=5 also yielded the same repeat layers, with zero numeric_at_cap throughout; these extra calculations are not counted in 80636.
+M=2 tests found numeric_at_cap=1 at 4x4 r=2,4,6 and 2 at 5x5 r=1,2,3. The raw counterexamples above explain why a uniform M=2 claim cannot hold on the entire epoch family.
+
+The geometry checks and raw comparisons completed successfully. The specific finite-board fixed-point result is computer-assisted, not a table-free geometric proof. All positive-layer arithmetic relies on the independently proved exact envelope and transfer rules. No main merge or external proof review.
