@@ -1,0 +1,16 @@
+Actual container execution, 2026-12-13 JST. Local filenames differ from the repository filenames. The published verification code retains the executed routines, with import path adjusted.
+
+$ python verify_four_resources.py
+width 9 exact 1215 right minima 0 exceptional 0 strict changes 0
+width 12 exact 10206 right minima 4455 exceptional 243 strict changes 126
+width 15 exact 40095 right minima 24300 exceptional 729 strict changes 378
+width 18 exact 110565 right minima 77031 exceptional 1458 strict changes 756
+all four-resource values 162081 right minima 105786 exceptional 2430 strict changes 1260
+uneven exceptional samples 72
+three occupied aligned blocks, abstract dense tests 140
+total cases 268079 cache CacheInfo(hits=19019603, misses=757196, maxsize=None, currsize=757196)
+
+$ python verify_four_physical.py
+physical Conway equality checks: 24 nodes: 1093 order cache: CacheInfo(hits=5229, misses=3829, maxsize=None, currsize=3829)
+
+268103 completed condition groups, all assertions passed. Conditions overlap, and samples can repeat. An initial typo in the simplest-number routine was caught by an assertion (equal left/right bounds). It was corrected before the successful full run and the failed run is not included in the counts. Analytic proof is separate from finite verification.
