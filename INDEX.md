@@ -111,6 +111,15 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [multilevel-switch-boundary.md](proofs/multilevel-switch-boundary.md)
+- [decorated-switch-torsion-algebra.md](proofs/decorated-switch-torsion-algebra.md)
+- [verify_multilevel_switch_boundary.py](verification/verify_multilevel_switch_boundary.py)
+- [verify_decorated_switch_algebra.py](verification/verify_decorated_switch_algebra.py)
+- [verify_decorated_switch_dominance.py](verification/verify_decorated_switch_dominance.py)
+- [multilevel-switch-boundary.txt](results/multilevel-switch-boundary.txt)
+- [decorated-switch-algebra.txt](results/decorated-switch-algebra.txt)
+- [decorated-switch-dominance.txt](results/decorated-switch-dominance.txt)
+
 - [width-three-switch-center-decomposition.md](proofs/width-three-switch-center-decomposition.md)
 - [width-three-switch-ladder-complete.md](proofs/width-three-switch-ladder-complete.md)
 - [verify_width_three_switch_center.py](verification/verify_width_three_switch_center.py)
