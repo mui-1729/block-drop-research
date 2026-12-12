@@ -79,6 +79,8 @@
 - [5×5コンパクト起点の無消去長4](proofs/shared-clear-five-compact-epoch-four.md)：全コンパクト起点・両手番の無消去長4を解析証明。r=1の実到達局面は既存r=0式との接続で固定深さ評価。[検算](verification/verify_five_compact_epoch_four.js)・[ログ](results/five-compact-epoch-four.txt)：1238起点条件、3496閉包条件。
 - [幅5・高さ3列の降下ランク](proofs/shared-clear-five-high-column-descent.md)：h>=5、コンパクト境界の局所降下、十分な予算で高さ2以下へ帰着。高残数勝敗の基底は別問題。[検算](verification/verify_five_high_column_descent.js)・[ログ](results/five-high-column-descent.txt)：12320応手。
 
+- [幅5低コンパクトの総占有数降下と有界帰還](proofs/shared-clear-five-low-mass-descent.md)：幅5・高さh>=5、占有高さ0..2の安定コンパクト右手番で総占有数M>4なら、右の任意手への局所左応手でMを厳密減少できる。ただし10202（反転含む）へのH345のみ一時増加し、21202を経由して高々3往復でM<=4へ戻す。占有数収支により全179形からM<=4の94形（反転53類）へ最大11イベントで帰着。94形からも1〜8イベントで帰還できるので、連続8残数層の勝敗基底から全高残数を帰納できる。基底は未証明で、99類×3層より総条件数が減るとは限らない。最小閾値6や全正残数の閉形式は未完成。[検算](verification/verify_five_low_mass_descent.js)・[ログ](results/five-low-mass-descent.txt)：2,975通常/例外分岐、35補助形分岐、一致。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[中央5〜8の全二進有理数比較](proofs/width-three-central-five-eight-numeric-profile.md)。** a,c>=b、b=5..8。中央5で両端2 mod3なら厳密負二進分数、他の非例外は負無限小、端7の例外は数比較不能区間を算術式で評価。中央6/7の全数比較区間、中央8の0/1/1+正無限小を証明。3572主局面、133834数比較、1067境界条件の実行検算に一致。
