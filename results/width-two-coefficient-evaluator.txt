@@ -1,0 +1,11 @@
+Actual container execution 2026-12-12:
+Initial larger direct verification: 124 exceptional equalities, 122 local conversion equalities, 300 local outcomes succeeded, then mixed direct game expansion reached 200-second timeout.
+Reduced verification (published test):
+four exceptional family equalities: 124
+complete local conversion equalities: 122
+local outcome checks: 300
+signed mixed-width-two comparisons: 30
+general mixed coefficient boundary comparisons: 40
+all passed; evaluation cache: CacheInfo(hits=515, misses=234, maxsize=None, currsize=234) direct nodes: 9401
+
+616 completed conditions, no mismatches. Initial repeated conditions excluded from count.
