@@ -42,6 +42,11 @@
 
 ## 共通構造・周期・長方形
 
+- [5×5コンパクト起点の無消去長4](proofs/shared-clear-five-compact-epoch-four.md)
+- [幅5・高さ3列の降下ランク](proofs/shared-clear-five-high-column-descent.md)
+- [5×5エポック検算](verification/verify_five_compact_epoch_four.js)・[ログ](results/five-compact-epoch-four.txt)
+- [高さ3降下検算](verification/verify_five_high_column_descent.js)・[ログ](results/five-high-column-descent.txt)
+
 - [実到達5×5の全残数着手優越](proofs/shared-clear-reachable-five-dominance.md)
 - [合法着地高・支持長による厳密局面商](proofs/shared-clear-landing-envelope-quotient.md)
 - [着地署名検算](verification/verify_shared_clear_landing_signature.js)・[連結検算](verification/verify_shared_clear_landing_concatenation.js)・[検算ログ](results/shared-clear-landing-envelope.txt)
