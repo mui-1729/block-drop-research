@@ -42,6 +42,10 @@
 
 ## 共通構造・周期・長方形
 
+- [低コンパクト維持戦略の最小切替残数](proofs/shared-clear-five-low-reset-cutoff.md)・[ログ](results/five-low-reset-cutoff.txt)
+- [任意手番での終盤切替](proofs/shared-clear-five-flexible-reset-cutoff.md)・[ログ](results/five-flexible-reset-cutoff.txt)
+- [消費3イベントの出口圧縮](proofs/shared-clear-five-three-event-boundary.md)・[検算](verification/verify_five_three_event_boundary.js)・[ログ](results/five-three-event-boundary.txt)
+
 - [幅5低コンパクトの総占有数降下と有界帰還](proofs/shared-clear-five-low-mass-descent.md)
 - [検算](verification/verify_five_low_mass_descent.js)・[ログ](results/five-low-mass-descent.txt)
 
