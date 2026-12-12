@@ -42,6 +42,11 @@
 
 ## 共通構造・周期・長方形
 
+- [鋭い二点up境界](proofs/birthday-up-frontier.md)・[検算](verification/verify_birthday_up_frontier.js)・[ログ](results/birthday-up-frontier.txt)
+- [4〜6正方形の生形式birthday](proofs/square-raw-birthday-456.md)・[検算](verification/verify_square_raw_birthday_456.js)・[ログ](results/square-raw-birthday-456.txt)
+- [7正方形の生形式birthday](proofs/seven-raw-birthday.md)・[検算](verification/verify_seven_raw_birthday.js)・[ログ](results/seven-raw-birthday.txt)
+- [最大平均消去サイクルと最終アフィン周期](proofs/raw-birthday-maxplus.md)・[検算](verification/verify_raw_birthday_maxplus.js)・[ログ](results/raw-birthday-maxplus.txt)
+
 - [低占有量障壁と反復強制](proofs/shared-clear-five-reset-mass-obstruction.md)・[検算](verification/verify_five_reset_mass_obstruction.js)・[ログ](results/five-reset-mass-obstruction.txt)
 - [六種位相マスクと周期4](proofs/shared-clear-five-reset-phase-algebra.md)・[検算](verification/verify_five_reset_phase_algebra.js)・[ログ](results/five-reset-phase-algebra.txt)
 - [全有限周期の応手障壁](proofs/shared-clear-five-reset-periodic-policy-obstruction.md)・[検算](verification/verify_five_reset_periodic_policy_obstruction.js)・[ログ](results/five-reset-periodic-policy-obstruction.txt)
