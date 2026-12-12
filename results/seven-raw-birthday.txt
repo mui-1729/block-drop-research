@@ -1,0 +1,18 @@
+2026-12-13. Actual JavaScript execution; reproduce: node verification/verify_seven_raw_birthday.js
+{
+  "compact": 7312,
+  "epochs": 40000,
+  "stableVisits": 130654,
+  "distinctStable": 37438,
+  "firstBranches": 1870349,
+  "twoBranches": 655289,
+  "maxStableMass": 33,
+  "maxNet1": 21,
+  "maxNet2": 34,
+  "tight": 271,
+  "randomStable": 12816,
+  "randomMax": 31,
+  "resetMoves": 7,
+  "zeroTailMoves": 16
+}
+Seeded sampling, not exhaustive closure. General proof is geometric.
