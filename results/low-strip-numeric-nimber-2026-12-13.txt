@@ -1,0 +1,28 @@
+# 2026-12-13: completed numeric and nimber comparisons
+
+Commands were actually executed with Python 3 in /mnt/data/block_research.
+Repository equivalents are under verification/.
+
+## verify_low_strip_nimber_context.py
+all 0/1/2 vectors through width 6, nimber 0..6, each with zero-context and threshold boundaries: 7651
+all positive words width 7..9, six nimber contexts each: 5376
+random words width 8..18, six nimber contexts each: 600
+all six representatives and nimber 0..3 pair compositions: 576
+distinct mixed-context labels for nimbers 0..7: 21
+large symbolic nimber saturation: 3 cases
+
+## verify_low_strip_dyadic_profile.py
+low vectors width 0..6: profiles 5465 direct numeric comparisons 18635
+positive words width 7..9: profiles 4480 direct numeric comparisons 21900
+random low words width 8..17: profiles 450 direct numeric comparisons 1710
+general short game profiles 400 direct numeric comparisons 1648
+general rank saturation: profiles 212 direct numeric comparisons 804
+Totals: 11007 profiles, 44697 direct numeric comparisons.
+
+## verify_low_strip_dyadic_noncongruence.py
+full numeric-nimber profile collision: raw profiles 10 direct numeric comparisons 30 cap 4
+adding 222 then +2+star distinguishes L from N
+exploratory exact-profile recurrence: positive words width 0..12, profile count 30491
+noninteger endpoints: 0 m>=2 differing from m=2: 0
+
+All completed assertions passed. The last 30491 profile checks use the derived arithmetic recurrence, not independent raw Conway comparisons. They only motivate the two stronger conjectures. The general theorems use the mathematical proofs, not the sample counts. An earlier larger random exploratory search timed out; it is not included in the completed counts. No main merge or third-party review.
