@@ -1,0 +1,79 @@
+# 2026-12-12: universal low strips and concentrated escape verification
+
+All five scripts below were actually executed in the container using Python 3. Assertions completed without failure. Counts are test conditions, not necessarily unique boards. Raw move generation and recursive Conway comparison are used only as independent checks, not as the basis of the general proofs.
+
+## Universal low-strip outcome evaluation
+
+```
+python verification/verify_low_strip_universal.py
+interval/raw positive words <=10: 2047
+interval/raw all vectors <=7: 3280
+interval/raw random width 8..25: 400
+closed/interval positive words <=12: 8191
+closed/raw all vectors <=7: 3280
+closed/raw random width 8..28: 500
+sharp length-18 F witness: (1, 2, 2, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 2, 1)
+```
+
+17,699 conditions including the sharpness witness. Both G and G+star are compared against both starting-player outcomes for raw checks.
+
+## All winning moves
+
+```
+python verification/verify_low_strip_winning_moves.py
+all vectors width 0..8, both turns, exact winning move sets: 19682
+random width 9..30, both turns, exact winning move sets: 800
+```
+
+20,482 move-set comparisons. Candidate moves are evaluated with the linear-time closed evaluator and prefix/suffix products; compared to raw legal-play recursion.
+
+## Concentrated escape resources
+
+```
+python verification/verify_concentrated_escape.py
+single high-column exact comparisons: 660
+two-column through width 3 : 81
+two-column through width 4 : 243
+two-column through width 5 : 486
+two-column through width 6 : 648
+two-column through width 7 : 972
+two-column through width 8 : 1458
+two-column through width 9 : 1701
+two-column through width 10 : 2187
+two-column through width 11 : 2916
+two-column through width 12 : 3240
+two-column exact comparisons: 3240
+random isolated low filler comparisons: 136
+```
+
+4,036 strict game-value equalities checked by both Conway order directions.
+
+## Abstract multidirectional resource grids
+
+```
+python verification/verify_fixed_right_multigrid.py
+ladder comparisons: 2700
+resource grids through dimension 2 : 64
+resource grids through dimension 3 : 320
+resource grids through dimension 4 : 644
+resource grids through dimension 5 : 1616
+all multidirectional grids: 1616
+```
+
+2,700 order comparisons and 1,616 grid cases; full formula, two-option reduction, maximal options checked.
+
+## Independent rerun of earlier exact formulas and a counterexample
+
+```
+python verification/verify_low_strip_previous_exact_audit.py
+old terminal identity rerun: 1022
+old single run exact values rerun: 324
+old two run exact values rerun: 441
+nonstrict grid counterexample: 1
+```
+
+1,787 exact-value audit conditions and one verified counterexample to removing strict monotonicity.
+
+## Scope
+
+48,321 reported conditions in total; heterogeneous check types and overlap mean this is NOT a count of unique positions or independent proofs. No failed assertion in the completed runs. The initial exploratory run at larger lengths was stopped by the execution timeout; it is not counted. All final reported scripts completed. The complete older suite was not rerun; only the above old exact formulas were independently audited. Main was not merged, and no external proof review was performed. General mixed-height and positive-clear evaluation remain open. 
