@@ -1,0 +1,48 @@
+2026-12-13. Actual JavaScript execution. Reproduce: node verification/verify_birthday_up_frontier.js
+{
+  "records": [
+    {
+      "day": 1,
+      "size": 4
+    },
+    {
+      "day": 2,
+      "size": 256
+    },
+    {
+      "day": 3,
+      "size": 678
+    },
+    {
+      "day": 4,
+      "size": 1110
+    },
+    {
+      "day": 5,
+      "size": 1544
+    },
+    {
+      "day": 6,
+      "size": 1974
+    },
+    {
+      "day": 7,
+      "size": 2403
+    },
+    {
+      "day": 8,
+      "size": 2844
+    }
+  ],
+  "forms": 2901,
+  "chainChecks": 36,
+  "tested": 1674,
+  "upperPure": 1659,
+  "upperStar": 1646,
+  "both": 1631,
+  "dyadicChecks": 2844,
+  "thresholdChecks": 19144,
+  "comparisonMemo": 48046,
+  "seed": 22436
+}
+Analytic proof independent of finite checks. Raw form birthdays used; canonical forms can only lower birthday.
