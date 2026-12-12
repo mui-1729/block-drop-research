@@ -86,13 +86,13 @@ def solve(n,maxr,maxm):
         ep=tuple(g(empty,m) for m in range(maxm+1))
         den=max((S//math.gcd(S,abs(v)) for x in layer for v in (x[0],x[2])),default=1)
         print(r,'empty',[(a/S,b,c/S,d) for a,b,c,d in ep[:3]],'den',den,'types',len(set(layer)),'states',g.cache_info().currsize,'numeric_at_cap',len(gnum),'zero_phase_numeric_at_cap',len(znum),flush=True)
-        if n in (4,5) and maxm==3:assert not gnum and not znum
+        if n in (4,5,6) and maxm==3:assert not gnum and not znum
         if maxm==2 and gnum:print("shifted nimber 2 witness",min(gnum),flush=True)
         key=(layers[-1],layers[-2])
         if key in seen:
             print('CYCLE',seen[key],r,'period',r-seen[key],flush=True)
-            if n in (4,5) and maxm==3:
-                tail=15 if n==4 else 6
+            if n in (4,5,6) and maxm==3:
+                tail={4:15,5:6,6:4}[n]
                 assert r==tail+2 and layers[-1]==layers[-2]==layers[-3]
                 for i,w in enumerate(stable):
                     special=n==4 and max(w)==3
@@ -100,6 +100,8 @@ def solve(n,maxr,maxm):
                         exp=(0,True,0,False) if n==5 else (-S,bool(m),0,True) if special else (0,False,0,True)
                         assert layers[tail][4*i+m]==exp,(w,m,exp)
                 print('asserted cap and geometric tail certificate',n,flush=True)
+                i=stable.index(empty)
+                print('empty r0 profiles',[(a/S,b,c/S,d) for a,b,c,d in layers[0][4*i:4*i+4]],flush=True)
             break
         seen[key]=r;g.cache_clear()
     print('cache',children.cache_info(),z.cache_info(),flush=True)
