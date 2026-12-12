@@ -95,6 +95,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-low-columns-exact-and-bounds.md](proofs/width-three-low-columns-exact-and-bounds.md)
+- [width-three-central-four-center.md](proofs/width-three-central-four-center.md)
+- [verify_width_three_low_columns.py](verification/verify_width_three_low_columns.py)
+- [verify_width_three_central_four.py](verification/verify_width_three_central_four.py)
+- [width-three-low-columns.txt](results/width-three-low-columns.txt)
+- [width-three-central-four.txt](results/width-three-central-four.txt)
+
 - [multilevel-two-response-product-order.md](proofs/multilevel-two-response-product-order.md)
 - [verify_multilevel_product.py](verification/verify_multilevel_product.py)
 - [multilevel-product.txt](results/multilevel-product.txt)
