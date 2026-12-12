@@ -111,6 +111,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [cold-hot-star-critical-closure.md](proofs/cold-hot-star-critical-closure.md)
+- [square-free-no-escape-numeric-theorem.md](proofs/square-free-no-escape-numeric-theorem.md)
+- [general-switch-ladder-translation.md](proofs/general-switch-ladder-translation.md)
+- [verify_cold_critical_and_square_free.py](verification/verify_cold_critical_and_square_free.py)
+- [verify_square_free_and_switch_translation.py](verification/verify_square_free_and_switch_translation.py)
+- [cold-critical-and-square-free.txt](results/cold-critical-and-square-free.txt)
+
 - [width-two-all-heights-exact.md](proofs/width-two-all-heights-exact.md)
 - [width-two-cold-basis-and-separation.md](proofs/width-two-cold-basis-and-separation.md)
 - [width-two-complete-coefficient-evaluator.md](proofs/width-two-complete-coefficient-evaluator.md)
