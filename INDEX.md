@@ -99,6 +99,13 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [width-three-central-five-eight-numeric-profile.md](proofs/width-three-central-five-eight-numeric-profile.md)
+- [width-three-all-central-outcomes.md](proofs/width-three-all-central-outcomes.md)
+- [verify_width_three_central_five_eight.py](verification/verify_width_three_central_five_eight.py)
+- [verify_width_three_all_central_outcomes.py](verification/verify_width_three_all_central_outcomes.py)
+- [width-three-central-five-eight.txt](results/width-three-central-five-eight.txt)
+- [width-three-all-central-outcomes.txt](results/width-three-all-central-outcomes.txt)
+
 - [width-three-low-columns-exact-and-bounds.md](proofs/width-three-low-columns-exact-and-bounds.md)
 - [width-three-central-four-center.md](proofs/width-three-central-four-center.md)
 - [verify_width_three_low_columns.py](verification/verify_width_three_low_columns.py)
