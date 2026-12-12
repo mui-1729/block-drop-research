@@ -111,6 +111,16 @@
 
 ## 幅2〜5・局所評価と合成
 
+- [square-free-partition-and-numeric-threshold.md](proofs/square-free-partition-and-numeric-threshold.md)
+- [square-free-weighted-packing.md](proofs/square-free-weighted-packing.md)
+- [square-free-three-resource-columns.md](proofs/square-free-three-resource-columns.md)
+- [verify_numeric_threshold.py](verification/verify_numeric_threshold.py)
+- [verify_weighted_packing.py](verification/verify_weighted_packing.py)
+- [verify_three_resource.py](verification/verify_three_resource.py)
+- [numeric-threshold.txt](results/numeric-threshold.txt)
+- [weighted-packing.txt](results/weighted-packing.txt)
+- [three-resource.txt](results/three-resource.txt)
+
 - [cold-hot-star-critical-closure.md](proofs/cold-hot-star-critical-closure.md)
 - [square-free-no-escape-numeric-theorem.md](proofs/square-free-no-escape-numeric-theorem.md)
 - [general-switch-ladder-translation.md](proofs/general-switch-ladder-translation.md)
