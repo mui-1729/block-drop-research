@@ -1,0 +1,6 @@
+Actual container execution, 2026-12-12:
+$ python /tmp/verify_width_three_ten_numeric_types.py
+symbolic transfer rows (8 Boolean equations each): 200
+profile counts (overlapping positions): {'<<<': 5744, '=<<': 88, '><<': 88, '>>=': 208, '>>>': 4532, '>>?': 480, '>??': 344, '?<<': 1088, '??<': 576, '???': 11652}
+direct legal-game numeric comparisons: 322400 nodes: 52206
+all checks passed
