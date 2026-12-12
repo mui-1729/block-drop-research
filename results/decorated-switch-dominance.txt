@@ -1,0 +1,4 @@
+Actual container execution 2026-12-12:
+full versus dominated-move coefficient recursion: 2692
+original cache: CacheInfo(hits=7365, misses=22147, maxsize=None, currsize=22147) compact cache: CacheInfo(hits=6441, misses=20528, maxsize=None, currsize=20528)
+All assertions passed. These are coefficient-recursion comparisons, not independent Conway-value comparisons.
