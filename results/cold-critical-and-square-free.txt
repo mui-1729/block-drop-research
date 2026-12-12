@@ -1,0 +1,20 @@
+Actual container Python execution, 2026-12-12. The published filenames replace the temporary filenames used for these runs.
+$ python /tmp/verify_new.py
+critical signed H comparisons: 600
+width 3 closed-form identities: 43
+width 4 closed-form identities: 92
+width 5 closed-form identities: 372
+wider exact numeric identities: 240 {6: 60, 7: 60, 8: 60, 9: 60}
+all assertions passed; nodes: 90728 cache: CacheInfo(hits=33478, misses=29135, maxsize=None, currsize=29135)
+
+$ python /tmp/verify_extra.py
+general switch-ladder translation identities: 256
+physical central-two conversion identities: 414
+single maximum-packing triple identities: 120
+partition counterexample: 3 -21/16 -5/4
+partition counterexample: 4 -81/64 -9/8
+partition counterexample: 5 -321/256 -17/16
+all passed
+
+2140 completed cases: 600 critical, 670 translation, 870 square-free numerical cases (including three refutations of the rejected fixed-partition conjecture).
+The counts refer to cases rather than individual low-level order calls. Random samples may repeat. No claim of exhaustive verification of arbitrary width or arbitrary parameters.
