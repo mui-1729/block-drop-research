@@ -1,0 +1,101 @@
+2026-12-12. Actual JavaScript execution. Reproduce: node verification/verify_five_low_reset_cutoff.js
+{
+  "boards": 179,
+  "roundBranches": 1253,
+  "lowReturnOptions": 5240,
+  "positiveGameMemo": 4637,
+  "zeroGameMemo": 4980,
+  "layers": [
+    {
+      "k": 0,
+      "counts": [
+        67,
+        44,
+        27,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        6,
+        7
+      ],
+      "empty": "01100000",
+      "edgeSquare": "00000000"
+    },
+    {
+      "k": 1,
+      "counts": [
+        67,
+        81,
+        52,
+        29,
+        15,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        8,
+        9
+      ],
+      "empty": "0111000000",
+      "edgeSquare": "0000000000"
+    },
+    {
+      "k": 2,
+      "counts": [
+        67,
+        81,
+        125,
+        91,
+        124,
+        115,
+        137,
+        142,
+        151,
+        156,
+        160,
+        158,
+        162,
+        158,
+        162,
+        158
+      ],
+      "repeat": [
+        13,
+        15
+      ],
+      "empty": "0111111111111111",
+      "edgeSquare": "0011111111111111"
+    },
+    {
+      "k": 3,
+      "counts": [
+        67,
+        81,
+        125,
+        166,
+        161,
+        169,
+        177,
+        177,
+        179,
+        179,
+        179,
+        179
+      ],
+      "repeat": [
+        10,
+        11
+      ],
+      "empty": "011111111111",
+      "edgeSquare": "001111111111"
+    }
+  ]
+}
+All assertions passed. The finite base and transfer identity constitute a finite certificate, not a table-free analytic strategy.
