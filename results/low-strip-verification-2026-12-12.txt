@@ -1,0 +1,28 @@
+# 2026-12-12 low-strip verification
+
+All four scripts were executed locally with Python 3. Raw normal-play successor generation is independent of the closed-form predictions. Exact value tests use recursive Conway order, not just outcomes. Counts below are checks, not necessarily unique positions.
+
+```
+python verification/verify_low_strip_tail.py
+terminal triple identities: 1022 one-cell lower bounds: 1022
+single-run exact values: 162 switch cancellation: 2
+independent sums (both starting players): 1500
+
+python verification/verify_two_pair_gap.py
+exact two-pair strip values: 441
+two-pair independent sums (both starting players): 500
+
+python verification/verify_low_strip_five_monoid.py
+abstract sums and star contexts: 9362
+mixed actual strips (both starting players): 1000
+
+python verification/verify_low_strip_six_monoid.py
+length-4/5 single-run exact values: 128
+extended abstract sums and star contexts: 3770
+mixed actual extended strips (both starting players): 1000
+all 5x5 low-height vectors (both starting players): 243
+```
+
+All assertions passed. Total: 20,152 check conditions, counting each tested two-starting-player board as one condition; some conditions overlap. The proofs establish the unbounded-width claims, not the finite checks. The six-element quotient extends the five-element quotient; the exact-value statements in both earlier proofs are retained.
+
+Open: arbitrary length >=6 runs of 2, connected three-pair families, mixed adjacent runs of length >=3 and >=2, larger free heights, shared positive clear budget. No main merge or third-party proof audit was performed.
