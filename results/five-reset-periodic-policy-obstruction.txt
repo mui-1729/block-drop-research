@@ -1,0 +1,140 @@
+2026-12-13. Executed verify() in JavaScript; reproduce: node verification/verify_five_reset_periodic_policy_obstruction.js
+{
+  "boards": 99,
+  "branches": 693,
+  "options": 2933,
+  "terminalRightRestrictions": 24,
+  "terminalReplyRestrictions": 1808,
+  "ordinaryMemo": 6575,
+  "results": [
+    {
+      "cap": 7,
+      "counts": [
+        [
+          -1,
+          97
+        ],
+        [
+          0,
+          97
+        ],
+        [
+          1,
+          97
+        ],
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          36
+        ],
+        [
+          4,
+          36
+        ],
+        [
+          5,
+          31
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "lastNonempty": [
+        "01022",
+        "01101",
+        "10012",
+        "10111",
+        "21012"
+      ]
+    },
+    {
+      "cap": 8,
+      "counts": [
+        [
+          -1,
+          99
+        ],
+        [
+          0,
+          99
+        ],
+        [
+          1,
+          99
+        ],
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          36
+        ],
+        [
+          4,
+          36
+        ],
+        [
+          5,
+          31
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "lastNonempty": [
+        "01022",
+        "01101",
+        "10012",
+        "10111",
+        "21012"
+      ]
+    }
+  ]
+}
+The ten-layer certificate and the analytic domination lemma exclude all periods, not just tested small periods.
