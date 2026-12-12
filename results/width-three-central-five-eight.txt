@@ -1,0 +1,17 @@
+Actual container Python execution, 2026-12-12. The published standalone verifier combines the two local modules used in the run.
+central 5 positions 961 numeric comparisons 35891
+central 6 positions 915 numeric comparisons 33855
+central 7 positions 870 numeric comparisons 33526
+central 8 positions 826 numeric comparisons 30562
+boundary (4,5,c) center/upper checks: 1067
+total main positions: 3572 numeric comparisons: 133834 boundary checks: 1067 nodes: 8476
+All assertions completed. 134901 conditions, no mismatches.
+
+Independent rerun of previous low-column and central-four checks, actual container output:
+square-free one-column exit equalities: 120
+central-three exact equalities: 1650
+end-one sign/star cases: 1443 negative dyadic bounds: 12987
+end-two interior rational comparisons: 3393 outer rational bounds: 15834
+central-four center and sign: 2538 dyadic upper bounds: 25380
+all prior checks passed; nodes: 8841
+63345 previous cases reproduced, not counted as new. No claim of auditing all historical verification logs.
