@@ -1,0 +1,13 @@
+Actual container execution 2026-12-12 (published verifier combines the same tested routines).
+Initial 1800-trial large mixed run:
+decorated identities: 18
+all torsion/switch supports: 832 {'<': 182, '=': 1, '>': 182, '?': 467}
+The remaining mixed run reached the 200-second command timeout. It is excluded from the successful mixed count.
+Reduced mixed run:
+decorated identities: 18
+all torsion/switch supports: 832 {'<': 182, '=': 1, '>': 182, '?': 467}
+mixed boundary comparisons: 350 {'?': 171, '>': 92, '<': 87} cold: 62
+edge cache: CacheInfo(hits=363, misses=728, maxsize=None, currsize=728) nodes: 170982
+Separate original V/S/H game test:
+physical width-two identities: 36
+All completed assertions passed. Unique completed condition counts: 18+832+350+36=1236. Repeated initial 18/832 checks counted only once.
