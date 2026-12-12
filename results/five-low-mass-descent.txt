@@ -1,0 +1,3 @@
+2026-12-12. JavaScript execution of verify(); reproduce with node verification/verify_five_low_mass_descent.js
+{"boards":425,"branches":2975,"exceptions":10,"helperBranches":35,"maxEvents":3}
+All assertions passed; finite sanity checks only.
