@@ -1,0 +1,10 @@
+Actual container execution, 2026-12-12:
+$ python /tmp/verify_hot.py
+base strict comparisons: 8
+no game >= switch, minimum 6..32 except 9: 11492
+profiles: {'<<<': 1541, '=<<': 110, '><<': 50, '>>=': 245, '>>>': 1300, '>>?': 90, '>??': 170, '?<<': 603, '??<': 195, '???': 3652}
+center enclosure comparisons: 63648
+hot residual sign checks: 4017
+all passed; nodes: 46817 comparison cache: CacheInfo(hits=1056389, misses=484913, maxsize=None, currsize=484913)
+
+79165 conditions (including overlapping positions), no mismatches. Published verifier reproduces the local source.
