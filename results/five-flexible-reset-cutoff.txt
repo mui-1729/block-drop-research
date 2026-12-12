@@ -1,0 +1,104 @@
+2026-12-12. Executed verify() in JavaScript; reproduce: node verification/verify_five_flexible_reset_cutoff.js
+{
+  "boards": 179,
+  "roundBranches": 1253,
+  "lowReturnOptions": 5240,
+  "positiveGameMemo": 5213,
+  "zeroGameMemo": 4980,
+  "layers": [
+    {
+      "k": 0,
+      "counts": [
+        67,
+        44,
+        27,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        6,
+        7
+      ],
+      "empty": "01100000",
+      "edgeSquare": "00000000"
+    },
+    {
+      "k": 1,
+      "counts": [
+        67,
+        81,
+        104,
+        89,
+        104,
+        99,
+        104,
+        106,
+        116,
+        115,
+        116,
+        113,
+        116,
+        113,
+        116,
+        113,
+        116,
+        113
+      ],
+      "repeat": [
+        13,
+        17
+      ],
+      "empty": "011111111111111111",
+      "edgeSquare": "001111111111111111"
+    },
+    {
+      "k": 2,
+      "counts": [
+        67,
+        81,
+        125,
+        149,
+        158,
+        161,
+        173,
+        169,
+        177,
+        169,
+        177,
+        169,
+        177
+      ],
+      "repeat": [
+        10,
+        12
+      ],
+      "empty": "0111111111111",
+      "edgeSquare": "0011111111111"
+    },
+    {
+      "k": 3,
+      "counts": [
+        67,
+        81,
+        125,
+        166,
+        173,
+        179,
+        179,
+        179,
+        179
+      ],
+      "repeat": [
+        7,
+        8
+      ],
+      "empty": "011111111",
+      "edgeSquare": "001111111",
+      "fixedPoint": true
+    }
+  ]
+}
+All assertions passed. Finite certificate B plus analytic continuation A.
