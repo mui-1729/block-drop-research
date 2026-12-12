@@ -1,0 +1,6 @@
+Actual container execution, 2026-12-12:
+$ python /tmp/verify_width_three_large_gap.py
+positions by residue: {0: 884, 3: 884}
+comparisons by residue: {0: 7956, 3: 7956}
+sharpness witness m=8,g=17: ?
+all checks passed; nodes: 38867
