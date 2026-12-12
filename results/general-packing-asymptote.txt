@@ -1,0 +1,50 @@
+Actual container execution, 2026-12-13 JST. Published files use adjusted imports.
+
+$ python verify_packing_defect.py
+width 3 defect/geometry 5 full cover 4
+width 6 defect/geometry 21 full cover 15
+width 9 defect/geometry 89 full cover 56
+width 12 defect/geometry 377 full cover 209
+width 15 defect/geometry 1597 full cover 780
+width 18 defect/geometry 6765 full cover 2911
+width 21 defect/geometry 28657 full cover 10864
+geometry supports 37511 cover supports 14839 cover by defect 13118 1721
+multi-pair high-resource example 15 (1, 3, 7, 9, 12) defect 1 value -37/32 floor -2
+multi-pair high-resource example 15 (1, 3, 7, 9, 13) defect 1 value -37/32 floor -2
+multi-pair high-resource example 18 (1, 3, 7, 9, 13, 15) defect 2 value -131/64 floor -3
+multi-pair high-resource example 21 (1, 3, 7, 9, 13, 15) defect 2 value -195/64 floor -4
+integer floor checks 129 by defect {0: 119, 1: 8, 2: 2} exact partition checks 100
+total conditions 90090
+
+$ python verify_general_packing_asymptote.py
+width 3 supports 5 no full cover 0
+width 4 supports 8 no full cover 1
+width 5 supports 13 no full cover 4
+width 6 supports 21 no full cover 0
+width 7 supports 34 no full cover 1
+width 8 supports 55 no full cover 6
+width 9 supports 89 no full cover 0
+width 10 supports 144 no full cover 1
+width 11 supports 233 no full cover 8
+width 12 supports 377 no full cover 0
+width 13 supports 610 no full cover 1
+width 14 supports 987 no full cover 10
+width 15 supports 1597 no full cover 0
+width 16 supports 2584 no full cover 1
+width 17 supports 4181 no full cover 12
+width 18 supports 6765 no full cover 0
+width 19 supports 10946 no full cover 1
+width 20 supports 17711 no full cover 14
+width 21 supports 28657 no full cover 0
+residue checks 150034 optimal cover checks 74957 guaranteed existence checks 65231 no full cover 60
+abstract dense full-cover checks 15556
+scale sample (1, 0, 0, 1) slope 1 value at scale 4 3
+scale sample (1, 0, 0, 2) slope 1 value at scale 4 63/16
+scale sample (1, 0, 1, 0, 1) slope 1 value at scale 4 63/16
+scale sample (1, 0, 0, 1, 0, 0, 1) slope 1 value at scale 4 5/2
+scale sample (1, 0, 0, 1, 0, 1, 0, 0) slope 0 value at scale 4 -17/256
+scale sample (0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0) slope 0 value at scale 4 -9/128
+matching sandwich checks 429 cover enclosures 407 floor checks 347 noncover slope checks 22 scale tests 24
+total conditions 307007
+
+397097 completed condition groups, all passed. Conditions overlap within and between the runs. The general proof is independent of these finite tests. Exploratory stronger lower bound was refuted, not included in the successful counts.
