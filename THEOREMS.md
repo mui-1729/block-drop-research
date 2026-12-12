@@ -73,6 +73,9 @@
 - [一般消去出口のラベル付きゲーム積](proofs/shared-clear-labelled-exit-product.md)：相互作用成分の現在占有数・出口ラベルの可換結合積。任意の共有残数・継続値への厳密評価と文脈優越。520形式比較。
 - [任意n>=7の正方形における着手除去族](proofs/shared-clear-square-local-dominance-family.md)：原ゲームの任意n>=7の安定入力族で全r>=2の右S1除去。空からの到達は未証明。54盤面照合。[実行ログ](results/shared-clear-exit-research-xix-xxi.txt)。
 
+- [実到達5×5の全残数着手優越](proofs/shared-clear-reachable-five-dominance.md)：空5×5から3手で到達する局面の右S3をH3が全有限rで優越。共通S1の左右条件と消去集合の直接証明。
+- [合法着地高・支持長による厳密局面商](proofs/shared-clear-landing-envelope-quotient.md)：単独安定盤面の旧統合商より厳密に粗い全rの署名、境界5列付き安定連結、r=0の合法足跡容量商。59,607遷移条件、16,000連結条件照合。[検算ログ](results/shared-clear-landing-envelope.txt)。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[幅3の低い列の厳密値・無限小包囲・数比較](proofs/width-three-low-columns-exact-and-bounds.md)。** 中央3・両端a,c>=3でG={floor(a/3)+floor(c/3)|{0|-1},G(1,1,a),G(1,1,c)}、中央Vが全左手を優越。端2中央3の厳密値も証明。端1・残り最小4以上は全て負無限小、最小4/5はスターと比較不能、6以上はスター未満。端2・残りb,c>=2の全二進有理数との比較不能区間は厳密に[-1,floor(c/3)]。35427実行照合ケース全成功。後二者は完全値の公式ではない。
