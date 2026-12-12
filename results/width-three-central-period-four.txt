@@ -1,0 +1,13 @@
+$ python /tmp/verify_width_three_central_period_four.py
+central-minimum positions by residue: {0: 2160, 1: 1890, 2: 1890, 3: 1890}
+numeric profile comparisons by residue: {0: 75600, 1: 66150, 2: 66150, 3: 66150}
+translated profile comparisons: 274050
+boundary comparisons: 19215
+preperiod counterexample: (6, 4, 10, '1025/1024', '>', '<')
+preperiod counterexample: (5, 5, 5, '-1/2', '=', '>')
+preperiod counterexample: (6, 6, 6, '-1/2', '?', '>')
+preperiod counterexample: (7, 7, 7, '1025/1024', '?', '<')
+total comparisons: 567315 plus 4 preperiod witnesses; nodes: 111048
+
+Actual container execution, 2026-12-12. All assertions completed. No mismatches.
+Published code verification/verify_width_three_central_period_four.py reproduces the run.
