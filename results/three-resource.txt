@@ -1,0 +1,10 @@
+Actual container execution, 2026-12-13:
+$ python /tmp/verify_three_resource.py
+all sparse three-resource cases: 18760 admissible pair counts: {0: 13200, 1: 5296, 2: 264}
+long-width samples: 90
+unbalanced chain cases: 225
+physical Conway identities: 28
+total successful cases: 19103
+baseline cache: CacheInfo(hits=1318414, misses=66486, maxsize=None, currsize=66486)
+
+All assertions passed. The published verifier is the local source. Conditions overlap; random samples can repeat. The result does not replace the unbounded mathematical proof.
