@@ -1,0 +1,87 @@
+2026-12-13. Actual JavaScript execution; reproduce: node verification/verify_square_raw_birthday_456.js
+[
+  {
+    "n": 4,
+    "compact": 175,
+    "stableClosure": 455,
+    "firstEvents": 1302,
+    "twoEvents": 38,
+    "events": 1340,
+    "maxNet1": 12,
+    "maxNet2": 7,
+    "tight": 6,
+    "rawBirthdays": [
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      53,
+      57,
+      61,
+      65
+    ],
+    "zeroStates": 625
+  },
+  {
+    "n": 5,
+    "compact": 619,
+    "stableClosure": 3993,
+    "firstEvents": 18067,
+    "twoEvents": 4332,
+    "events": 22399,
+    "maxNet1": 15,
+    "maxNet2": 18,
+    "tight": 27,
+    "rawBirthdays": [
+      8,
+      13,
+      18,
+      23,
+      28,
+      33,
+      38,
+      43,
+      48,
+      53,
+      58,
+      63,
+      68,
+      73,
+      78,
+      83
+    ],
+    "zeroStates": 7776
+  },
+  {
+    "n": 6,
+    "compact": 2152,
+    "stableClosure": 43127,
+    "firstEvents": 288647,
+    "twoEvents": 177275,
+    "events": 465922,
+    "maxNet1": 18,
+    "maxNet2": 26,
+    "tight": 2,
+    "rawBirthdays": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60
+    ],
+    "zeroStates": 117649
+  }
+]
+Analytic epoch mass inequality and explicit lower paths prove all budgets; finite checks are independent sanity tests.
