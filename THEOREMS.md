@@ -98,6 +98,8 @@
 
 - [4×4の右可逆手と片側標準形](proofs/shared-clear-four-right-zero-reduction.md)：全r>=16の左2右2候補への厳密縮約、隣接単調性を仮定した右子0縮約（B＋A）。右子0負ゲームのF反復・反鎖順序代数（A）。有限r=16..40でG_r=F(A_r)を確認。標準形・正規化残差の全r構造は未完成。
 
+- [4×4空盤面の厳密再帰式・標準形birthday](proofs/shared-clear-four-exact-root-recursion.md)：前稿の隣接単調性・端V優越の全r解決（B＋A）。r>=24の空盤面厳密標準形を二基底とF/Q操作で生成、r>=26の6位相再帰・標準形birthdayの厳密一次周期式・正規化残差無限性（B＋A）。[評価器](evaluation/four-empty-high.js)。任意局面の全評価代数とは区別。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[3の倍数幅の4資源完全公式・3占有ブロック定理](proofs/square-free-four-resource-multiple-of-three.md)。** 3倍数幅で正資源が高々3固定ブロックにあるなら資源量・列数任意で固定分割の厳密値。非隣接4資源が別4ブロックにある場合、境界横断2ペアの開始剰余が非減少の例外幾何だけ分割破壊可能。例外ではs=min(ペア資源和), t=max, k=max(s,t-max(0,4-s)), G=min(F,3-d-2^(-s)-2^(-k))。分割破壊 iff Σε_i-1<=2^(-s)。268103実行条件全一致（初回検算転記ミス修正済）。
