@@ -42,6 +42,8 @@
 
 ## 共通構造・周期・長方形
 
+- [4×4の右可逆手と片側標準形](proofs/shared-clear-four-right-zero-reduction.md)・[残数差証明書](verification/verify_four_right_zero_conditional.js)・[標準形監査](verification/verify_four_right_zero_forms.js)・[証明書ログ](results/four-right-zero-conditional.txt)・[標準形ログ](results/four-right-zero-forms.txt)
+
 - [高残数正方形の厳密対比較・正規化残差](proofs/shared-clear-square-up-pair-comparison.md)・[順序検算](verification/verify_square_four_up_shift_comparisons.js)・[対閾値検算](verification/verify_pair_up_threshold_product.js)・[高残数係数検算](verification/verify_square_high_budget_pair_enclosure.js)
 - [符号付き多成分和の単点XOR包囲](proofs/shared-clear-square-signed-multisum.md)・[検算](verification/verify_singleton_xor_enclosure.js)・[ログ](results/singleton-xor-enclosure.txt)
 
