@@ -1,0 +1,9 @@
+2026-12-13. Actual JavaScript execution. Reproduce: node verification/verify_singleton_xor_enclosure.js
+{
+  "families": 4905,
+  "checks": 78480,
+  "maxPenalty": 1,
+  "nimbers": 16,
+  "seed": 1729
+}
+All assertions passed. General proof uses the exact XOR assignment construction, not finite testing.
