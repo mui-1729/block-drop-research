@@ -7,6 +7,7 @@
   "FN": 7205,
   "affineChecks": 1848,
   "positiveAffineChecks": 1848,
+  "signChecks": 21,
   "comparisons": 464688,
   "boundaryCalls": 186844,
   "repeat": {
@@ -680,4 +681,4 @@
     }
   ]
 }
-Whole-layer repetition and direct two-way comparisons certify both branches and G=F(A) independently of the prior reversible-option reduction. Unknown entries remain undecided.
+All target comparisons and sign checks passed; complete repeated layers establish the all-budget result.
