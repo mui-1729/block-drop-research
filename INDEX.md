@@ -42,6 +42,9 @@
 
 ## 共通構造・周期・長方形
 
+- [高残数正方形の厳密対比較・正規化残差](proofs/shared-clear-square-up-pair-comparison.md)・[順序検算](verification/verify_square_four_up_shift_comparisons.js)・[対閾値検算](verification/verify_pair_up_threshold_product.js)・[高残数係数検算](verification/verify_square_high_budget_pair_enclosure.js)
+- [符号付き多成分和の単点XOR包囲](proofs/shared-clear-square-signed-multisum.md)・[検算](verification/verify_singleton_xor_enclosure.js)・[ログ](results/singleton-xor-enclosure.txt)
+
 - [鋭い二点up境界](proofs/birthday-up-frontier.md)・[検算](verification/verify_birthday_up_frontier.js)・[ログ](results/birthday-up-frontier.txt)
 - [4〜6正方形の生形式birthday](proofs/square-raw-birthday-456.md)・[検算](verification/verify_square_raw_birthday_456.js)・[ログ](results/square-raw-birthday-456.txt)
 - [7正方形の生形式birthday](proofs/seven-raw-birthday.md)・[検算](verification/verify_seven_raw_birthday.js)・[ログ](results/seven-raw-birthday.txt)
