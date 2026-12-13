@@ -1,0 +1,395 @@
+2026-12-14. Executed verify() in JavaScript; reproduce: node verification/verify_four_exact_root_base_and_birthday.js
+{
+  "baseNodes": 781,
+  "rows": [
+    {
+      "r": 24,
+      "birthday": 48,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 25,
+      "birthday": 55,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 26,
+      "birthday": 50,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 27,
+      "birthday": 57,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 28,
+      "birthday": 53,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 29,
+      "birthday": 60,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 30,
+      "birthday": 55,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 31,
+      "birthday": 62,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 32,
+      "birthday": 57,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 33,
+      "birthday": 64,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 34,
+      "birthday": 60,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 35,
+      "birthday": 67,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 36,
+      "birthday": 62,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 37,
+      "birthday": 69,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 38,
+      "birthday": 64,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 39,
+      "birthday": 71,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 40,
+      "birthday": 67,
+      "checkedAgainstBoard": true
+    },
+    {
+      "r": 41,
+      "birthday": 74,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 42,
+      "birthday": 69,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 43,
+      "birthday": 76,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 44,
+      "birthday": 71,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 45,
+      "birthday": 78,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 46,
+      "birthday": 74,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 47,
+      "birthday": 81,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 48,
+      "birthday": 76,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 49,
+      "birthday": 83,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 50,
+      "birthday": 78,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 51,
+      "birthday": 85,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 52,
+      "birthday": 81,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 53,
+      "birthday": 88,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 54,
+      "birthday": 83,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 55,
+      "birthday": 90,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 56,
+      "birthday": 85,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 57,
+      "birthday": 92,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 58,
+      "birthday": 88,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 59,
+      "birthday": 95,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 60,
+      "birthday": 90,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 61,
+      "birthday": 97,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 62,
+      "birthday": 92,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 63,
+      "birthday": 99,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 64,
+      "birthday": 95,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 65,
+      "birthday": 102,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 66,
+      "birthday": 97,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 67,
+      "birthday": 104,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 68,
+      "birthday": 99,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 69,
+      "birthday": 106,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 70,
+      "birthday": 102,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 71,
+      "birthday": 109,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 72,
+      "birthday": 104,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 73,
+      "birthday": 111,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 74,
+      "birthday": 106,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 75,
+      "birthday": 113,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 76,
+      "birthday": 109,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 77,
+      "birthday": 116,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 78,
+      "birthday": 111,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 79,
+      "birthday": 118,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 80,
+      "birthday": 113,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 81,
+      "birthday": 120,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 82,
+      "birthday": 116,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 83,
+      "birthday": 123,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 84,
+      "birthday": 118,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 85,
+      "birthday": 125,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 86,
+      "birthday": 120,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 87,
+      "birthday": 127,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 88,
+      "birthday": 123,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 89,
+      "birthday": 130,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 90,
+      "birthday": 125,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 91,
+      "birthday": 132,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 92,
+      "birthday": 127,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 93,
+      "birthday": 134,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 94,
+      "birthday": 130,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 95,
+      "birthday": 137,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 96,
+      "birthday": 132,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 97,
+      "birthday": 139,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 98,
+      "birthday": 134,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 99,
+      "birthday": 141,
+      "checkedAgainstBoard": false
+    },
+    {
+      "r": 100,
+      "birthday": 137,
+      "checkedAgainstBoard": false
+    }
+  ],
+  "forms": 9549,
+  "comparisons": 171484,
+  "baseAudits": 781
+}
+All seed and generated canonical audits passed. Direct raw board comparisons only through r40; general recurrence and birthday proof are separate.
