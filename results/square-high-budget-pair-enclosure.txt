@@ -1,0 +1,48 @@
+2026-12-13. Actual JavaScript execution. Reproduce: node verification/verify_square_high_budget_pair_enclosure.js
+[
+  {
+    "n": 4,
+    "C": 91,
+    "rawStates": 10027,
+    "moveBoards": 465,
+    "uniformChecks": 43,
+    "tailChecks": 12740,
+    "rootChecks": 336,
+    "boundsChecks": 6496,
+    "gapChecks": 5616,
+    "adjChecks": 27,
+    "firstRoot": {
+      "r": 15,
+      "a": 6,
+      "kind": -1
+    },
+    "lastRoot": {
+      "r": 42,
+      "a": 33,
+      "kind": -1
+    }
+  },
+  {
+    "n": 5,
+    "C": 328,
+    "rawStates": 125736,
+    "moveBoards": 5697,
+    "uniformChecks": 61,
+    "tailChecks": 70848,
+    "rootChecks": 300,
+    "boundsChecks": 5200,
+    "gapChecks": 4416,
+    "adjChecks": 24,
+    "firstRoot": {
+      "r": 36,
+      "a": 29,
+      "kind": -1
+    },
+    "lastRoot": {
+      "r": 60,
+      "a": 49,
+      "kind": -1
+    }
+  }
+]
+Finite profile validation only. All-budget conclusions rely on the cited symbolic affine certificate plus the analytic convolution proof.
