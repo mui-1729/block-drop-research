@@ -42,11 +42,11 @@ function verify(){
  }
 
  const e=Array(4).fill(0),idx=new Map(boards.map((b,i)=>[b.join(),i])),id=b=>idx.get(canon(b).join()),mass=b=>b.reduce((s,x)=>s+pc(x),0);
- const A=id(e),V=id([7,0,0,0]),W=id([0,7,0,0]),P0=id([3,3,0,7]),Z=N0,FP=N0+1,FG=N0+2,FFG=N0+3,Q=N0+4,N=N0+5;
- const child={[FP]:P0,[FG]:A,[FFG]:FG,[Q]:V},right={[FP]:Z,[FG]:Z,[FFG]:Z,[Q]:A};
+ const A=id(e),V=id([7,0,0,0]),W=id([0,7,0,0]),P0=id([3,3,0,7]),Z=N0,FP=N0+1,FG=N0+2,FFG=N0+3,Q=N0+4,FV=N0+5,FQ=N0+6,FFQ=N0+7,N=N0+8;
+ const child={[FP]:P0,[FG]:A,[FFG]:FG,[Q]:V,[FV]:V,[FQ]:Q,[FFQ]:FQ},right={[FP]:Z,[FG]:Z,[FFG]:Z,[Q]:A,[FV]:Z,[FQ]:Z,[FFQ]:Z};
  const es=boards.map(b=>moves(b).map(side=>side.map(seq=>[id(seq.at(-1)),seq.length-1])));
- es.push([[],[]],[[[P0,0]],[[Z,0]]],[[[A,0]],[[Z,0]]],[[[FG,0]],[[Z,0]]],[[[V,0]],[[A,0]]]);
- const order=i=>i<N0?mass(boards[i]):i===Z?100:i===FFG?-2:-1;
+ es.push([[],[]],[[[P0,0]],[[Z,0]]],[[[A,0]],[[Z,0]]],[[[FG,0]],[[Z,0]]],[[[V,0]],[[A,0]]],[[[V,0]],[[Z,0]]],[[[Q,0]],[[Z,0]]],[[[FQ,0]],[[Z,0]]]);
+ const order=i=>i<N0?mass(boards[i]):i===Z?100:i===FFQ?-3:i===FFG||i===FQ?-2:-1;
  const pairs=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)pairs.push(a*N+b);pairs.sort((x,y)=>order(Math.floor(y/N))+order(y%N)-order(Math.floor(x/N))-order(x%N));
  for(let i=0;i<N;i++)for(let [j,d] of es[i].flat())if(!d&&order(j)<=order(i))throw Error("order");
  const n2=N*N,K=10,B=25;
@@ -65,7 +65,7 @@ function verify(){
  const gr=Array.from({length:B+K+3},(_,r)=>{let row=boards.map(b=>game(b,r));row.push(form([],[]));for(let i=N0+1;i<N;i++)row.push(form([row[child[i]]],[row[right[i]]]));for(let i=N0;i<N;i++){let a=row[i],c=sig(i,r);if(!cuts[a])cuts[a]=c;else if(cuts[a].some((v,j)=>v!==c[j]))throw Error("wrapper cut")}return row}),FN=F.length,cm=new Uint8Array(FN*FN);
  let comparisons=0,boundaryCalls=0;
  function le(a,b){if(a===b)return 1;let A=cuts[a],B=cuts[b];if(A.some((x,i)=>x<B[i]))return 2;if([0,1].some(i=>B[i+2]<A[i]))return 1;let k=a*FN+b;if(cm[k])return cm[k];comparisons++;return cm[k]=F[a][0].some(x=>le(b,x)===1)||F[b][1].some(x=>le(x,a)===1)?2:1}
- const lowRows=[];for(let r=16;r<=27;r++)lowRows.push({r,AF:[le(gr[r][V],gr[r][FP]),le(gr[r][FP],gr[r][V])],GFF:[le(gr[r][A],gr[r-2][FFG]),le(gr[r-2][FFG],gr[r][A])],PQ:[le(gr[r][P0],gr[r-2][Q]),le(gr[r-2][Q],gr[r][P0])]});
+ const lowRows=[];for(let r=16;r<=27;r++)lowRows.push({r,AF:[le(gr[r][V],gr[r][FP]),le(gr[r][FP],gr[r][V])],GFF:[le(gr[r][A],gr[r-2][FFG]),le(gr[r-2][FFG],gr[r][A])],PQ:[le(gr[r][P0],gr[r-2][Q]),le(gr[r-2][Q],gr[r][P0])],GFV:[le(gr[r][A],gr[r][FV]),le(gr[r][FV],gr[r][A])],GFFQ:[le(gr[r][A],gr[r-2][FFQ]),le(gr[r-2][FFQ],gr[r][A])]});
  const hist=[],layers=[];let repeat=null;
  for(let r=B;r<B+35;r++){
  const p=(r-B)%2,L=seeds[p].map(x=>x.slice());layers.push(L);
@@ -77,13 +77,14 @@ function verify(){
  arr[x]=fail?2:all?1:0;
  }
  let counts=[0,0,0];for(let a of L)for(let x of a)counts[x]++;
- hist.push({r,counts,AF:[L[K][V*N+FP],L[K][FP*N+V]],GFF:[L[K+2][A*N+FFG],L[K-2][FFG*N+A]],pG:[L[K+2][P0*N+A],L[K-2][A*N+P0]],PQ:[L[K+2][P0*N+Q],L[K-2][Q*N+P0]]});
+ hist.push({r,counts,AF:[L[K][V*N+FP],L[K][FP*N+V]],GFF:[L[K+2][A*N+FFG],L[K-2][FFG*N+A]],pG:[L[K+2][P0*N+A],L[K-2][A*N+P0]],PQ:[L[K+2][P0*N+Q],L[K-2][Q*N+P0]],GFV:[L[K][A*N+FV],L[K][FV*N+A]],GFFQ:[L[K+2][A*N+FFQ],L[K-2][FFQ*N+A]]});
  for(let p=2;p<=12;p+=2){if(layers.length>=p+4&&[0,1].every(j=>layers.at(-1-j).every((a,i)=>a.every((v,k)=>v===layers.at(-1-j-p)[i][k])))){repeat={r,period:p,comparedLayers:2,coordinates:2*(2*K+1)*n2};break}}
  if(repeat)break;
  }
  if(!repeat)throw Error("no repeat");
+ for(let row of lowRows)if(row.GFV.join()!=="1,1")throw Error("GFV base");
  for(let row of lowRows.filter(x=>x.r>=24)){if(row.AF.join()!=="1,1")throw Error("AF base");if(row.r>=26&&row.GFF.join()!=="1,1")throw Error("GFF base")}
- for(let row of hist){if(row.AF.join()!=="1,1")throw Error("AF high");let R=row.r+2,good=R%6<=3;if(row.pG.join()!==(good?"1,1":"1,2"))throw Error("pG");if(row.GFF.join()!==(good?"1,1":"1,2"))throw Error("GFF");if(!good&&row.PQ.join()!=="1,1")throw Error("PQ")}
+ for(let row of hist){if(row.AF.join()!=="1,1"||row.GFV.join()!=="1,1")throw Error("AF/GFV high");let R=row.r+2,good=R%6<=3;if(row.pG.join()!==(good?"1,1":"1,2"))throw Error("pG");if(row.GFF.join()!==(good?"1,1":"1,2"))throw Error("GFF");if(!good&&(row.PQ.join()!=="1,1"||row.GFFQ.join()!=="1,1"))throw Error("PQ/FFQ")}
  return {N0,N,K,B,FN,affineChecks,positiveAffineChecks,comparisons,boundaryCalls,repeat,lowRows,hist};
  }
 }
