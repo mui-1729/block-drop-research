@@ -19,7 +19,7 @@ function verify(){
  function extremum(a,b,sgn){if(eq(a,b))return a;if(a[0]===Infinity)return sgn===1?a:b;if(b[0]===Infinity)return sgn===1?b:a;let aa=sgn*(a[0]-b[0]),ss=sgn*(a[1]-b[1]);if(aa>=0&&ss>=0)return a;if(aa<=0&&ss<=0)return b;throw Error("crossing "+[a,b])}
  const mx=(...v)=>v.reduce((a,b)=>extremum(a,b,1)),mn=(...v)=>v.reduce((a,b)=>extremum(a,b,-1));
  function sol(A0,A1,B0,B1){let X=same(A0,-1)||same(B1,-1)?A0:same(B0,-1)?mx(A0,mn(add(B1,1),add(A1,2))):mx(A0,mn(add(B1,1),mx(add(A1,2),add(B0,3))));let Z=mn(B0,add(X,1)),Y=mx(A1,same(Z,-1)?Z:add(Z,1)),W=mn(B1,X,add(Y,1));return [X,Y,Z,W]}
- const af=(b,r)=>t(b,r).map((x,i)=>x===Infinity?[Infinity,0]:[x,t(b,r+2)[i]-x]);
+ const af=(b,r)=>t(b,r).map((x,i)=>{let y=t(b,r+2)[i];if((x===Infinity)!==(y===Infinity))throw Error('infinity change');return x===Infinity?[Infinity,0]:[x,y-x]});
  let affineChecks=0,maxOff=-Infinity,lowMax=-1,constantMax=-1;
  for(let b of boards)for(let r=0;r<=24;r++)for(let x of t(b,r).slice(0,2)){if(finite(x)){maxOff=Math.max(maxOff,x-r);lowMax=Math.max(lowMax,x)}}
  for(let b of boards)for(let r of [21,22,23,24]){
@@ -29,21 +29,31 @@ function verify(){
  let out=sol(mx(constant(-1),...L.map(x=>x[2])),mx(constant(-1),...L.map(x=>x[3])),mn(constant(Infinity),...R.map(x=>x[0])),mn(constant(Infinity),...R.map(x=>x[1])));
  if(!a.every((x,i)=>eq(x,out[i])))throw Error("affine "+b+":"+r);affineChecks+=4;
  }
+
  const get=(seq,r)=>{let d=Math.min(r,seq.length-1);return [seq[d],r-d]};
- function makeGood(root=null){let memo=new Map();
- function good(b,s){if(!s)b=b.map(x=>low(top(x)));b=canon(b);let k=b.join()+":"+s;if(memo.has(k))return memo.get(k);let p=t(b,s),ok=p[0]===-1;
- if(!ok)ok=moves(b)[0].some(seq=>{let [c,q]=get(seq,s);let p=t(c,q);if(!(root===null?p.slice(0,2).some(finite):p.slice(0,2).some(x=>x<=root-10)||q===root-1&&c.every(x=>!x)))return false;return moves(c)[1].every(z=>good(...get(z,q)))});
- memo.set(k,ok);return ok}
+ function makeGood(root=null,special=true){let memo=new Map();
+ function good(b,s){if(!s)b=b.map(x=>low(top(x)));b=canon(b);let k=b.join()+":"+s;if(memo.has(k))return memo.get(k);
+ let p=t(b,s),g=p[0]===-1,z=g&&p[2]>=0;
+ if(!g||!z)for(let seq of moves(b)[0]){let [c,q]=get(seq,s),v=t(c,q);if(!(root===null?v.slice(0,2).some(finite):v.slice(0,2).some(x=>x<=root-10)||special&&q===root-1&&c.every(x=>!x)))continue;
+ let a=moves(c)[1].map(y=>good(...get(y,q)));if(a.every(x=>x&1)){g=true;if(a.some(x=>x&2))z=true}if(z)break}
+ let ans=+g+2*(+z);memo.set(k,ans);return ans}
  return good}
- let far=makeGood(),layers=[];for(let r=0;r<=30;r++)layers.push(boards.map(b=>+far(b,r)).join(""));
+ let far=makeGood(),layers=[];for(let r=0;r<=30;r++)layers.push(boards.map(b=>far(b,r)).join(""));
  for(let r=23;r<=26;r++)if(layers[r]!==layers[r+2])throw Error("far repeat");
- if(maxOff!==2||constantMax>1)throw Error("bounds");
- const results=[];
- for(let r of [38,39]){let g=makeGood(r),e=Array(4).fill(0),root=moves(e)[1].map(seq=>g(...get(seq,r)));if(!root.every(Boolean))throw Error("root");let checks=0;
- for(let s=r-15;s<=r-12;s++)for(let b of boards){if(g(b,s)!==far(b,s))throw Error("far agreement");checks++}
- results.push({r,root,checks,nearCounts:Array.from({length:12},(_,i)=>boards.filter(b=>g(b,r-11+i)).length)});
+ let zeroBudgetMax=-1;
+ for(let j=0;j<5**4;j++){let b=Array.from({length:4},(_,i)=>low(Math.floor(j/5**i)%5));for(let x of t(b,0).slice(0,2))if(finite(x))zeroBudgetMax=Math.max(zeroBudgetMax,x)}
+ if(zeroBudgetMax>28||maxOff!==2||constantMax>1)throw Error("bounds");
+ let e=Array(4).fill(0);for(let r=15;r<=24;r++){let p=t(e,r);if(p.join()!==[r-8,r-8,r-9,r-9].join())throw Error("root threshold")}
+ for(let r of [23,24])if(af(e,r).some((x,i)=>x[0]!==r-(i<2?8:9)||x[1]!==2))throw Error("root affine");
+ const results=[],finiteChecks=[];
+ for(let r=16;r<=39;r++)for(let special of [false,true]){
+ let g=makeGood(r,special),root=moves(e)[1].map(seq=>({b:seq[0],v:g(...get(seq,r))}));
+ if(root.some(({b,v})=>b.join()!=="0,3,3,0"&&v!==3)||special&&root.some(x=>x.v!==3))throw Error("root reduction "+r);
+ if(r<38){finiteChecks.push({r,special,root:root.map(x=>x.v)});continue}
+ let checks=0;for(let s=r-15;s<=r-12;s++)for(let b of boards){if(g(b,s)!==far(b,s))throw Error("far agreement");checks++}
+ results.push({r,special,root,checks,nearCounts:Array.from({length:12},(_,i)=>[boards.filter(b=>g(b,r-11+i)&1).length,boards.filter(b=>g(b,r-11+i)&2).length])});
  }
- return {N,affineChecks,maxOff,lowMax,constantMax,farCounts:layers.map(s=>s.split("1").length-1),results};
+ return {N,affineChecks,maxOff,lowMax,constantMax,zeroBudgetMax,farCounts:layers.map(s=>[...s].filter(x=>x!=="0").length),farZero:layers.map(s=>[...s].filter(x=>x==="3").length),finiteChecks,results};
  }
 }
 console.log(JSON.stringify(verify(),null,2));
