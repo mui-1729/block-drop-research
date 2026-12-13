@@ -1,0 +1,375 @@
+2026-12-13. Executed verify() in JavaScript; reproduce: node verification/verify_four_right_zero_forms.js
+{
+  "rows": [
+    {
+      "r": 15,
+      "root": ">",
+      "vP": ">",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": "||",
+      "reversalStates": 935
+    },
+    {
+      "r": 16,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 1039
+    },
+    {
+      "r": 17,
+      "root": "=",
+      "vP": "=",
+      "pG": "||",
+      "gF2": "||",
+      "v1v2": ">",
+      "reversalStates": 1120
+    },
+    {
+      "r": 18,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1206
+    },
+    {
+      "r": 19,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1294
+    },
+    {
+      "r": 20,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1379
+    },
+    {
+      "r": 21,
+      "root": "=",
+      "vP": ">",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 1466
+    },
+    {
+      "r": 22,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 1552
+    },
+    {
+      "r": 23,
+      "root": "=",
+      "vP": ">",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 1638
+    },
+    {
+      "r": 24,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1724
+    },
+    {
+      "r": 25,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1810
+    },
+    {
+      "r": 26,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1896
+    },
+    {
+      "r": 27,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 1982
+    },
+    {
+      "r": 28,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 2068
+    },
+    {
+      "r": 29,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 2154
+    },
+    {
+      "r": 30,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2240
+    },
+    {
+      "r": 31,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2326
+    },
+    {
+      "r": 32,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2412
+    },
+    {
+      "r": 33,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2498
+    },
+    {
+      "r": 34,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 2584
+    },
+    {
+      "r": 35,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 2670
+    },
+    {
+      "r": 36,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2756
+    },
+    {
+      "r": 37,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2842
+    },
+    {
+      "r": 38,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 2928
+    },
+    {
+      "r": 39,
+      "root": "=",
+      "vP": "=",
+      "pG": "=",
+      "gF2": "=",
+      "v1v2": ">",
+      "reversalStates": 3014
+    },
+    {
+      "r": 40,
+      "root": "=",
+      "vP": "=",
+      "pG": "<",
+      "gF2": "<",
+      "v1v2": ">",
+      "reversalStates": 3100
+    }
+  ],
+  "ranks": [
+    {
+      "r": 15,
+      "g": 37,
+      "z": 45,
+      "leftCount": 2,
+      "rightRank": 44,
+      "rightCount": 1
+    },
+    {
+      "r": 16,
+      "g": 39,
+      "z": 48,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 17,
+      "g": 41,
+      "z": 51,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 18,
+      "g": 41,
+      "z": 52,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 19,
+      "g": 43,
+      "z": 55,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 20,
+      "g": 43,
+      "z": 56,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 21,
+      "g": 48,
+      "z": 62,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 22,
+      "g": 46,
+      "z": 61,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 23,
+      "g": 53,
+      "z": 69,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 24,
+      "g": 48,
+      "z": 65,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 25,
+      "g": 55,
+      "z": 73,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 26,
+      "g": 50,
+      "z": 69,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 27,
+      "g": 57,
+      "z": 77,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 28,
+      "g": 53,
+      "z": 74,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 29,
+      "g": 60,
+      "z": 82,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    },
+    {
+      "r": 30,
+      "g": 55,
+      "z": 78,
+      "leftCount": 1,
+      "rightRank": 34,
+      "rightCount": 1
+    }
+  ],
+  "certChecks": 78,
+  "canonicalChecks": 32349,
+  "forms": 70072,
+  "positions": 9276,
+  "comparisons": 2622938
+}
+Finite comparisons and canonical form audit, not an all-budget proof.
