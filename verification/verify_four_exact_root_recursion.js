@@ -55,6 +55,8 @@ function verify(){
  function ta(i,r,rev){if(i<N0)return rev?af(boards[i],r):afp(boards[i],r);if(i===Z)return z.map(constant);let t=ta(child[i],r,rev),u=ta(right[i],r,rev);return rev?sol(u[2],u[3],t[0],t[1]):sol(t[2],t[3],u[0],u[1])}
  function sig(i,r){let p=tn(i,r,0),q=tn(i,r,1);return p.map((v,j)=>v>=0?-v:q[(j+2)%4]+1)}
  function afs(i,r){let p=ta(i,r,0),q=ta(i,r,1);let v=p.map((x,j)=>{if(x[0]===-1){if(x[1])throw Error("cross -1");return add(q[(j+2)%4],1)}if(x[0]<0||x[1]<0)throw Error("negative threshold");return [-x[0],-x[1]]});if(v.some((x,j)=>x[0]!==sig(i,r)[j]||x[0]+x[1]!==sig(i,r+2)[j]))throw Error("symbolic wrapper");return v}
+ let signChecks=0;for(let r=15;r<=24;r++){let v=tn(A,r,1);if(v.join()!==[r-8,r-8,r-9,r-9].join())throw Error('root strength');signChecks++;if(r>=24)for(let i of [A,V,P0]){let w=tn(i,r,1);if(w[2]<0||w[0]<0)throw Error('negative base');signChecks++}}
+ for(let r of [23,24]){let a=ta(A,r,1);if(a.some((x,i)=>x[0]!==r-(i<2?8:9)||x[1]!==2))throw Error('root affine');signChecks++;for(let i of [A,V,P0]){let v=ta(i,r,1);if(v[2][0]<0||v[0][0]<0||v[2][1]<0||v[0][1]<0)throw Error('negative affine');if(v[2][0]<0)throw Error('nonnegative');signChecks++}}
  const P=Array.from({length:2},(_,p)=>Array.from({length:K+3},(_,k)=>Array.from({length:N},(_,i)=>afs(i,B+p+k))));
  function strict(x,y){if(x[0]===y[0]&&!Number.isFinite(x[0]))return false;if(x[0]===Infinity||y[0]===-Infinity)return true;if(y[0]===Infinity||x[0]===-Infinity)return false;return x[0]>y[0]&&x[1]>=y[1]}
  function base(a,b,delta,p){let A=P[p][Math.max(0,delta)][a],B=P[p][Math.max(0,-delta)][b];if(delta===0&&a===b||a===Z&&b===Z)return 1; if(B.some((x,i)=>strict(x,A[i])))return 2;if([0,1].some(i=>strict(A[i],B[i+2])))return 1;return 0}
@@ -85,7 +87,7 @@ function verify(){
  for(let row of lowRows)if(row.GFV.join()!=="1,1")throw Error("GFV base");
  for(let row of lowRows.filter(x=>x.r>=24)){if(row.AF.join()!=="1,1")throw Error("AF base");if(row.r>=26&&row.GFF.join()!=="1,1")throw Error("GFF base")}
  for(let row of hist){if(row.AF.join()!=="1,1"||row.GFV.join()!=="1,1")throw Error("AF/GFV high");let R=row.r+2,good=R%6<=3;if(row.pG.join()!==(good?"1,1":"1,2"))throw Error("pG");if(row.GFF.join()!==(good?"1,1":"1,2"))throw Error("GFF");if(!good&&(row.PQ.join()!=="1,1"||row.GFFQ.join()!=="1,1"))throw Error("PQ/FFQ")}
- return {N0,N,K,B,FN,affineChecks,positiveAffineChecks,comparisons,boundaryCalls,repeat,lowRows,hist};
+ return {N0,N,K,B,FN,affineChecks,positiveAffineChecks,signChecks,comparisons,boundaryCalls,repeat,lowRows,hist};
  }
 }
 console.log(JSON.stringify(verify(),null,2));
