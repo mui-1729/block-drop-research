@@ -1,0 +1,213 @@
+2026-12-14. Executed verify() in JavaScript; reproduce: node verification/verify_four_pair_order_affine_band.js
+{
+  "N": 231,
+  "K": 10,
+  "B": 25,
+  "FN": 6939,
+  "affineChecks": 1848,
+  "positiveAffineChecks": 1848,
+  "comparisons": 463595,
+  "boundaryCalls": 186047,
+  "baseChecks": 40,
+  "repeat": {
+    "r": 36,
+    "period": 6,
+    "comparedLayers": 2,
+    "coordinates": 2241162
+  },
+  "hist": [
+    {
+      "r": 25,
+      "counts": [
+        0,
+        495519,
+        625062
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 26,
+      "counts": [
+        2516,
+        494022,
+        624043
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        2
+      ]
+    },
+    {
+      "r": 27,
+      "counts": [
+        3828,
+        493101,
+        623652
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        2
+      ]
+    },
+    {
+      "r": 28,
+      "counts": [
+        4208,
+        492994,
+        623379
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 29,
+      "counts": [
+        4262,
+        492894,
+        623425
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 30,
+      "counts": [
+        4262,
+        492865,
+        623454
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 31,
+      "counts": [
+        4262,
+        492607,
+        623712
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 32,
+      "counts": [
+        4262,
+        492762,
+        623557
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        2
+      ]
+    },
+    {
+      "r": 33,
+      "counts": [
+        4262,
+        492721,
+        623598
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        2
+      ]
+    },
+    {
+      "r": 34,
+      "counts": [
+        4262,
+        492940,
+        623379
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 35,
+      "counts": [
+        4262,
+        492894,
+        623425
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    },
+    {
+      "r": 36,
+      "counts": [
+        4262,
+        492865,
+        623454
+      ],
+      "mono": 1,
+      "reverse": 2,
+      "AB": 1,
+      "BA": 2,
+      "pG": [
+        1,
+        1
+      ]
+    }
+  ]
+}
+Ternary unknown entries are not inferred as true or false. Full repeated layers, not just counts, establish induction.
