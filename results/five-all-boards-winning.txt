@@ -1,0 +1,65 @@
+=== Non-Impartial 5x5 All-Boards Winning Theory: Dual-Engine Verification ===
+[1] State space verified:
+    Low-compact : 99 canonical / 179 raw (19 mirror-symmetric)
+    All-compact : 328 canonical / 619 raw (37 mirror-symmetric)
+    Reachable   : 2029 canonical / 3993 raw (65 mirror-symmetric)
+    All 328 canonical (619 raw) compact boards reachable from empty 00000: True
+[2] Dual-engine cross-check (Bitmask vs 2D Cell-Array): 16143 moves, 48429 play(r=0..2), 4058 win0 -> 0 mismatches
+[3] Exact outcome census across all 2,029 canonical reachable states (r=0..7):
+    r=0: all(L= 266, P=289, N=1037, R=437) | comp(L= 34, P= 6, N=233, R=55) | low(L=34, P= 6, N=53, R= 6)
+    r=1: all(L= 454, P=561, N= 670, R=344) | comp(L= 99, P=11, N=172, R=46) | low(L=45, P= 3, N=50, R= 1)
+    r=2: all(L= 685, P=420, N= 720, R=204) | comp(L=146, P= 9, N=158, R=15) | low(L=69, P= 2, N=28, R= 0)
+    r=3: all(L= 938, P=421, N= 534, R=136) | comp(L=215, P= 4, N=106, R= 3) | low(L=92, P= 0, N= 7, R= 0)
+    r=4: all(L=1312, P=305, N= 350, R= 62) | comp(L=284, P= 1, N= 43, R= 0) | low(L=96, P= 0, N= 3, R= 0)
+    r=5: all(L=1468, P=288, N= 233, R= 40) | comp(L=319, P= 0, N=  9, R= 0) | low(L=99, P= 0, N= 0, R= 0)
+    r=6: all(L=1512, P=278, N= 203, R= 36) | comp(L=328, P= 0, N=  0, R= 0) | low(L=99, P= 0, N= 0, R= 0)
+    r=7: all(L=1517, P=276, N= 200, R= 36) | comp(L=328, P= 0, N=  0, R= 0) | low(L=99, P= 0, N= 0, R= 0)
+    Verified T_7 == T_8 == T_abs on all 2,029 / 2,029 canonical reachable states (0 diffs).
+    Exact 5 canonical reachable states with T_6 != T_7:
+      b=   7641 cols=(5, 6, 6, 3, 1) h=(3, 3, 3, 2, 1) : r=6 N -> r=7 L
+      b=   7643 cols=(5, 7, 6, 3, 1) h=(3, 3, 3, 2, 1) : r=6 N -> r=7 L
+      b= 258515 cols=(9, 11, 14, 6, 5) h=(4, 4, 4, 3, 3) : r=6 P -> r=7 L
+      b= 258523 cols=(9, 11, 14, 7, 5) h=(4, 4, 4, 3, 3) : r=6 P -> r=7 L
+      b=3259275 cols=(25, 29, 6, 7, 2) h=(5, 5, 3, 3, 2) : r=6 N -> r=7 L
+[4] Universal 2-Wave Compactness & Empty-Column Lemmas verified:
+    Max clear waves over all 2,029 reachable states: 2 (<= 2)
+    Random arbitrary stable 5x5 bitmasks: 20000 boards, 38824 moves, d distribution={0: 9680, 1: 14841, 2: 14303} (all d<=2, all d>=1 stable compact)
+    Empty-Column Lemma: 328/328 compacts have an empty col; 599 empty-col V moves all have d in {0,1}.
+[5] Refined Theorem A verified on all 328 canonical compacts:
+    Non-clearing Right moves : 585 (d=1: 582, d=2: 3)
+    Exact 3 d=2 cases        : [((1, 1, 0, 0, 1), 'H3', 'V5', (0, 0, 0, 0, 0)), ((2, 1, 0, 0, 1), 'H3', 'V5', (1, 0, 0, 0, 0)), ((3, 1, 0, 0, 1), 'H3', 'V5', (2, 0, 0, 0, 0))]
+    r=6 Refined Thm A fails  : 0 / 585
+    r=6 Right-clear fails    : 0 / 1711
+    r=6 & r=7 leftmost-empty V L-turn fails : 0 / 328, 0 / 328
+[6] Sharp compact base r=4,5,6 verified:
+    r=4 unique L-turn compact loss: (3, 0, 2, 0, 3) (all 7 Left moves lose: [('V2', 0, 4, (3, 3, 2, 0, 3)), ('V3', 1, 3, (3, 0, 0, 0, 3)), ('V4', 0, 4, (3, 3, 2, 0, 3)), ('S1', 1, 3, (3, 0, 2, 2, 0)), ('S2', 1, 3, (3, 2, 0, 0, 3)), ('S3', 1, 3, (3, 2, 0, 0, 3)), ('S4', 1, 3, (3, 0, 2, 2, 0))])
+    r=4 exact 3 low-compact non-L : [(2, 0, 0, 2, 1), (2, 0, 2, 2, 1), (2, 2, 1, 0, 2)] (all N)
+    r=5 L-turn all 328 compacts win: 323 via empty-col V + 5 via height-2 V: [((3, 1, 1, 0, 2), ['V5']), ((3, 0, 2, 0, 2), ['V3', 'V5']), ((3, 1, 3, 0, 2), ['V5']), ((3, 1, 0, 3, 2), ['V5']), ((3, 1, 2, 0, 3), ['V3'])]
+    r=5 low-compact 99/99 L: 0 Right-clear fails, 0 non-clear fails (8 overrides: 8)
+    r=5 exact 9 non-L compacts (all N, 0 non-clearing R wins):
+      (3, 0, 2, 2, 1) -> [('S4', 1, 4, (3, 0, 2, 0, 3))]
+      (3, 3, 2, 0, 2) -> [('S2', 2, 3, (3, 0, 0, 0, 2))]
+      (3, 2, 3, 0, 2) -> [('S2', 2, 3, (3, 0, 0, 0, 2))]
+      (3, 0, 3, 2, 2) -> [('S3', 2, 3, (3, 0, 0, 0, 2))]
+      (3, 0, 2, 3, 1) -> [('S4', 1, 4, (3, 0, 2, 0, 3))]
+      (3, 0, 1, 3, 2) -> [('H3', 1, 4, (3, 0, 2, 0, 3))]
+      (3, 0, 2, 3, 2) -> [('S3', 2, 3, (3, 0, 0, 0, 2))]
+      (3, 2, 0, 0, 3) -> [('S2', 1, 4, (3, 0, 2, 0, 3))]
+      (3, 3, 0, 0, 3) -> [('S2', 1, 4, (3, 0, 2, 0, 3))]
+    r=6 all 328 canonical (619 raw) compacts are L (0 exceptions).
+[7] Reachable vs Arbitrary stabilization separation & 36 R-win traps verified:
+    Reachable Left d=2 hits into 9 r=5 N-boards : 0 (Right H-moves: 13)
+    Closed-form 36 R-win traps (18 Fam1 + 18 Fam2 = 36 canonical / 72 raw): EXACT MATCH
+    Sharp arbitrary witness B*=(11, 2, 27, 17, 11) (mask=13271805, unreachable): unique L-move V2 (2 waves -> (3,0,0,2,3)), 0 R-moves -> r=7 P, r>=8 L (both engines).
+[8] Non-monotonicity & budget-independent invariant thresholds verified:
+    L-turn drops (r->r+1): 569 total (47 compact), by r={0: 378, 1: 85, 2: 99, 3: 5, 4: 2}; latest reachable r=4->5: [(23, 28, 28, 8, 1), (23, 28, 28, 8, 3)]; latest compact r=2->3: [(3, 1, 3, 0, 3)]
+    R-turn drops (r->r+1): 396 total (76 compact), by r={0: 46, 1: 206, 2: 118, 3: 26}; latest compact r=3->4: [(3, 2, 0, 3, 1)]
+    Exact monotonicity threshold: r >= 5 (both turns; R-turn already r >= 4).
+    Maximal budget-independent compact-return invariant |U_max(r_min)| (comp, low, contains_00000):
+      r_min=2: (0, 0, False)
+      r_min=3: (0, 0, False)
+      r_min=4: (240, 91, True)
+      r_min=5: (314, 99, True)
+      r_min=6: (328, 99, True)
+[9] Exported results\five-all-boards-winning-table.json (176,261 bytes) in 4.63s.
+ALL CHECKS PASSED (0 mismatches)

@@ -38,6 +38,8 @@ L/Rは左/右が両開始手番で必勝、Nは先手必勝、Pは後手必勝�
 
 **4×4の厳密標準形再帰・正規化残差・全231盤面種評価（2026-12-14）**：空盤面の[厳密再帰式](proofs/shared-clear-four-exact-root-recursion.md)および[正規化残差の完全順序・全シフト対O(1)比較](proofs/shared-clear-four-normalized-residual-order.md)（[空盤面評価・比較器](evaluation/four-empty-all.js)）に加え、[全231到達可能盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)（r>=32、6周期503頂点、追い越しなしアフィンbirthday）を証明し、[全盤面・全残数評価器](evaluation/four-all-boards.js)を整備。5×5以上・一般共有予算合成は別課題。
 
+**非不偏 5×5 全盤面の完全必勝理論（2026-12-14）**：全 619 コンパクト盤面の表不要 1 手消去応手「改良定理 A」による鋭い必勝閾値（低コンパクト $r=5$・全コンパクト $r=6$・$r \ge 7$ 無表純解析帰納）、吸収消去固定点の鋭い分離（到達可能 3,993 生盤面 $r=7$ 対 全任意安定ビットマスク $r=8$）、高残数 $R$ 罠 36 類の閉形式分類、単調化閾値 $r=5$ を[完全必勝理論](proofs/shared-clear-five-all-boards-winning-theory.md)で証明し、[$O(1)$ 全盤面評価器](evaluation/five-all-boards-win.py)を整備。
+
 ## リポジトリ構成
 
 - proofs/：証明と証明書。既存のURL・相互参照を維持。

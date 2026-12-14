@@ -43,6 +43,8 @@
 
 ## 共通構造・周期・長方形
 
+- [非不偏 5×5 全盤面の完全必勝理論](proofs/shared-clear-five-all-boards-winning-theory.md)・[独立二重エンジン検算](verification/verify_five_all_boards_winning.py)・[実行ログ](results/five-all-boards-winning.txt)・[全盤面表JSON](results/five-all-boards-winning-table.json)・[$O(1)$全盤面評価器](evaluation/five-all-boards-win.py)
+
 - [4×4全231盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)・[全231種証明書検算](verification/verify_four_all_boards_canonical.js)・[実行ログ](results/four-all-boards-canonical.txt)・[テンプレートJSON](results/four-all-boards-canonical-template.json)・[全盤面評価器](evaluation/four-all-boards.js)
 
 - [4×4空盤面の正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)・[順序・間隙証明書検算](verification/verify_four_normalized_residual_order.js)・[実行ログ](results/four-normalized-residual-order.txt)・[全残数DAG](results/four-exact-root-low-dag.json)・[全残数評価・比較器](evaluation/four-empty-all.js)
