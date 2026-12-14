@@ -104,6 +104,14 @@
 
 - [4×4全231盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)（B＋A）：全231到達可能安定種（0と−1も盤面種に内在）で231×231×21の2層比較表がr>=29で周期6閉包（2,241,162座標、定数82種）。4閾値カット記号一致（1,386/1,386）と厳密帰納仮定により、O(r)可逆連鎖（種11/6/128）を深さ2・ラグ3<=10で切断し、全231種・全r>=32の補助頂点ゼロ（最大ラグ2、6周期503新規頂点）標準形再帰と追い越しなし6ステップアフィンbirthday法則（位相非依存203種{0:82,6:24,7:45,12:52}＋位相依存28種16型）を証明。r=0..45全10,626件直接照合不一致0。[全盤面評価器](evaluation/four-all-boards.js)（全231種・任意BigInt r対応、2,079件＋10^18自己検算通過）。3成分以上の一般和・5×5・共有予算合成は別課題。
 
+### 二相正方形評価・多幅代数・隔離区画階層（`research/two-phase-square-evaluation` 統合・2026-12-14）
+
+`research/two-phase-square-evaluation`（計 109 証明・73 検証）を `main` へ無衝突統合。主要到達点（新規完了・独立検算済み 5 編および既存基盤；統合前ブランチの旧ファイル群は各文書記載の証明水準をそのまま保持し全件再査読は主張しない）：
+
+- **5×5 残数 0・低圧縮 $r=1$ 完全分類**：[5×5 残数0完全評価](proofs/two-phase-five-zero-clear-complete.md)（A）を基盤に、[5×5 低圧縮 179 形 $r=1$ 左手番完全分類](proofs/two-phase-five-low-r1-left-complete.md)（左勝 173・右勝 6、41 分岐）と[右手番・両手番完全分類](proofs/two-phase-five-low-r1-right-complete.md)（即消去算術式 1,253 手＋非即勝 19 代表 128 分岐＋右手番左勝 48 代表反証；全 179 形両手番 **L=77, N=96, P=4, R=2**、不一致 0）を完成。
+- **多幅 $A/\uparrow/Z/\text{nimber}$ 自由アーベル群の完全 $O(1)$ 勝敗・半順序代数（A）**：[完全順序代数](proofs/two-phase-multiwidth-A-up-Z-complete-order.md)で全 $(q, j, n, T, k)$（幅 $0<a<1/2$）の厳密 $O(1)$ 勝敗判定・半順序を証明（最小幅 3/4 原子吸収補題・偶数幅普遍 $\mathcal{N}$ 補題；補題 1 全 1,365 集合＋通常手 4,080 手番で不一致 0）。
+- **永久隔離区画の共有予算縮約（A＋B）**：[残数 1 一般区画の差分値木合同](proofs/two-phase-budget-one-general-compartment-reduction.md)で任意能動区画に対する厳密合同 $\mathcal{T}_1(X)$・能動＋即消去混合カットモノイド畳み込み・占有数保存商に対する厳密粗さ（8 セル対 9 セル証人等）を証明。さらに[任意共有予算 $r \ge 0$ の階層連鎖木合同と双方向非単調性](proofs/two-phase-arbitrary-budget-compartment-hierarchy.md)で全 $r \ge 0$ の厳密合同 $\mathcal{T}_r(X)$ と $\equiv_1 \not\subseteq \equiv_2$ かつ $\equiv_{\ge 2} \not\subseteq \equiv_1$（4/8/12 セル受動三つ組が同時消去で全 $r \ge 2$ 厳密合同かつ $r=1$ で分離）を証明。仕切りなし物理連結合成は未解決。
+
 ## 3. 消去なしの局所理論
 
 **新定理（A）：[3の倍数幅の4資源完全公式・3占有ブロック定理](proofs/square-free-four-resource-multiple-of-three.md)。** 3倍数幅で正資源が高々3固定ブロックにあるなら資源量・列数任意で固定分割の厳密値。非隣接4資源が別4ブロックにある場合、境界横断2ペアの開始剰余が非減少の例外幾何だけ分割破壊可能。例外ではs=min(ペア資源和), t=max, k=max(s,t-max(0,4-s)), G=min(F,3-d-2^(-s)-2^(-k))。分割破壊 iff Σε_i-1<=2^(-s)。268103実行条件全一致（初回検算転記ミス修正済）。

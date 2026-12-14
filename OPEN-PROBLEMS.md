@@ -55,6 +55,8 @@
 
 ## P2：共有消去予算を含む合成理論
 
+**新規統合（2026-12-14）**：`research/two-phase-square-evaluation`（109 証明・73 検証）を `main` へ無衝突統合。5×5 低圧縮 179 形・$r=1$ の両手番完全分類（[左](proofs/two-phase-five-low-r1-left-complete.md)・[右](proofs/two-phase-five-low-r1-right-complete.md)：L=77, N=96, P=4, R=2）、多幅 $A/\uparrow/Z/\text{nimber}$ 群の完全 $O(1)$ 勝敗・半順序代数（[証明](proofs/two-phase-multiwidth-A-up-Z-complete-order.md)）、および永久隔離区画の残数 1 差分値木合同（[残数1稿](proofs/two-phase-budget-one-general-compartment-reduction.md)）・任意共有予算 $r \ge 0$ 階層連鎖木合同と $\equiv_1$ 対 $\equiv_{\ge 2}$ の双方向非単調性（[任意予算稿](proofs/two-phase-arbitrary-budget-compartment-hierarchy.md)）を統合・再検算済み。残る課題は仕切りなし物理連結での共有予算合成、3 成分以上の $G_r$ 一般和、5×5 任意 $r$ 標準形再帰、8×8 以上の一般理論。
+
 **新規解決（2026-12-14）**：[4×4全231盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)（B＋A）。全231到達可能安定種（0と−1も盤面種に内在）の231×231×21 2層比較閉包（r>=29、周期6、2,241,162座標、定数82種）、4閾値カット記号一致（1,386/1,386）、および厳密帰納仮定による直接証明（maxDepth=2, maxLag=3<=10でO(r)可逆連鎖を切断）により、全231種・全r>=32の補助頂点ゼロ標準形再帰（最大ラグ2、6周期503頂点）と追い越しなし6ステップアフィンbirthday法則を証明。r=0..45全10,626件照合不一致0。[全盤面・全残数評価器](evaluation/four-all-boards.js)を整備し4×4非空局面問題を解決。
 
 **新規解決（2026-12-14）**：[4×4空盤面の正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)（解析A＋固定基底DAG証明書B）。クラスK上のF/Q自己シフト・シフト単調性・上向きシフト補題（A）と、無限左背骨E_k,O_kに対する非循環23/29状態間隙証明書（s=15..25全22件、B＋A）により、全r>=15でZ_(r+2)<Z_r、異偶奇で常にZ_r||Z_s、スター整列残差W_r=Z_r+(r mod2)*の完全半順序（r,s>=16でW_r<W_s iff ⌊r/2⌋>⌊s/2⌋、{2k,2k+1}のみ比較不能、W_15||W_16で他全超）、一様間隙−up<W_s−W_r<up、全シフト対G_r vs G_s+m up+e*のO(1)厳密比較公式を証明（1,710+550直接比較不一致0）。さらにr=0..23の全標準形も同一781ノードDAG内に収まることを確認し、[全残数DAG](results/four-exact-root-low-dag.json)・[全残数評価・比較器](evaluation/four-empty-all.js)を整備。残る課題は3個以上のG_rの一般独立和比較、5×5以上の厳密再帰、共有予算合成。

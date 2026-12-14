@@ -425,3 +425,14 @@
 
 - [幅2・3の低い列の厳密値](proofs/width-two-three-low-exact-values.md)
 - [独立検算器](verification/verify_width_two_three_low_values.py)
+
+## 二相正方形評価・隔離区画階層（`two-phase` 統合群）
+
+`research/two-phase-square-evaluation` 統合により `proofs/two-phase-*.md`（109 件）および `verification/verify_two_phase_*`（73 件）を収録。主な到達点：
+
+- [5×5 残数0完全評価](proofs/two-phase-five-zero-clear-complete.md)・[検算](verification/verify_two_phase_five_complete.py)
+- [5×5 低圧縮 179 形 $r=1$ 左手番完全分類](proofs/two-phase-five-low-r1-left-complete.md)・[検算](verification/verify_two_phase_five_low_r1_left_complete.py)
+- [5×5 低圧縮 179 形 $r=1$ 右手番・両手番完全分類](proofs/two-phase-five-low-r1-right-complete.md)・[検算](verification/verify_two_phase_five_low_r1_right_complete.py)
+- [多幅 $A/\uparrow/Z/\text{nimber}$ 群の完全 $O(1)$ 勝敗・半順序代数](proofs/two-phase-multiwidth-A-up-Z-complete-order.md)・[検算](verification/verify_two_phase_multiwidth_A_up_Z_complete.py)
+- [残数 1・一般隔離区画の差分値木合同と混合カットモノイド](proofs/two-phase-budget-one-general-compartment-reduction.md)・[検算](verification/verify_two_phase_budget_one_general.py)
+- [任意共有予算 $r \ge 0$ の階層連鎖木合同と $\equiv_1$ 対 $\equiv_{\ge 2}$ の双方向非単調性](proofs/two-phase-arbitrary-budget-compartment-hierarchy.md)・[検算](verification/verify_two_phase_arbitrary_budget_compartments.py)
