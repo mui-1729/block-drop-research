@@ -36,7 +36,7 @@ L/Rは左/右が両開始手番で必勝、Nは先手必勝、Pは後手必勝�
 
 生ゲーム形式birthday（左右任意順のフォロワー経路の最大長）は、4〜7正方形の空盤面で全残数の厳密式 nr+floor(n²/3) を証明済み。任意固定サイズで[最大平均消去サイクルと最終アフィン周期](proofs/raw-birthday-maxplus.md)が成立する。標準形birthday・厳密Conway値とは区別する。
 
-**4×4空盤面の高残数厳密値（2026-12-14）**：[4×4空盤面の厳密再帰式・標準形birthday](proofs/shared-clear-four-exact-root-recursion.md)（r>=24、有限局所証明書B＋数学的帰納A）。残数24,25の固定基底から6位相の再帰操作だけで標準形を構成。盤面探索不要の[評価器](evaluation/four-empty-high.js)。標準形birthdayの厳密式と正規化残差の無限性も証明済み。任意局面・一般n・共有予算合成は別課題。
+**4×4空盤面の厳密値・正規化残差の完全順序（2026-12-14）**：[4×4空盤面の厳密再帰式・標準形birthday](proofs/shared-clear-four-exact-root-recursion.md)（r>=24、有限局所証明書B＋数学的帰納A）に加え、[正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)で全r,s>=15のZ_r・W_rの完全半順序、一様間隙−up<W_s−W_r<up、および全シフト対G_r対G_s+m up+e*のO(1)厳密比較公式を証明。全残数r>=0対応の[評価・比較器](evaluation/four-empty-all.js)（従来[高残数評価器](evaluation/four-empty-high.js)も維持）。任意局面・一般n・共有予算合成は別課題。
 
 ## リポジトリ構成
 

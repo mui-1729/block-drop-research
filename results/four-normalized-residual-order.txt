@@ -1,0 +1,164 @@
+=== 4x4 Normalized Residual Order Verification ===
+Base DAG nodes: 781
+Base checks: {"F(G24) vs G24+dn*":"<","F(G25) vs G25+dn*":"<","G26 vs G25+dn*":"<","G27 vs G24+3dn*":"<","A25 vs G24+dn*":">","G25 vs A24+2dn":"<","G25 vs G24":"<","A25 vs A24":"<"}
+
+=== Four Non-Circular Gap Certificates (r >= 24) ===
+E vs G24 (even r>=24): PASS=true, states=23, leaves=6, maxT=15
+O vs G24 (odd  r>=25): PASS=true, states=23, leaves=6, maxT=15
+O vs G25 (odd  r>=25): PASS=true, states=29, leaves=9, maxT=16
+E vs G25 (even r>=26): PASS=true, states=29, leaves=9, maxT=16
+
+High cross-check (24 <= s < r <= 42): 171 pairs, 1710 shift comparisons, 0 mismatches
+
+=== Low-Budget Canonical DAG (r = 0..25) ===
+File: results/four-exact-root-low-dag.json (29214 bytes, 781 canonical nodes, all audited)
+  r= 0: outcome=L, birthday= 3, root=21, tau=[null,null,null,null]
+  r= 1: outcome=L, birthday= 7, root=116, tau=[null,null,0,-1]
+  r= 2: outcome=L, birthday= 8, root=138, tau=[-1,-1,0,0]
+  r= 3: outcome=L, birthday=11, root=225, tau=[-4,-3,0,0]
+  r= 4: outcome=P, birthday= 0, root=0, tau=[1,-1,0,2]
+  r= 5: outcome=P, birthday= 0, root=0, tau=[1,-1,0,2]
+  r= 6: outcome=P, birthday= 0, root=0, tau=[1,-1,0,2]
+  r= 7: outcome=P, birthday= 0, root=0, tau=[1,-1,0,2]
+  r= 8: outcome=R, birthday=22, root=472, tau=[1,2,3,2]
+  r= 9: outcome=R, birthday=24, root=507, tau=[3,1,3,4]
+  r=10: outcome=R, birthday=25, root=520, tau=[3,2,3,4]
+  r=11: outcome=R, birthday=27, root=539, tau=[3,2,3,4]
+  r=12: outcome=R, birthday=30, root=582, tau=[3,4,5,4]
+  r=13: outcome=R, birthday=32, root=609, tau=[3,4,5,4]
+  r=14: outcome=R, birthday=34, root=635, tau=[5,6,7,6]
+  r=15: outcome=R, birthday=37, root=667, tau=[7,7,8,8]
+  r=16: outcome=R, birthday=39, root=695, tau=[8,8,9,9]
+  r=17: outcome=R, birthday=41, root=718, tau=[9,9,10,10]
+  r=18: outcome=R, birthday=41, root=717, tau=[10,10,11,11]
+  r=19: outcome=R, birthday=43, root=738, tau=[11,11,12,12]
+  r=20: outcome=R, birthday=43, root=740, tau=[12,12,13,13]
+  r=21: outcome=R, birthday=48, root=770, tau=[13,13,14,14]
+  r=22: outcome=R, birthday=46, root=764, tau=[14,14,15,15]
+  r=23: outcome=R, birthday=53, root=778, tau=[15,15,16,16]
+  r=24: outcome=R, birthday=48, root=771, tau=[16,16,17,17]
+  r=25: outcome=R, birthday=55, root=780, tau=[17,17,18,18]
+
+=== Low-Anchor Gap Certificates (s = 15..23) ===
+  s=15: E_pass=true(16,t<=6) O_pass=true(16,t<=6) finGap=true strictTau=true
+  s=16: E_pass=true(15,t<=7) O_pass=true(15,t<=7) finGap=true strictTau=true
+  s=17: E_pass=true(19,t<=8) O_pass=true(19,t<=8) finGap=true strictTau=true
+  s=18: E_pass=true(17,t<=9) O_pass=true(17,t<=9) finGap=true strictTau=true
+  s=19: E_pass=true(21,t<=10) O_pass=true(21,t<=10) finGap=true strictTau=true
+  s=20: E_pass=true(19,t<=11) O_pass=true(19,t<=11) finGap=true strictTau=true
+  s=21: E_pass=true(24,t<=12) O_pass=true(24,t<=12) finGap=true strictTau=true
+  s=22: E_pass=true(21,t<=13) O_pass=true(21,t<=13) finGap=true strictTau=true
+  s=23: E_pass=true(27,t<=14) O_pass=true(27,t<=14) finGap=true strictTau=true
+
+Low shift cross-check (15 <= s < r <= 25): 550 comparisons, exceptions vs r>=24 law: 1
+  EXC: {"s":15,"r":16,"Delta":0,"eps":0,"got":"||","exp":">"}
+
+=== Full Certificate State Tables (r >= 24) ===
+--- E vs G24 (even r>=24) ---
+  (t=15, b=42) LEAF tauL=[3,1]
+  (t=15, b=553) LEAF tauL=[0,2]
+  (t=14, b=573) tauL=[2,2] -> bL=42:spine(15,42), bL=553:spine(15,553)
+  (t=13, b=575) LEAF tauL=[3,4]
+  (t=13, b=602) tauL=[3,3] -> bL=573:spine(14,573), bL=587:reverse(13,575)
+  (t=12, b=611) tauL=[4,4] -> bL=602:spine(13,602)
+  (t=12, b=612) LEAF tauL=[5,4]
+  (t=11, b=623) tauL=[5,5] -> bL=611:spine(12,611), bL=612:spine(12,612)
+  (t=13, b=611) LEAF tauL=[4,4]
+  (t=12, b=628) tauL=[4,4] -> bL=602:spine(13,602), bL=611:spine(13,611)
+  (t=12, b=647) LEAF tauL=[5,4]
+  (t=11, b=661) tauL=[5,5] -> bL=628:spine(12,628), bL=647:spine(12,647)
+  (t=10, b=671) tauL=[6,6] -> bL=623:spine(11,623), bL=661:spine(11,661)
+  (t=9, b=682) tauL=[7,7] -> bL=671:spine(10,671)
+  (t=8, b=695) tauL=[8,8] -> bL=682:spine(9,682)
+  (t=7, b=705) tauL=[9,9] -> bL=695:spine(8,695)
+  (t=6, b=717) tauL=[10,10] -> bL=705:spine(7,705)
+  (t=5, b=730) tauL=[11,11] -> bL=717:spine(6,717)
+  (t=4, b=753) tauL=[12,12] -> bL=730:spine(5,730)
+  (t=3, b=759) tauL=[13,13] -> bL=753:spine(4,753)
+  (t=2, b=764) tauL=[14,14] -> bL=759:spine(3,759)
+  (t=1, b=769) tauL=[15,15] -> bL=764:spine(2,764)
+  (t=0, b=771) tauL=[16,16] -> bL=769:spine(1,769)
+--- O vs G24 (odd  r>=25) ---
+  (t=15, b=42) LEAF tauL=[3,1]
+  (t=15, b=553) LEAF tauL=[0,2]
+  (t=14, b=573) tauL=[2,2] -> bL=42:spine(15,42), bL=553:spine(15,553)
+  (t=13, b=575) LEAF tauL=[3,4]
+  (t=13, b=602) tauL=[3,3] -> bL=573:spine(14,573), bL=587:reverse(13,575)
+  (t=12, b=611) tauL=[4,4] -> bL=602:spine(13,602)
+  (t=12, b=612) LEAF tauL=[5,4]
+  (t=11, b=623) tauL=[5,5] -> bL=611:spine(12,611), bL=612:spine(12,612)
+  (t=13, b=611) LEAF tauL=[4,4]
+  (t=12, b=628) tauL=[4,4] -> bL=602:spine(13,602), bL=611:spine(13,611)
+  (t=12, b=647) LEAF tauL=[5,4]
+  (t=11, b=661) tauL=[5,5] -> bL=628:spine(12,628), bL=647:spine(12,647)
+  (t=10, b=671) tauL=[6,6] -> bL=623:spine(11,623), bL=661:spine(11,661)
+  (t=9, b=682) tauL=[7,7] -> bL=671:spine(10,671)
+  (t=8, b=695) tauL=[8,8] -> bL=682:spine(9,682)
+  (t=7, b=705) tauL=[9,9] -> bL=695:spine(8,695)
+  (t=6, b=717) tauL=[10,10] -> bL=705:spine(7,705)
+  (t=5, b=730) tauL=[11,11] -> bL=717:spine(6,717)
+  (t=4, b=753) tauL=[12,12] -> bL=730:spine(5,730)
+  (t=3, b=759) tauL=[13,13] -> bL=753:spine(4,753)
+  (t=2, b=764) tauL=[14,14] -> bL=759:spine(3,759)
+  (t=1, b=769) tauL=[15,15] -> bL=764:spine(2,764)
+  (t=0, b=771) tauL=[16,16] -> bL=769:spine(1,769)
+--- O vs G25 (odd  r>=25) ---
+  (t=13, b=620) LEAF tauL=[5,4]
+  (t=16, b=42) LEAF tauL=[3,1]
+  (t=16, b=553) LEAF tauL=[0,2]
+  (t=15, b=573) tauL=[2,2] -> bL=42:spine(16,42), bL=553:spine(16,553)
+  (t=14, b=575) LEAF tauL=[3,4]
+  (t=14, b=602) tauL=[3,3] -> bL=573:spine(15,573), bL=587:reverse(14,575)
+  (t=14, b=611) LEAF tauL=[4,4]
+  (t=13, b=628) tauL=[4,4] -> bL=602:spine(14,602), bL=611:spine(14,611)
+  (t=12, b=637) tauL=[5,5] -> bL=620:spine(13,620), bL=628:spine(13,628)
+  (t=12, b=646) LEAF tauL=[5,6]
+  (t=12, b=662) LEAF tauL=[5,6]
+  (t=11, b=676) tauL=[6,6] -> bL=637:spine(12,637), bL=646:spine(12,646), bL=662:spine(12,662)
+  (t=13, b=647) LEAF tauL=[5,4]
+  (t=12, b=661) tauL=[5,5] -> bL=628:spine(13,628), bL=647:spine(13,647)
+  (t=12, b=670) LEAF tauL=[6,6]
+  (t=11, b=685) tauL=[6,6] -> bL=661:spine(12,661), bL=670:spine(12,670)
+  (t=10, b=697) tauL=[7,7] -> bL=676:spine(11,676), bL=685:spine(11,685)
+  (t=9, b=706) tauL=[8,8] -> bL=697:spine(10,697)
+  (t=8, b=718) tauL=[9,9] -> bL=706:spine(9,706)
+  (t=7, b=728) tauL=[10,10] -> bL=718:spine(8,718)
+  (t=6, b=757) tauL=[11,11] -> bL=728:spine(7,728)
+  (t=6, b=760) tauL=[11,11] -> bL=728:spine(7,728)
+  (t=5, b=765) tauL=[12,12] -> bL=757:spine(6,757), bL=760:spine(6,760)
+  (t=4, b=774) tauL=[13,13] -> bL=765:spine(5,765)
+  (t=4, b=776) tauL=[13,13] -> bL=765:spine(5,765)
+  (t=3, b=777) tauL=[14,14] -> bL=774:spine(4,774), bL=776:spine(4,776)
+  (t=2, b=778) tauL=[15,15] -> bL=777:spine(3,777)
+  (t=1, b=779) tauL=[16,16] -> bL=778:spine(2,778)
+  (t=0, b=780) tauL=[17,17] -> bL=779:spine(1,779)
+--- E vs G25 (even r>=26) ---
+  (t=13, b=620) LEAF tauL=[5,4]
+  (t=16, b=42) LEAF tauL=[3,1]
+  (t=16, b=553) LEAF tauL=[0,2]
+  (t=15, b=573) tauL=[2,2] -> bL=42:spine(16,42), bL=553:spine(16,553)
+  (t=14, b=575) LEAF tauL=[3,4]
+  (t=14, b=602) tauL=[3,3] -> bL=573:spine(15,573), bL=587:reverse(14,575)
+  (t=14, b=611) LEAF tauL=[4,4]
+  (t=13, b=628) tauL=[4,4] -> bL=602:spine(14,602), bL=611:spine(14,611)
+  (t=12, b=637) tauL=[5,5] -> bL=620:spine(13,620), bL=628:spine(13,628)
+  (t=12, b=646) LEAF tauL=[5,6]
+  (t=12, b=662) LEAF tauL=[5,6]
+  (t=11, b=676) tauL=[6,6] -> bL=637:spine(12,637), bL=646:spine(12,646), bL=662:spine(12,662)
+  (t=13, b=647) LEAF tauL=[5,4]
+  (t=12, b=661) tauL=[5,5] -> bL=628:spine(13,628), bL=647:spine(13,647)
+  (t=12, b=670) LEAF tauL=[6,6]
+  (t=11, b=685) tauL=[6,6] -> bL=661:spine(12,661), bL=670:spine(12,670)
+  (t=10, b=697) tauL=[7,7] -> bL=676:spine(11,676), bL=685:spine(11,685)
+  (t=9, b=706) tauL=[8,8] -> bL=697:spine(10,697)
+  (t=8, b=718) tauL=[9,9] -> bL=706:spine(9,706)
+  (t=7, b=728) tauL=[10,10] -> bL=718:spine(8,718)
+  (t=6, b=757) tauL=[11,11] -> bL=728:spine(7,728)
+  (t=6, b=760) tauL=[11,11] -> bL=728:spine(7,728)
+  (t=5, b=765) tauL=[12,12] -> bL=757:spine(6,757), bL=760:spine(6,760)
+  (t=4, b=774) tauL=[13,13] -> bL=765:spine(5,765)
+  (t=4, b=776) tauL=[13,13] -> bL=765:spine(5,765)
+  (t=3, b=777) tauL=[14,14] -> bL=774:spine(4,774), bL=776:spine(4,776)
+  (t=2, b=778) tauL=[15,15] -> bL=777:spine(3,777)
+  (t=1, b=779) tauL=[16,16] -> bL=778:spine(2,778)
+  (t=0, b=780) tauL=[17,17] -> bL=779:spine(1,779)
