@@ -43,6 +43,8 @@
 
 ## 共通構造・周期・長方形
 
+- [非不偏 5×5 の純解析閉形式公式と構造的障壁定理](proofs/shared-clear-five-analytic-formulas.md)・[純解析公式検算](verification/verify_five_analytic_formulas.py)・[実行ログ](results/five-analytic-formulas.txt)
+
 - [非不偏 5×5 低残数域 $r=1 \sim 5$ の完全構造理論](proofs/shared-clear-five-low-budget-one-to-five-structure.md)・[低残数構造検算](verification/verify_five_low_budget_one_to_five.py)・[実行ログ](results/five-low-budget-one-to-five.txt)
 
 - [非不偏 5×5 全盤面の完全必勝理論](proofs/shared-clear-five-all-boards-winning-theory.md)・[独立二重エンジン検算](verification/verify_five_all_boards_winning.py)・[実行ログ](results/five-all-boards-winning.txt)・[全盤面表JSON](results/five-all-boards-winning-table.json)・[$O(1)$全盤面評価器](evaluation/five-all-boards-win.py)

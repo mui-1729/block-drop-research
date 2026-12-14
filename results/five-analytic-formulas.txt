@@ -1,0 +1,33 @@
+=== Non-Impartial 5x5 Pure Analytic Closed-Form Formulas & Obstructions Verification ===
+Loaded reachable states: 2029 canon / 3993 raw (compact 619 raw, low 179 raw, binary 29 raw / 18 canon)
+
+--- [Theorem 1] Universal 3-Ply Closed-Form Formula (L2, R3) over ALL 2^25 Boards ---
+  All 1,024 minimal-cell skylines in {0,3,4,5}^5: stable=1003, unstable=21
+  Lemma checks (33/03/3z/max3win/no4/chain4): 0/0/0/0/0/0; d2 skylines=65 raw / 35 canon
+  All 7,776 minimal-cell skylines in {0..5}^5: max depth_Rwin=3
+  All 3,993 reachable raw boards at r=7: L0=582, L2==P7|R7 (618), R3==N7|R7 (470), mismatches=0
+  Adversarial 2-zero hollow boards (1715): max_dL=2, max_dR=1, mismatches=0
+  Random arbitrary stable boards (20000): max_dL=2, max_dR=3, mismatches=0
+
+--- [Theorem 2] Binary Board Formula (29 raw / 18 canon) & Pure Analytic Level A Proofs ---
+  Q_exact on all 179 low-compact boards at r=0: 0 errors
+  Binary 3-line formula on all 29 raw x r=0..7 (232 checks): 0 errors
+  Level A r=1 proof: L-turn sum>=2 (23/23), weight<=1 (4/4 canon), R-turn N-half (11/11), L-half (4 R-clears + 122 non-clears = 126/126): 0 errors
+  Level A Empty 5x5 (00000) proofs at r=1, 2 (both turns) and r=3 (L-turn): ALL PASSED
+
+--- [Theorem 3] 1-Column, F_{<=1-two}, and Exact Compact Layer Formulas (r=3, 4, 5) ---
+  1-column formula (all 16 raw x r=0..7): 0 errors
+  F_{<=1-two} (96 raw / 53 canon) == L for all r>=3: 0 errors
+  r=5 all-619-compact formula: 0 FP, 0 FN (18 raw / 9 canon N)
+  r=4 all-619-compact L-turn (c!=30203) & R-turn (85 raw / 43 canon): 0 FP, 0 FN
+  r=4 all-179-low-compact formula: 0 FP, 0 FN (6 raw / 3 canon N)
+  r=3 all-179-low-compact formula: 0 FP, 0 FN (13 raw / 7 canon N)
+  r=3 all-619-compact L-turn formula: 0 FP, 0 FN (10 raw / 7 canon L-loss)
+
+--- [Theorem 4] Structural Obstruction Theorems ---
+  4.1 Strict both-turn compact GFP (r0=1..5): {1: (0, False), 2: (0, False), 3: (0, False), 4: (90, True), 5: (290, True)}
+  4.2 Mutual compact GFP (r0=1..4): {1: (0, 0, 0, False), 2: (295, 102, 95, True), 3: (321, 217, 213, True), 4: (327, 285, 284, True)}; r0=2 minimal WR core for 00000 = 26 canon boards
+  4.3 Binary d=1 R-turn GFP = empty in 5 steps; step 1 = [(0, 1, 0, 1, 0), (1, 0, 1, 0, 1)]
+  4.4 Non-monotonicity oscillations verified: {(0, 2, 0, 2, 0): 'LLPLLLLL', (1, 2, 0, 0, 1): 'NLNLLLLL', (1, 0, 2, 0, 1): 'LNNLLLLL', (3, 0, 2, 0, 3): 'NRPRPLLL'}
+
+ALL CHECKS PASSED in 5.17s (0 mismatches, 0 errors).
