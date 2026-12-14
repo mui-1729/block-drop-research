@@ -1,0 +1,19 @@
+4x4 All-231-Species Exact Zero-Auxiliary Period-6 Canonical Recursion Certificate
+==================================================================================
+Reachable mirror-canonical stable 4x4 species: 231 (compact C: 91)
+Constants inside D: 0 = species 84 (7,14,8,8), -1 = species 13 (3,7,4,4)
+Part 1 — 4-threshold affine checks: neg=1848, pos=1848 (all slopes in {0, 2})
+Part 1 — 231x231x21 2-layer comparison closure: period=6, startR=29, repeatR=35, coords=2241162, boundaryCalls=186047
+Part 1 — Constant species proved for all r>=29: 82 / 231
+Part 2 — Period-6 canonical template (r>=32): auxiliary nodes = 0, max template lag = 2, lag-0 acyclic at all 6 phases
+Part 2 — Non-circular strict-IH proof (4-threshold cut shortcut + Part 1 period-6 provedLe):
+         constOptChecks=348, cutMatches=1386/1386, canonicalityChecks=1386/1386
+         maxDepthUsed=2, maxLagUsed=3 <= K=10, tmplLookups=3719, esFallbacks=105, cutShortcuts=2310, provedLeCalls=28062
+         symbolic induction directly valid for ALL r >= 32 (R_cmp=29 + maxLagUsed=3)
+         new canonical nodes per phase (r mod 6): p2:82, p3:84, p4:84, p5:88, p0:81, p1:84 (total 6-cycle = 503)
+         distinct canonical values per phase (r mod 6 = 0..5): 94, 95, 94, 95, 95, 99
+Part 3 — Rigorous no-overtaking canonical birthday law valid for ALL r >= 32:
+         phase-independent 6-step slope species: 203 / 231 -> {"0":82,"6":24,"7":45,"12":52}
+         phase-periodic 6-step slope species: 28 / 231 -> 16 distinct 6-phase patterns
+Part 4 — Exhaustive direct cross-check (r=0..45, all 231 species): 10626 (board, r) canonical forms & birthdays verified, 0 mismatches
+Template JSON: results\four-all-boards-canonical-template.json (435569 bytes, seedNodes=2710, SHA-256=463d5e1f39cb83b64369aa850ba7d9b1274976e8a3e4a6bfd41b614d5e1cc148)

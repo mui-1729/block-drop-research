@@ -20,12 +20,12 @@
 
 | サイズ | 結果 | 水準・証明 |
 |---|---|---|
-| 3×3 | 全有限rでN | A：[直接証明](proofs/square-board-3x3-4x4.md) |
-| 4×4 | r=0〜5でN、6〜28でP、r>=14で最小周期33 | B：[完全分類](proofs/square-four-full-r-classification.md) |
-| 5×5 | 空盤面の勝敗列はr=337から最小周期930、到達可能安定盤面の勝敗表はr=365から最小周期930 | B：[周期930証明](proofs/impartial-five-by-five-period-930.md) |
+| 3×3 | 全有限rでN；厳密SG値は全rで常に3（周期1、最大SG 3） | A：[直接証明](proofs/square-board-3x3-4x4.md)・[SG値分類](proofs/impartial-square-sg-values-345.md) |
+| 4×4 | P/N：r=0〜5でN、6〜28でP、r>=14で最小周期33。厳密SG：r>=42で最小周期66（=2×33、全状態表r>=52、最大SG 7） | B＋A：[完全分類](proofs/square-four-full-r-classification.md)・[SG値分類](proofs/impartial-square-sg-values-345.md)・[O(1)評価器](evaluation/impartial-square-sg.py) |
+| 5×5 | P/N：空r>=337・全表r>=365で最小周期930。厳密SG：空r>=877・全表r>=910で最小周期930（最大SG 9） | B＋A：[周期930証明](proofs/impartial-five-by-five-period-930.md)・[SG値分類](proofs/impartial-square-sg-values-345.md)・[O(1)評価器](evaluation/impartial-square-sg.py) |
 | 6×6・7×7 | 本一覧では全r証明を確定していない | 未解決 |
 
-4×4のr=14〜46のPは14〜28,32,36〜39、その他N。5×5の周期は勝敗の周期であり、SG数の周期そのものとは異なる。
+4×4のr=14〜46のPは14〜28,32,36〜39、その他N。4×4ではSG最小周期がP/N周期33から66へ倍化するため通常選言和ではmod 33同値にならない（例：G(66)+G(99)=*1⊕*5=*4）。5×5ではSG最小周期は930のまま過渡域がr=337→877へ大幅に延長する。
 
 ## 2. 任意幅・高さの共通定理（A）
 
@@ -100,7 +100,9 @@
 
 - [4×4空盤面の厳密再帰式・標準形birthday](proofs/shared-clear-four-exact-root-recursion.md)：前稿の隣接単調性・端V優越の全r解決（B＋A）。r>=24の空盤面厳密標準形を二基底とF/Q操作で生成、r>=26の6位相再帰・標準形birthdayの厳密一次周期式・正規化残差無限性（B＋A）。[評価器](evaluation/four-empty-high.js)。任意局面の全評価代数とは区別。
 
-- [4×4空盤面の正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)：クラスK上のF/Qシフト代数（解析A）と固定781ノードDAG上の非循環有限間隙証明書（23/29状態ほか計22件、B＋A）により、全r,s>=15の正規化残差Z_r（同偶奇で厳密下降、異偶奇で常に比較不能）およびスター整列残差W_r（r,s>=16で⌊r/2⌋の厳密降順、{2k,2k+1}対のみ比較不能、r=15はW_15||W_16かつ他全超）の完全半順序、一様間隙−up<W_s−W_r<up、任意シフト対G_r対G_s+m up+e*のO(1)厳密比較公式を証明。全r=0..25が同一781ノードDAG内に収まることを確認し[全残数評価・比較器](evaluation/four-empty-all.js)を実装。1,710+550比較不一致0。3成分以上の一般和・任意局面・共有予算合成は別課題。
+- [4×4空盤面の正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)：クラスK上のF/Qシフト代数（解析A）と固定781ノードDAG上の非循環有限間隙証明書（23/29状態ほか計22件、B＋A）により、全r,s>=15の正規化残差Z_r（同偶奇で厳密下降、異偶奇で常に比較不能）およびスター整列残差W_r（r,s>=16で⌊r/2⌋の厳密降順、{2k,2k+1}対のみ比較不能、r=15はW_15||W_16かつ他全超）の完全半順序、一様間隙−up<W_s−W_r<up、任意シフト対G_r対G_s+m up+e*のO(1)厳密比較公式を証明。全r=0..25が同一781ノードDAG内に収まることを確認し[全残数評価・比較器](evaluation/four-empty-all.js)を実装。1,710+550比較不一致0。
+
+- [4×4全231盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)（B＋A）：全231到達可能安定種（0と−1も盤面種に内在）で231×231×21の2層比較表がr>=29で周期6閉包（2,241,162座標、定数82種）。4閾値カット記号一致（1,386/1,386）と厳密帰納仮定により、O(r)可逆連鎖（種11/6/128）を深さ2・ラグ3<=10で切断し、全231種・全r>=32の補助頂点ゼロ（最大ラグ2、6周期503新規頂点）標準形再帰と追い越しなし6ステップアフィンbirthday法則（位相非依存203種{0:82,6:24,7:45,12:52}＋位相依存28種16型）を証明。r=0..45全10,626件直接照合不一致0。[全盤面評価器](evaluation/four-all-boards.js)（全231種・任意BigInt r対応、2,079件＋10^18自己検算通過）。3成分以上の一般和・5×5・共有予算合成は別課題。
 
 ## 3. 消去なしの局所理論
 

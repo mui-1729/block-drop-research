@@ -15,6 +15,7 @@
 
 ## 正方形・全消去上限
 
+- [impartial-square-sg-values-345.md](proofs/impartial-square-sg-values-345.md)・[SG検算](verification/verify_impartial_square_sg_345.py)・[ログ](results/impartial-square-sg-345.txt)・[SG参照表](results/impartial-square-sg-345.json)・[O(1)評価器](evaluation/impartial-square-sg.py)
 - [impartial-five-by-five-period-930.md](proofs/impartial-five-by-five-period-930.md)
 - [seven-all-clears-direct-strategy.md](proofs/seven-all-clears-direct-strategy.md)
 - [seven-square-all-budgets.md](proofs/seven-square-all-budgets.md)
@@ -41,6 +42,8 @@
 - [square-six-positive-clear-geometric-reduction.md](proofs/square-six-positive-clear-geometric-reduction.md)
 
 ## 共通構造・周期・長方形
+
+- [4×4全231盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)・[全231種証明書検算](verification/verify_four_all_boards_canonical.js)・[実行ログ](results/four-all-boards-canonical.txt)・[テンプレートJSON](results/four-all-boards-canonical-template.json)・[全盤面評価器](evaluation/four-all-boards.js)
 
 - [4×4空盤面の正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)・[順序・間隙証明書検算](verification/verify_four_normalized_residual_order.js)・[実行ログ](results/four-normalized-residual-order.txt)・[全残数DAG](results/four-exact-root-low-dag.json)・[全残数評価・比較器](evaluation/four-empty-all.js)
 

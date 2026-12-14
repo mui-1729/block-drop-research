@@ -32,11 +32,11 @@
 
 L/Rは左/右が両開始手番で必勝、Nは先手必勝、Pは後手必勝。4〜7の証明は有限戦略証明書を含み、数学的帰納法と計算機による閉包照合を組み合わせている。全局面のゲーム値の公式や表なし戦略を得たことは意味しない。
 
-不偏版の3×3〜5×5および長方形、局所幅の結果は [THEOREMS.md](THEOREMS.md) を参照。
+不偏版の3×3〜5×5の勝敗・厳密SG値（3×3は常に3、4×4はSG最小周期66へ倍化、5×5は最小周期930・開始r=877；[証明](proofs/impartial-square-sg-values-345.md)・[O(1)評価器](evaluation/impartial-square-sg.py)）および長方形・局所幅の結果は [THEOREMS.md](THEOREMS.md) を参照。
 
 生ゲーム形式birthday（左右任意順のフォロワー経路の最大長）は、4〜7正方形の空盤面で全残数の厳密式 nr+floor(n²/3) を証明済み。任意固定サイズで[最大平均消去サイクルと最終アフィン周期](proofs/raw-birthday-maxplus.md)が成立する。標準形birthday・厳密Conway値とは区別する。
 
-**4×4空盤面の厳密値・正規化残差の完全順序（2026-12-14）**：[4×4空盤面の厳密再帰式・標準形birthday](proofs/shared-clear-four-exact-root-recursion.md)（r>=24、有限局所証明書B＋数学的帰納A）に加え、[正規化残差の完全順序・全シフト対比較](proofs/shared-clear-four-normalized-residual-order.md)で全r,s>=15のZ_r・W_rの完全半順序、一様間隙−up<W_s−W_r<up、および全シフト対G_r対G_s+m up+e*のO(1)厳密比較公式を証明。全残数r>=0対応の[評価・比較器](evaluation/four-empty-all.js)（従来[高残数評価器](evaluation/four-empty-high.js)も維持）。任意局面・一般n・共有予算合成は別課題。
+**4×4の厳密標準形再帰・正規化残差・全231盤面種評価（2026-12-14）**：空盤面の[厳密再帰式](proofs/shared-clear-four-exact-root-recursion.md)および[正規化残差の完全順序・全シフト対O(1)比較](proofs/shared-clear-four-normalized-residual-order.md)（[空盤面評価・比較器](evaluation/four-empty-all.js)）に加え、[全231到達可能盤面種の補助頂点ゼロ周期6標準形再帰・厳密birthday法則](proofs/shared-clear-four-all-boards-canonical-recursion.md)（r>=32、6周期503頂点、追い越しなしアフィンbirthday）を証明し、[全盤面・全残数評価器](evaluation/four-all-boards.js)を整備。5×5以上・一般共有予算合成は別課題。
 
 ## リポジトリ構成
 
