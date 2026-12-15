@@ -1,0 +1,13 @@
+=== Pure Analytic Level A Verification: Empty 5x5 & F* = B_clean U E2 ===
+Family sizes: |B1|=29 (18 canon), |B_clean|=26 (16 canon), |E2|=3 (2 canon), |F*|=29 (18 canon), |F1|=21 (13 canon), |T3|=5 (3 canon)
+[AUDIT] AST check: 0 dict literals across all 8 strategy rule functions (100% table-free).
+[LEMMA 1] r=0 empty=R + B1^+@1 (18 raw, 126 R-moves via 4-line rule) + B1@1 L-turn (29/29 raw): PASS
+[LEMMA 2] E2 at r=1 (3 raw / 2 canon, 21/21 R-moves): PASS
+[LEMMA 3] Height-3 Traps T3 at r=1 (5 raw / 3 canon, 35 R-moves: 31 direct r=0 + 4 1-step r=0): PASS
+[PROP 1] Unified phi_rge3 at r = 3: 203/203 R-moves PASS (0 fails), breakdown={'d1_Fstar': 168, 'd2_F1': 22, 'L00000': 7, 'D0_E2': 6}, |d2_targets canon|=6
+[PROP 1] Unified phi_rge3 at ALL r >= 4: 203/203 R-moves PASS (0 fails), breakdown={'d1_Fstar': 168, 'd2_F1': 22, 'L00000': 7, 'D0_E2': 6}, |d2_targets canon|=6
+[PROP 2] Table-free phi_r2 at r = 2: 203/203 R-moves PASS (0 fails), breakdown={'B1_L1': 15, 'F1': 122, 'r0': 50, 'T3': 4, 'D0_E2': 6, 'D0_TT': 4, 'D0_CW': 2}, Lemma 6 sub-checks=42
+[LEMMA 7] Empty 5x5 L-turn (V3 for r=1,2; V2 with V-only replies for ALL r>=3): PASS (0 fails)
+[LEMMA 8] Pigeonhole V-drop on B_clean \ {00000} (25/25 raw boards -> B_clean): PASS
+[SANITY] Cross-check vs five-all-boards-winning-table.json (r=0..7): 100% MATCH (0 discrepancies)
+ALL PURE LEVEL A CHECKS PASSED in 0.136s (0 lookup tables, 0 failures).

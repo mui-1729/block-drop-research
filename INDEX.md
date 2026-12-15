@@ -43,6 +43,8 @@
 
 ## 共通構造・周期・長方形
 
+- [非不偏 5×5 空盤面および不変族 $\mathcal{F}^* = B_{\mathrm{clean}} \cup \mathcal{E}_2$ の完全無表・純解析証明（水準 A）](proofs/shared-clear-five-empty-pure-level-a.md)・[完全無表純解析検算](verification/verify_five_empty_pure_level_a.py)・[実行ログ](results/five-empty-pure-level-a.txt)
+
 - [非不偏 5×5 の純解析 $r \ge 6$ 帰納化と 9 盤面 $\mathbb{Z}_2^2$ 核による空盤面自給証明](proofs/shared-clear-five-empty-level-a.md)・[空盤面自給・$r \ge 6$ 純解析検算](verification/verify_five_empty_level_a.py)・[実行ログ](results/five-empty-level-a.txt)
 
 - [非不偏 5×5 の純解析閉形式公式と構造的障壁定理](proofs/shared-clear-five-analytic-formulas.md)・[純解析公式検算](verification/verify_five_analytic_formulas.py)・[実行ログ](results/five-analytic-formulas.txt)

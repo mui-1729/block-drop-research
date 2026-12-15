@@ -26,11 +26,11 @@
 |---|---|---|
 | 3×3 | 常にL | [直接証明](proofs/square-board-3x3-4x4.md) |
 | 4×4 | r=0〜3：L、4〜7：P、8以上：R | [明示戦略](proofs/square-four-all-clears-direct-strategy.md) |
-| 5×5 | r=0：R、1以上：L | [明示戦略](proofs/square-five-all-clears-direct-strategy.md) |
+| 5×5 | r=0：R、1以上：L | [純解析証明（水準A）](proofs/shared-clear-five-empty-pure-level-a.md) |
 | 6×6 | r=0：N、1以上：R | [明示戦略](proofs/square-six-all-clears-direct-strategy.md) |
 | 7×7 | 常にL | [明示戦略](proofs/seven-all-clears-direct-strategy.md) |
 
-L/Rは左/右が両開始手番で必勝、Nは先手必勝、Pは後手必勝。4〜7の証明は有限戦略証明書を含み、数学的帰納法と計算機による閉包照合を組み合わせている。全局面のゲーム値の公式や表なし戦略を得たことは意味しない。
+L/Rは左/右が両開始手番で必勝、Nは先手必勝、Pは後手必勝。3×3と5×5は表なしの純解析証明（水準A）を達成済み。4, 6, 7の証明は有限戦略証明書を含み、数学的帰納法と計算機による閉包照合を組み合わせている。全局面のゲーム値の公式を得たことは意味しない。
 
 不偏版の3×3〜5×5の勝敗・厳密SG値（3×3は常に3、4×4はSG最小周期66へ倍化、5×5は最小周期930・開始r=877；[証明](proofs/impartial-square-sg-values-345.md)・[O(1)評価器](evaluation/impartial-square-sg.py)）および長方形・局所幅の結果は [THEOREMS.md](THEOREMS.md) を参照。
 
