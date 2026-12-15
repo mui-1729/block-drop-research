@@ -13,6 +13,14 @@
 - [REFERENCES.md](REFERENCES.md)
 - [PROVENANCE.md](PROVENANCE.md)
 
+## $O(1)$ 評価器（`evaluation/`）
+
+- [five-all-boards-win.py](evaluation/five-all-boards-win.py) — 非不偏 5×5 全到達可能盤面（2,029 鏡映 / 3,993 生）・全 $r \ge 0$ の勝敗・必勝手 $O(1)$ 評価器
+- [four-all-boards.js](evaluation/four-all-boards.js) — 非不偏 4×4 全 231 到達可能盤面種・任意 $r \ge 0$ の厳密 Conway 標準形・birthday $O(1)$ 評価器
+- [four-empty-all.js](evaluation/four-empty-all.js) — 非不偏 4×4 空盤面・全 $r \ge 0$ の正規化残差評価・任意シフト対 $O(1)$ 比較器
+- [four-empty-high.js](evaluation/four-empty-high.js) — 非不偏 4×4 空盤面・高残数 $r \ge 24$ の基底 DAG 厳密標準形評価器
+- [impartial-square-sg.py](evaluation/impartial-square-sg.py) — 不偏 3×3・4×4・5×5 全 $r \ge 0$ の厳密 SG 値・通常選言和 Nim-XOR 勝敗 $O(1)$ 評価器
+
 ## 正方形・全消去上限
 
 - [impartial-square-sg-values-345.md](proofs/impartial-square-sg-values-345.md)・[SG検算](verification/verify_impartial_square_sg_345.py)・[ログ](results/impartial-square-sg-345.txt)・[SG参照表](results/impartial-square-sg-345.json)・[O(1)評価器](evaluation/impartial-square-sg.py)
