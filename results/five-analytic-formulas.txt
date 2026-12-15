@@ -30,4 +30,4 @@ Loaded reachable states: 2029 canon / 3993 raw (compact 619 raw, low 179 raw, bi
   4.3 Binary d=1 R-turn GFP = empty in 5 steps; step 1 = [(0, 1, 0, 1, 0), (1, 0, 1, 0, 1)]
   4.4 Non-monotonicity oscillations verified: {(0, 2, 0, 2, 0): 'LLPLLLLL', (1, 2, 0, 0, 1): 'NLNLLLLL', (1, 0, 2, 0, 1): 'LNNLLLLL', (3, 0, 2, 0, 3): 'NRPRPLLL'}
 
-ALL CHECKS PASSED in 5.17s (0 mismatches, 0 errors).
+ALL CHECKS PASSED in 6.86s (0 mismatches, 0 errors).

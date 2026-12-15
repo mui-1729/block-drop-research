@@ -1,0 +1,24 @@
+=== Non-Impartial 5x5 Pure Analytic r>=6 Tightening & Self-Contained 9-Board Empty 5x5 Proof ===
+
+--- [Theorem 1] Pure Analytic Level A: 2-Wave Mass <= 6 & Refined Thm A r=5 N-Avoidance ---
+  Lemma 1.1 (R 2-wave clears: 484 raw): wave2_V=188 (zeros>=3, max_mass=6), wave2_H=296 (max_h<=2, zeros>=2, max_mass=6), both=0, hit_30203=0
+  Lemma 1.1 (L 2-wave clears: 394 raw): wave2_V=188 (zeros>=3, max_mass=6), wave2_H=206 (max_h<=2, zeros>=2, max_mass=5), both=0, hit_30203=0
+  Lemma 1.2 (Refined Thm A across all 1065 raw non-clearing R-moves): 0 hits on r=5 N-boards!
+    H(m=0): count=9, max_mass=5
+    H(m=1): count=123, max_mass=7
+    H(m=2): count=423, max_mass=8
+    S(m=0): count=94, max_mass=8
+    S(m=1): count=416, max_mass=7
+    d=2 landings (canon): [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 0, 2)] (all single-col @ r=4 -> L)
+
+--- [Theorem 2] Self-Contained 9-Board Z_2^2-Cube Proof of Empty 5x5 (ALL r >= 1) ---
+  [r=1 L-turn non-binary] 2/2 boards verified (all 7 R-moves -> r=0 L-win, 0 errors)
+  [r=1 R-turn non-binary] 4/4 boards (28 R-moves -> r=0, 0 errors)
+  [r=2 layer] 9/9 boards (63 R-moves, 4 1-forced-move d=0 branches -> r=0/r=1, 0 errors)
+  [r=3 layer] 9/9 boards (63 R-moves, 3 1-forced-move d=0 branches -> r=2/r=1, 0 errors)
+  [r>=4 core C_9] 9/9 low-compact boards (63 R-moves, 0 height-3 boards, d=2 targets=[(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 2, 2)]) verified for r=4..7 (0 errors)
+  [Z_2^2 even cube law] {(a,2,0,b,0) : a,b in {0,2}}: H1:V4 flips b, H2:V1 flips a (4/4 verified)
+  [Universal opening] 00000 + S1 -> (2,2,0,0,0) in C_9 (valid for ALL r >= 2; V3 at r=1)
+  [Total self-contained proof size] 9 (r>=4) + 9 (r=3) + 9 (r=2) + 6 (r=1 non-bin) = 33 rows (0 r=0 rows, 0 B1@1 rows, 0 external strategy tables, 0 minimax dependencies)
+
+ALL CHECKS PASSED in 0.32s (0 mismatches, 0 errors).

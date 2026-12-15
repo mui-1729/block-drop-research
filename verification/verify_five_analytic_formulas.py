@@ -502,7 +502,7 @@ def main() -> None:
         (0, 0, 0, 1, 0): None,   # binary @1 = N (L wins by Theorem 2)
         (0, 1, 0, 1, 0): None,   # binary @1 = L (L wins by Theorem 2)
         (2, 0, 2, 1, 0): "V4",   # -> (2,0,2,0,0) A={1,3} Q=TRUE
-        (3, 0, 1, 1, 0): "S4*",  # d=0 -> S1/H1 illegal (d=2>1), all 5 legal R-moves d=1 -> r=0 L-wins
+        (3, 0, 1, 1, 0): "S4*",  # d=0 -> all 7 R-moves truncate at wave 1 via play1(seq,1) -> nr=0, r=0 L-wins
         (2, 0, 1, 2, 0): "S1",   # -> (0,2,1,2,0) A={2,4} Q=TRUE
         (1, 2, 0, 1, 0): "V2",   # -> (1,0,0,1,0) binary Q=TRUE
     }
@@ -515,10 +515,11 @@ def main() -> None:
             if wmv == "S4*":
                 lnb, ld = [(lnb, ld) for lnm, lnb, ld in mL[rnb] if lnm == "S4"][0]
                 assert ld == 0
-                legal_r = [(rrnm, rrnb, rrd) for rrnm, rrnb, rrd in mR[lnb] if rrd <= 1]
-                assert len(legal_r) == 5
-                for _, rrnb, rrd in legal_r:
-                    assert rrd == 1 and get_out(rrnb, 0) in "LN"
+                all_r = v.named_moves1(lnb, 1)
+                assert len(all_r) == 7
+                for _, rseq in all_r:
+                    rrnb, rnr = v.play1(rseq, 1)
+                    assert rnr == 0 and v._win0_rem1(tuple(5 - x for x in v.heights1(rrnb)), 0)
             elif wmv is not None:
                 lnb, ld = [(lnb, ld) for lnm, lnb, ld in mL[rnb] if lnm == wmv][0]
                 assert ld == 1 and Q_exact(compact_heights(lnb))
