@@ -26,31 +26,70 @@
   let cutinActive = false;
 
   // ================================================================ CPU エンジン
-  // Web Worker（cpu-worker.js）で考える。file:// などで Worker が使えなければメインスレッドで同じ処理を動かす。
+  // Web Worker で考える。http(s) では cpu-worker.js、file:// では logic.js から組み立てた Blob URL の Worker を使い、
+  // どちらも使えなければメインスレッドで同じ処理を動かす。
   // CPU の手（Engine）とヒント（HintEngine）は別々の Worker で動かし、互いに待たせない。
   function makeEngine(statusId) {
     const cache = new Map();
     let worker = null, reason = "", seq = 0;
     const pending = new Map(); // id -> { msg, resolve, reject }
 
-    function spawn() {
+    // Worker の作り方は2通り：
+    //  "file" … cpu-worker.js を読む（http(s) で配信しているとき）
+    //  "blob" … logic.js の factory のソースから Blob URL の Worker を組み立てる
+    //           （file:// では cpu-worker.js を Worker として読めないため）
+    let kind = "";
+    function blobWorkerUrl() {
+      const src = [
+        '"use strict";',
+        "self.BlockDrop = (" + G.factory.toString() + ")();",
+        "const cache = new Map();",
+        "self.onmessage = (e) => {",
+        "  const { id, msg } = e.data;",
+        "  try { self.postMessage({ id, ok: true, res: self.BlockDrop.handleCpuRequest(msg, cache) }); }",
+        "  catch (err) { self.postMessage({ id, ok: false, error: String((err && err.stack) || err) }); }",
+        "};",
+      ].join("\n");
+      return URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+    }
+
+    function spawn(prefer) {
       worker = null;
+      kind = "";
       if (typeof Worker === "undefined") { reason = "このブラウザは Web Worker 非対応"; return status(); }
-      try {
-        const w = new Worker("cpu-worker.js");
-        w.onmessage = (e) => {
-          const p = pending.get(e.data.id);
-          if (!p) return;
-          pending.delete(e.data.id);
-          if (e.data.ok) p.resolve(e.data.res); else p.reject(new Error(e.data.error));
-        };
-        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); fallback(location.protocol === "file:" ? "file:// で開いているため" : "Worker を起動できなかったため"); };
-        worker = w;
-        reason = "";
-      } catch (err) {
-        reason = location.protocol === "file:" ? "file:// で開いているため" : "Worker を作れなかったため";
+      const order = prefer ? [prefer] : (location.protocol === "file:" ? ["blob"] : ["file", "blob"]);
+      for (const k of order) {
+        try {
+          const w = k === "file" ? new Worker("cpu-worker.js") : new Worker(blobWorkerUrl());
+          w.onmessage = (e) => {
+            const p = pending.get(e.data.id);
+            if (!p) return;
+            pending.delete(e.data.id);
+            if (e.data.ok) p.resolve(e.data.res); else p.reject(new Error(e.data.error));
+          };
+          w.onerror = (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            if (worker !== w) return;
+            // cpu-worker.js が読めなければ Blob 版を試し、それも駄目ならメインスレッドへ
+            if (k === "file") retry("blob"); else fallback("Worker を起動できなかったため");
+          };
+          worker = w;
+          kind = k;
+          reason = "";
+          break;
+        } catch (err) {
+          reason = "Worker を作れなかったため";
+        }
       }
       status();
+    }
+
+    /** 今の Worker を捨てて別の作り方で作り直し、待っている要求を送り直す */
+    function retry(k) {
+      if (worker) worker.terminate();
+      spawn(k);
+      if (!worker) return fallback(reason || "Worker を作れなかったため");
+      for (const [id, p] of pending) worker.postMessage({ id, msg: p.msg });
     }
 
     function fallback(why) {
@@ -97,7 +136,9 @@
     function status() {
       const el = statusId && $(statusId);
       if (!el) return;
-      el.textContent = worker ? "CPU は Web Worker で思考中（画面は固まりません）" : `CPU はメインスレッドで思考（${reason}）`;
+      el.textContent = worker
+        ? `CPU は Web Worker で思考中（画面は固まりません${kind === "blob" ? "・Blob 版" : ""}）`
+        : `CPU はメインスレッドで思考（${reason}）`;
       el.classList.toggle("main", !worker);
     }
 

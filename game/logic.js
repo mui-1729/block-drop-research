@@ -12,8 +12,12 @@
  * ブラウザでは <script> で読み込むと window.BlockDrop、Node では require() で使える。
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.BlockDrop = factory();
+  const api = factory();
+  // factory 自体も公開する：file:// で Worker ファイルを読めないとき、
+  // app.js が factory のソースから Blob URL の Worker を組み立てる。
+  Object.defineProperty(api, "factory", { value: factory, enumerable: false });
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.BlockDrop = api;
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
