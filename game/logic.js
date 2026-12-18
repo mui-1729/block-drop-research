@@ -1,0 +1,365 @@
+/*
+ * 消去ありブロック落としゲーム：ゲームロジック（表示から独立）
+ *
+ * ルールは ../RULES.md に従う。
+ *  - 盤面は列ごとのビットマスク（ビット0 = 最下段）で表す。
+ *  - ブロックは向き固定：V = 縦1×3、H = 横3×1、S = 正方形2×2（幅×高さ）。
+ *  - 選んだ列位置から真下に落ち、既存ブロックに最初に当たった位置で止まる。
+ *  - 着手後、残り消去回数 r > 0 なら、縦または横に4マス以上連続する占有マスを
+ *    すべて同時に消し、各列を下に詰め、r を1減らす。さらに消せれば繰り返す（連鎖）。
+ *  - 合法手がない手番プレイヤーの負け（通常プレイ規約）。
+ *
+ * ブラウザでは <script> で読み込むと window.BlockDrop、Node では require() で使える。
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.BlockDrop = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const PIECES = {
+    V: { id: "V", w: 1, h: 3, name: "縦 1×3" },
+    H: { id: "H", w: 3, h: 1, name: "横 3×1" },
+    S: { id: "S", w: 2, h: 2, name: "正方形 2×2" },
+  };
+
+  const MODES = {
+    impartial: { name: "不偏", L: ["V", "H", "S"], R: ["V", "H", "S"] },
+    partizan: { name: "非不偏", L: ["V", "S"], R: ["H", "S"] },
+  };
+
+  const other = (p) => (p === "L" ? "R" : "L");
+  const colHeight = (c) => (c ? 32 - Math.clz32(c) : 0);
+
+  function piecesFor(mode, player) {
+    const m = MODES[mode];
+    if (!m) throw new Error("unknown mode: " + mode);
+    return m[player];
+  }
+
+  // ---------------------------------------------------------------------------
+  // 低レベル操作（列マスク配列）
+  // ---------------------------------------------------------------------------
+
+  /** ブロックを列 x（左端）に落としたときの底の行。置けなければ -1。 */
+  function landingRow(cols, h, pieceId, x) {
+    const p = PIECES[pieceId];
+    if (x < 0 || x + p.w > cols.length) return -1;
+    let base = 0;
+    for (let i = x; i < x + p.w; i++) {
+      const t = colHeight(cols[i]);
+      if (t > base) base = t;
+    }
+    return base + p.h <= h ? base : -1;
+  }
+
+  /** 置いたあとの列マスク配列（消去前）。置けなければ null。 */
+  function placeCols(cols, h, pieceId, x) {
+    const base = landingRow(cols, h, pieceId, x);
+    if (base < 0) return null;
+    const p = PIECES[pieceId];
+    const bits = ((1 << p.h) - 1) << base;
+    const next = cols.slice();
+    for (let i = x; i < x + p.w; i++) next[i] |= bits;
+    return next;
+  }
+
+  /** 4連以上の部分のマスク（各ビット列について） */
+  function runMask(m) {
+    const s = m & (m >>> 1) & (m >>> 2) & (m >>> 3);
+    return s | (s << 1) | (s << 2) | (s << 3);
+  }
+
+  /** 消去対象マス（列マスク配列）。なければ null。 */
+  function findClearMask(cols, h) {
+    const w = cols.length;
+    const clear = new Array(w).fill(0);
+    let any = false;
+    // 縦
+    for (let x = 0; x < w; x++) {
+      const v = runMask(cols[x]);
+      if (v) { clear[x] |= v; any = true; }
+    }
+    // 横
+    if (w >= 4) {
+      for (let y = 0; y < h; y++) {
+        let row = 0;
+        for (let x = 0; x < w; x++) if ((cols[x] >>> y) & 1) row |= 1 << x;
+        const hr = runMask(row);
+        if (hr) {
+          any = true;
+          for (let x = 0; x < w; x++) if ((hr >>> x) & 1) clear[x] |= 1 << y;
+        }
+      }
+    }
+    return any ? clear : null;
+  }
+
+  /** 消去マスを除き、各列を下に詰める */
+  function compactCols(cols, clear) {
+    return cols.map((c, x) => {
+      let rest = c & ~clear[x];
+      let out = 0, k = 0;
+      for (let y = 0; rest; y++) {
+        if (rest & 1) out |= 1 << k++;
+        rest >>>= 1;
+      }
+      return out;
+    });
+  }
+
+  /** 着手（落下＋連鎖消去）。{cols, r} を返す。置けなければ null。 */
+  function applyCols(cols, h, r, pieceId, x) {
+    let next = placeCols(cols, h, pieceId, x);
+    if (!next) return null;
+    while (r > 0) {
+      const clear = findClearMask(next, h);
+      if (!clear) break;
+      next = compactCols(next, clear);
+      r--;
+    }
+    return { cols: next, r };
+  }
+
+  function legalMovesCols(cols, h, mode, player) {
+    const moves = [];
+    for (const id of piecesFor(mode, player)) {
+      const pw = PIECES[id].w;
+      for (let x = 0; x + pw <= cols.length; x++) {
+        if (landingRow(cols, h, id, x) >= 0) moves.push({ piece: id, x });
+      }
+    }
+    return moves;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 高レベル状態（表示用に各マスの持ち主も追跡する）
+  // ---------------------------------------------------------------------------
+
+  /**
+   * state = { w, h, mode, r, turn, cols: number[], owner: (0|"L"|"R")[][] }
+   * owner[x][y] はマス (x, y) を置いたプレイヤー（0 = 空）。消去には影響しない。
+   */
+  function createGame(opts) {
+    const w = opts.width ?? 5, h = opts.height ?? 5;
+    if (w < 1 || h < 1 || w > 8 || h > 16) throw new Error("bad board size");
+    const r = opts.r ?? 0;
+    if (!Number.isInteger(r) || r < 0) throw new Error("r must be a non-negative integer");
+    const mode = opts.mode ?? "partizan";
+    if (!MODES[mode]) throw new Error("unknown mode: " + mode);
+    return {
+      w, h, mode, r,
+      turn: opts.first ?? "L",
+      cols: new Array(w).fill(0),
+      owner: Array.from({ length: w }, () => new Array(h).fill(0)),
+    };
+  }
+
+  function legalMoves(state) {
+    return legalMovesCols(state.cols, state.h, state.mode, state.turn);
+  }
+
+  function isLegal(state, move) {
+    return piecesFor(state.mode, state.turn).includes(move.piece) &&
+      landingRow(state.cols, state.h, move.piece, move.x) >= 0;
+  }
+
+  /** 落下位置のプレビュー：置かれるマスの座標一覧。置けなければ null。 */
+  function previewCells(state, move) {
+    const base = landingRow(state.cols, state.h, move.piece, move.x);
+    if (base < 0) return null;
+    const p = PIECES[move.piece], cells = [];
+    for (let i = 0; i < p.w; i++) for (let j = 0; j < p.h; j++) cells.push([move.x + i, base + j]);
+    return cells;
+  }
+
+  /**
+   * 着手を適用する。元の state は変更しない。
+   * 返り値: { state, placed: [[x,y]...], clears: [{ before, cells: [[x,y]...] }...] }
+   *   clears の各要素は連鎖の1段（before はその消去直前の盤面 state）。
+   */
+  function applyMove(state, move) {
+    if (!isLegal(state, move)) throw new Error("illegal move: " + JSON.stringify(move));
+    const placed = previewCells(state, move);
+    let cols = placeCols(state.cols, state.h, move.piece, move.x);
+    let owner = state.owner.map((c) => c.slice());
+    for (const [x, y] of placed) owner[x][y] = state.turn;
+    let r = state.r;
+    const clears = [];
+    while (r > 0) {
+      const clear = findClearMask(cols, state.h);
+      if (!clear) break;
+      const cells = [];
+      for (let x = 0; x < state.w; x++)
+        for (let y = 0; y < state.h; y++) if ((clear[x] >>> y) & 1) cells.push([x, y]);
+      clears.push({ before: { ...state, cols, owner, r }, cells });
+      owner = owner.map((col, x) => {
+        const kept = col.filter((o, y) => o && !((clear[x] >>> y) & 1));
+        while (kept.length < state.h) kept.push(0);
+        return kept;
+      });
+      cols = compactCols(cols, clear);
+      r--;
+    }
+    const next = { ...state, cols, owner, r, turn: other(state.turn) };
+    return { state: next, placed, clears };
+  }
+
+  /** 勝者（手番側に合法手がなければ相手の勝ち）。対局中なら null。 */
+  function winner(state) {
+    return legalMoves(state).length === 0 ? other(state.turn) : null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 探索（CPU）
+  // ---------------------------------------------------------------------------
+
+  class BudgetExceeded extends Error {}
+
+  /**
+   * 盤面サイズ・モードごとのソルバー。完全読みの結果はメモ化して使い回す。
+   * key: 列マスクを 2^7 進でまとめた数（w <= 7, h <= 7 で 2^49 未満）× 2 + 手番。
+   */
+  class Solver {
+    constructor(w, h, mode) {
+      if (w > 7 || h > 7) throw new Error("Solver supports w, h <= 7");
+      this.w = w; this.h = h; this.mode = mode;
+      this.memo = []; // memo[r] : Map<key, boolean>（手番側が勝つか）
+      this.nodes = 0;
+      this.budget = Infinity;
+    }
+
+    key(cols, turn) {
+      let k = 0;
+      for (let i = cols.length - 1; i >= 0; i--) k = k * 128 + cols[i];
+      return k * 2 + (turn === "L" ? 0 : 1);
+    }
+
+    /** 手番側が必勝なら true（完全読み）。node 予算を超えたら BudgetExceeded。 */
+    wins(cols, r, turn) {
+      let m = this.memo[r];
+      if (!m) m = this.memo[r] = new Map();
+      const k = this.key(cols, turn);
+      const hit = m.get(k);
+      if (hit !== undefined) return hit;
+      if (++this.nodes > this.budget) throw new BudgetExceeded();
+      let res = false;
+      for (const mv of legalMovesCols(cols, this.h, this.mode, turn)) {
+        const nx = applyCols(cols, this.h, r, mv.piece, mv.x);
+        if (!this.wins(nx.cols, nx.r, other(turn))) { res = true; break; }
+      }
+      m.set(k, res);
+      return res;
+    }
+
+    /** 予算つき完全読み。決着がつけば true/false、予算切れなら null。 */
+    tryWins(cols, r, turn, budget) {
+      this.nodes = 0;
+      this.budget = budget;
+      try {
+        return this.wins(cols, r, turn);
+      } catch (e) {
+        if (e instanceof BudgetExceeded) return null;
+        throw e;
+      } finally {
+        this.budget = Infinity;
+      }
+    }
+
+    /** 空盤面の勝敗分類（L / R / N / P） */
+    classifyEmpty(r) {
+      const empty = new Array(this.w).fill(0);
+      const lFirst = this.wins(empty, r, "L") ? "L" : "R";
+      const rFirst = this.wins(empty, r, "R") ? "R" : "L";
+      if (lFirst === "L" && rFirst === "R") return "N";
+      if (lFirst === "R" && rFirst === "L") return "P";
+      return lFirst; // 両方同じ勝者
+    }
+
+    // ---- 深さ制限探索（大きい盤面用） ----
+
+    evaluate(cols, r, turn) {
+      // 評価：自分の合法手数 − 相手の合法手数
+      return legalMovesCols(cols, this.h, this.mode, turn).length -
+        legalMovesCols(cols, this.h, this.mode, other(turn)).length;
+    }
+
+    negamax(cols, r, turn, depth, alpha, beta, ply, deadline) {
+      const m = this.memo[r];
+      if (m) {
+        const hit = m.get(this.key(cols, turn));
+        if (hit !== undefined) return hit ? WIN - ply : -WIN + ply;
+      }
+      const moves = legalMovesCols(cols, this.h, this.mode, turn);
+      if (moves.length === 0) return -WIN + ply;
+      if (depth === 0) return this.evaluate(cols, r, turn);
+      if ((++this.nodes & 1023) === 0 && Date.now() > deadline) throw new BudgetExceeded();
+      let best = -Infinity;
+      for (const mv of moves) {
+        const nx = applyCols(cols, this.h, r, mv.piece, mv.x);
+        const v = -this.negamax(nx.cols, nx.r, other(turn), depth - 1, -beta, -alpha, ply + 1, deadline);
+        if (v > best) best = v;
+        if (v > alpha) alpha = v;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+
+    /**
+     * CPU の手を選ぶ。
+     *  1. 予算内で完全読みを試みる。決着すれば勝ち手（なければ粘る手）を返す。
+     *  2. 予算切れなら、時間制限つきの反復深化 αβ 探索で選ぶ。
+     * 返り値: { move, exact: boolean, winning: boolean|null, depth }
+     */
+    chooseMove(state, opts = {}) {
+      const budget = opts.nodeBudget ?? 400000;
+      const timeMs = opts.timeMs ?? 800;
+      const rand = opts.random ?? Math.random;
+      const { cols, r, turn } = state;
+      const moves = legalMovesCols(cols, this.h, this.mode, turn);
+      if (moves.length === 0) return null;
+      const children = moves.map((mv) => ({ mv, nx: applyCols(cols, this.h, r, mv.piece, mv.x) }));
+
+      const exact = this.tryWins(cols, r, turn, budget);
+      if (exact === true) {
+        // 勝ち手が複数あればランダムに選ぶ（予算内で読めた子だけを候補にする）
+        const pick = children.filter((c) => this.tryWins(c.nx.cols, c.nx.r, other(turn), budget) === false);
+        return { move: pick[Math.floor(rand() * pick.length)].mv, exact: true, winning: true, depth: Infinity };
+      }
+
+      // 負け確定 or 未決着：深さ制限探索で最善（負けなら最も粘る手）を選ぶ
+      const deadline = Date.now() + timeMs;
+      let bestMoves = [children[0].mv], depthDone = 0;
+      for (let depth = 1; depth <= 64; depth++) {
+        try {
+          this.nodes = 0;
+          let best = -Infinity, cand = [];
+          for (const c of children) {
+            const v = -this.negamax(c.nx.cols, c.nx.r, other(turn), depth - 1, -Infinity, Infinity, 1, deadline);
+            if (v > best) { best = v; cand = [c.mv]; } else if (v === best) cand.push(c.mv);
+          }
+          bestMoves = cand; depthDone = depth;
+          if (Math.abs(best) > WIN - 1000) break; // 読み切った
+        } catch (e) {
+          if (e instanceof BudgetExceeded) break;
+          throw e;
+        }
+      }
+      return {
+        move: bestMoves[Math.floor(rand() * bestMoves.length)],
+        exact: exact === false,
+        winning: exact === false ? false : null,
+        depth: depthDone,
+      };
+    }
+  }
+
+  const WIN = 1e6;
+
+  return {
+    PIECES, MODES, other, piecesFor, colHeight,
+    landingRow, placeCols, findClearMask, compactCols, applyCols, legalMovesCols,
+    createGame, legalMoves, isLegal, previewCells, applyMove, winner,
+    Solver,
+  };
+});
