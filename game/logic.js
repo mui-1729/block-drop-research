@@ -352,14 +352,135 @@
         depth: depthDone,
       };
     }
+
+    /**
+     * 強さを指定して手を選ぶ。level: "weak" | "normal" | "strong"。
+     *  - weak  : ほぼランダム。即勝ちの手は半分くらいの確率で拾い、
+     *            1手で負けが決まる手（相手に即勝ちを許す手）を少しだけ避ける。
+     *  - normal: 浅い αβ 探索（既定で深さ 3・約 0.3 秒）＋評価のゆらぎ。
+     *            即勝ちは逃さないが、ときどき（既定 20%）読みを無視して
+     *            「1手負けではない手」から適当に選ぶミスをする。
+     *  - strong: chooseMove（完全読み → 反復深化 αβ）。
+     * 返り値は chooseMove と同じ形に level を加えたもの。
+     */
+    chooseMoveLevel(state, level, opts = {}) {
+      const rand = opts.random ?? Math.random;
+      if (level === "strong") return { ...this.chooseMove(state, opts), level };
+      const info = quickScan(state);
+      if (!info.length) return null;
+      const pick = (arr) => arr[Math.floor(rand() * arr.length)].mv;
+      const wins = info.filter((s) => s.immediateWin);
+      const safe = info.filter((s) => !s.blunder);
+      if (level === "weak") {
+        let move;
+        if (wins.length && rand() < 0.5) move = pick(wins);
+        else if (safe.length && rand() < 0.6) move = pick(safe);
+        else move = pick(info);
+        return { move, level, exact: false, winning: null, depth: 0 };
+      }
+      if (level !== "normal") throw new Error("unknown level: " + level);
+      if (wins.length) return { move: pick(wins), level, exact: true, winning: true, depth: 1 };
+      const mistakeRate = opts.mistakeRate ?? 0.2;
+      if (rand() < mistakeRate) {
+        return { move: pick(safe.length ? safe : info), level, exact: false, winning: null, depth: 0, mistake: true };
+      }
+      const maxDepth = opts.maxDepth ?? 3;
+      const deadline = Date.now() + (opts.timeMs ?? 300);
+      const noise = opts.noise ?? 1.5;
+      const { turn } = state;
+      // memo に完全読みの結果が入っていると強くなりすぎるので、ここでは使わない
+      const savedMemo = this.memo;
+      this.memo = [];
+      let scores = null, depthDone = 0;
+      try {
+        for (let depth = 1; depth <= maxDepth; depth++) {
+          try {
+            this.nodes = 0;
+            const s = info.map((c) =>
+              -this.negamax(c.nx.cols, c.nx.r, other(turn), depth - 1, -Infinity, Infinity, 1, deadline));
+            scores = s; depthDone = depth;
+          } catch (e) {
+            if (e instanceof BudgetExceeded) break;
+            throw e;
+          }
+        }
+      } finally {
+        this.memo = savedMemo;
+      }
+      if (!scores) scores = info.map((c) => (c.blunder ? -WIN : 0));
+      let best = -Infinity, cand = [];
+      info.forEach((c, i) => {
+        const v = scores[i] + (Math.abs(scores[i]) < WIN - 1000 ? (rand() * 2 - 1) * noise : 0);
+        if (v > best) { best = v; cand = [c]; } else if (v === best) cand.push(c);
+      });
+      return { move: pick(cand), level, exact: false, winning: null, depth: depthDone };
+    }
   }
 
   const WIN = 1e6;
 
+  /** 各合法手について「即勝ち（相手に手がない）」「1手負け（相手に即勝ちの返し手がある）」を調べる */
+  function quickScan(state) {
+    const { cols, h, mode, turn, r } = state;
+    const opp = other(turn);
+    return legalMovesCols(cols, h, mode, turn).map((mv) => {
+      const nx = applyCols(cols, h, r, mv.piece, mv.x);
+      const replies = legalMovesCols(nx.cols, h, mode, opp);
+      const immediateWin = replies.length === 0;
+      let blunder = false;
+      for (const om of replies) {
+        const n2 = applyCols(nx.cols, h, nx.r, om.piece, om.x);
+        if (legalMovesCols(n2.cols, h, mode, turn).length === 0) { blunder = true; break; }
+      }
+      return { mv, nx, immediateWin, blunder };
+    });
+  }
+
+  const LEVELS = {
+    weak: { name: "よわい", short: "ほぼランダム" },
+    normal: { name: "ふつう", short: "浅い読み・たまにミス" },
+    strong: { name: "つよい", short: "完全読み" },
+  };
+
+  /**
+   * CPU 思考の要求を処理する（Web Worker とメインスレッドの両方から使う）。
+   * cache は Solver を盤面サイズ・モード・強さごとに保持する Map。
+   *  { type: "move", state, level, opts }   → { move, ... } | null
+   *  { type: "analyze", state, budget }     → { result: true|false|null, good: move[] }
+   */
+  function handleCpuRequest(msg, cache) {
+    const st = msg.state;
+    const getSolver = (tag) => {
+      const key = `${st.w}x${st.h}:${st.mode}:${tag}`;
+      let s = cache.get(key);
+      if (!s) { s = new Solver(st.w, st.h, st.mode); cache.set(key, s); }
+      return s;
+    };
+    if (msg.type === "move") {
+      const level = msg.level || "strong";
+      // 「ふつう」「よわい」は完全読みの memo を共有しないよう別のソルバーを使う
+      return getSolver(level === "strong" ? "exact" : "light").chooseMoveLevel(st, level, msg.opts || {});
+    }
+    if (msg.type === "analyze") {
+      const s = getSolver("exact");
+      const budget = msg.budget ?? 3000000;
+      const result = s.tryWins(st.cols, st.r, st.turn, budget);
+      let good = [];
+      if (result === true) {
+        good = legalMovesCols(st.cols, st.h, st.mode, st.turn).filter((mv) => {
+          const nx = applyCols(st.cols, st.h, st.r, mv.piece, mv.x);
+          return s.tryWins(nx.cols, nx.r, other(st.turn), budget) === false;
+        });
+      }
+      return { result, good };
+    }
+    throw new Error("unknown request: " + msg.type);
+  }
+
   return {
-    PIECES, MODES, other, piecesFor, colHeight,
+    PIECES, MODES, LEVELS, other, piecesFor, colHeight,
     landingRow, placeCols, findClearMask, compactCols, applyCols, legalMovesCols,
     createGame, legalMoves, isLegal, previewCells, applyMove, winner,
-    Solver,
+    Solver, quickScan, handleCpuRequest,
   };
 });

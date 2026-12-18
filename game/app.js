@@ -1,33 +1,247 @@
-/* 表示と操作。ゲームのルールはすべて logic.js（window.BlockDrop）に任せる。 */
+/* 表示と操作。ゲームのルールと CPU の思考はすべて logic.js（window.BlockDrop）に任せる。 */
 (function () {
   "use strict";
   const G = window.BlockDrop;
   const $ = (id) => document.getElementById(id);
   const NAME = { L: "左", R: "右" };
   const KEYS = ["1", "2", "3"];
+  const STORE_KEY = "blockdrop.settings.v1";
+  const motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const reduced = () => motion.matches;
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
-  let settings = null;   // { w, h, r, mode, opp, first }
+  let settings = null;   // { w, h, r, mode, opp, first, level }
   let state = null;      // 現在の局面（logic.js の state）
   let history = [];      // [{ state, logLen, last }]
-  let logItems = [];     // 棋譜の各行
+  let logItems = [];     // 棋譜の各行 { p, html, clears }
   let last = [];         // 直前に置かれたマス
   let sel = { L: null, R: null };
-  let hoverCol = null;
+  let cursorX = null;    // 次に置くブロックの左端の列（人間の手番で使う）
   let busy = false;      // アニメーション中・CPU 思考中
+  let thinking = false;  // CPU 思考中
+  let analyzing = false; // 形勢判断中
   let token = 0;         // リスタート・戻すで古い非同期処理を無効化する
-  let solver = null, solverKey = "";
+  let resultHidden = false;
 
-  // ---------------------------------------------------------------- 設定
+  // ================================================================ CPU エンジン
+  // Web Worker（cpu-worker.js）で考える。file:// などで Worker が使えなければメインスレッドで同じ処理を動かす。
+  const Engine = (() => {
+    const cache = new Map();
+    let worker = null, reason = "", seq = 0;
+    const pending = new Map(); // id -> { msg, resolve, reject }
+
+    function spawn() {
+      worker = null;
+      if (typeof Worker === "undefined") { reason = "このブラウザは Web Worker 非対応"; return status(); }
+      try {
+        const w = new Worker("cpu-worker.js");
+        w.onmessage = (e) => {
+          const p = pending.get(e.data.id);
+          if (!p) return;
+          pending.delete(e.data.id);
+          if (e.data.ok) p.resolve(e.data.res); else p.reject(new Error(e.data.error));
+        };
+        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); fallback(location.protocol === "file:" ? "file:// で開いているため" : "Worker を起動できなかったため"); };
+        worker = w;
+        reason = "";
+      } catch (err) {
+        reason = location.protocol === "file:" ? "file:// で開いているため" : "Worker を作れなかったため";
+      }
+      status();
+    }
+
+    function fallback(why) {
+      if (worker) worker.terminate();
+      worker = null;
+      reason = why;
+      const list = [...pending.values()];
+      pending.clear();
+      for (const p of list) runMain(p.msg).then(p.resolve, p.reject);
+      status();
+    }
+
+    function runMain(msg) {
+      // 「考えています…」を描画してから重い処理に入る
+      return new Promise((resolve, reject) => setTimeout(() => {
+        try { resolve(G.handleCpuRequest(msg, cache)); } catch (e) { reject(e); }
+      }, 40));
+    }
+
+    function request(msg) {
+      if (!worker) return runMain(msg);
+      const id = ++seq;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { msg, resolve, reject });
+        worker.postMessage({ id, msg });
+      });
+    }
+
+    /** 考え中の要求を打ち切る（Worker なら作り直す。メインスレッドは token で結果を捨てる） */
+    function cancel() {
+      if (!worker || !pending.size) return;
+      worker.terminate();
+      for (const p of pending.values()) p.resolve(null);
+      pending.clear();
+      spawn();
+    }
+
+    function moveOpts(level) {
+      if (level === "strong") return worker ? { nodeBudget: 1500000, timeMs: 1500 } : { nodeBudget: 600000, timeMs: 900 };
+      if (level === "normal") return { timeMs: 300 };
+      return {};
+    }
+
+    function status() {
+      const el = $("engine-status");
+      if (!el) return;
+      el.textContent = worker ? "CPU は Web Worker で思考中（画面は固まりません）" : `CPU はメインスレッドで思考（${reason}）`;
+      el.classList.toggle("main", !worker);
+    }
+
+    return { spawn, request, cancel, moveOpts, get usingWorker() { return !!worker; } };
+  })();
+
+  // ================================================================ BGM
+  // game/audio/ の mp3 をループ再生する。ブラウザの自動再生制限があるので、最初のクリックかキー操作のあとで鳴らす。
+  // ファイルが見つからない曲は選択肢を無効にして案内を出す。
+  const Bgm = (() => {
+    const TRACKS = { 1: "audio/puzzle_bgm.mp3", 2: "audio/puzzle_bgm_2.mp3", 3: "audio/puzzle_bgm_3.mp3" };
+    const AUDIO_KEY = "blockdrop.audio.v1";
+    const avail = {};          // 曲番号 -> true（読める）/ false（ファイルなし）/ undefined（確認中）
+    let choice = "off", volume = 50, unlocked = false, audio = null;
+
+    function load() {
+      try {
+        const a = JSON.parse(localStorage.getItem(AUDIO_KEY) || "null");
+        if (a && (a.bgm === "off" || TRACKS[a.bgm])) choice = String(a.bgm);
+        if (a && Number.isFinite(a.volume)) volume = Math.max(0, Math.min(100, a.volume));
+      } catch (e) { /* 読めなければ既定値 */ }
+    }
+    function save() {
+      try { localStorage.setItem(AUDIO_KEY, JSON.stringify({ bgm: choice, volume })); } catch (e) { /* 無視 */ }
+    }
+
+    function probe() {
+      for (const k of Object.keys(TRACKS)) {
+        const a = new Audio();
+        a.preload = "metadata";
+        a.addEventListener("loadedmetadata", () => { avail[k] = true; ui(); }, { once: true });
+        a.addEventListener("error", () => { avail[k] = false; ui(); apply(); }, { once: true });
+        a.src = TRACKS[k];
+      }
+    }
+
+    function ui() {
+      const selEl = $("opt-bgm");
+      for (const opt of selEl.options) {
+        if (opt.value === "off") continue;
+        opt.disabled = avail[opt.value] === false;
+        opt.textContent = `BGM ${opt.value}${avail[opt.value] === false ? "（ファイルなし）" : ""}`;
+      }
+      selEl.value = choice;
+      $("opt-vol").value = volume;
+      $("vol-out").textContent = volume;
+      const note = $("bgm-note");
+      const missing = Object.keys(TRACKS).filter((k) => avail[k] === false);
+      let text = "", warn = false;
+      if (missing.length === 3) {
+        text = "BGM のファイルが見つかりません。game/audio/ に puzzle_bgm.mp3・puzzle_bgm_2.mp3・puzzle_bgm_3.mp3 を置くと選べます。";
+        warn = true;
+      } else if (choice !== "off" && avail[choice] === false) {
+        text = `BGM ${choice} のファイル（${TRACKS[choice]}）が見つかりません。`;
+        warn = true;
+      } else if (missing.length) {
+        text = `見つからない曲は選べません：${missing.map((k) => "BGM " + k).join("・")}`;
+      } else if (choice !== "off" && !unlocked) {
+        text = "画面をクリックするかキーを押すと再生が始まります（ブラウザの自動再生制限のため）。";
+      } else if (choice !== "off") {
+        text = "ループ再生中。";
+      }
+      note.textContent = text;
+      note.classList.toggle("warn", warn);
+    }
+
+    function apply() {
+      const want = choice !== "off" && avail[choice] !== false && unlocked;
+      if (!want) { if (audio) audio.pause(); ui(); return; }
+      if (!audio) { audio = new Audio(); audio.loop = true; audio.preload = "auto"; }
+      if (audio.dataset.track !== choice) {
+        audio.src = TRACKS[choice];
+        audio.dataset.track = choice;
+      }
+      audio.volume = (volume / 100) ** 2;   // 耳の感覚に近づける
+      if (!document.hidden) audio.play().catch(() => { /* 再生できないときは次の操作で再試行 */ unlocked = false; ui(); });
+      ui();
+    }
+
+    function unlock() {
+      if (unlocked) return;
+      unlocked = true;
+      apply();
+    }
+
+    function init() {
+      load();
+      probe();
+      ui();
+      $("opt-bgm").addEventListener("change", (e) => { choice = e.target.value; save(); unlocked = true; apply(); });
+      $("opt-vol").addEventListener("input", (e) => {
+        volume = +e.target.value;
+        $("vol-out").textContent = volume;
+        if (audio) audio.volume = (volume / 100) ** 2;
+      });
+      $("opt-vol").addEventListener("change", save);
+      for (const ev of ["pointerdown", "keydown"]) window.addEventListener(ev, unlock, { capture: true });
+      document.addEventListener("visibilitychange", () => {
+        if (!audio) return;
+        if (document.hidden) audio.pause(); else apply();
+      });
+    }
+
+    return { init, get state() { return { choice, volume, unlocked, avail: { ...avail }, playing: !!audio && !audio.paused }; } };
+  })();
+
+  // ================================================================ 設定
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) { /* 保存できない環境では無視 */ }
+  }
+  function setRadio(name, value) {
+    const el = document.querySelector(`input[name=${name}][value="${value}"]`);
+    if (el) el.checked = true;
+  }
+
+  function applyToUI(s) {
+    if (!s || typeof s !== "object") return;
+    const inRange = (n) => Number.isInteger(n) && n >= 3 && n <= 7;
+    if (inRange(s.w)) $("opt-w").value = String(s.w);
+    if (inRange(s.h)) $("opt-h").value = String(s.h);
+    if (Number.isInteger(s.r) && s.r >= 0 && s.r <= 99) $("opt-r").value = String(s.r);
+    if (G.MODES[s.mode]) setRadio("mode", s.mode);
+    if (["human", "cpuR", "cpuL", "cpuLR"].includes(s.opp)) $("opt-opp").value = s.opp;
+    if (s.first === "L" || s.first === "R") $("opt-first").value = s.first;
+    if (G.LEVELS[s.level]) setRadio("level", s.level);
+  }
+
   function initSettingsUI() {
     for (const id of ["opt-w", "opt-h"]) {
       const s = $(id);
       for (let n = 3; n <= 7; n++) s.add(new Option(String(n), String(n), n === 5, n === 5));
     }
-    $("btn-new").onclick = () => { settings = readSettings(); newGame(); };
+    applyToUI(loadSaved());
+    $("btn-new").onclick = () => { settings = readSettings(); save(); newGame(); };
     $("btn-restart").onclick = () => newGame();
     $("btn-undo").onclick = undo;
     $("btn-hint").onclick = hint;
+    $("rb-again").onclick = () => newGame();
+    $("rb-undo").onclick = undo;
+    $("rb-view").onclick = () => { resultHidden = true; refresh(); };
+    $("message").addEventListener("click", (e) => {
+      if (e.target.closest("[data-show-result]")) { resultHidden = false; refresh(); }
+    });
+    for (const el of document.querySelectorAll("input[name=level]")) el.addEventListener("change", onLevelChange);
   }
 
   function readSettings() {
@@ -42,55 +256,116 @@
       mode: document.querySelector("input[name=mode]:checked").value,
       opp: $("opt-opp").value,
       first: $("opt-first").value,
+      level: document.querySelector("input[name=level]:checked").value,
     };
+  }
+
+  /** 強さはゲーム中でも変えられる。考え中なら新しい強さで考え直す。 */
+  function onLevelChange() {
+    settings.level = document.querySelector("input[name=level]:checked").value;
+    save();
+    updateLevelUI();
+    updateStatus();
+    if (thinking) {
+      token++;
+      Engine.cancel();
+      thinking = false;
+      busy = false;
+      maybeCpu();
+    } else if (isCpu(state.turn) || settings.opp !== "human") {
+      setMessage(`CPU の強さを「${G.LEVELS[settings.level].name}」にしました。`);
+    }
+  }
+
+  function updateLevelUI() {
+    const lv = G.LEVELS[settings.level];
+    const off = settings.opp === "human";
+    $("level-bar").classList.toggle("off", off);
+    $("level-desc").textContent = off ? "2人対戦では使いません" : lv.short;
   }
 
   const isCpu = (p) =>
     settings.opp === "cpuLR" || (settings.opp === "cpuR" && p === "R") || (settings.opp === "cpuL" && p === "L");
+  const levelName = () => G.LEVELS[settings.level].name;
 
-  function getSolver() {
-    const key = `${settings.w}x${settings.h}:${settings.mode}`;
-    if (key !== solverKey) { solver = new G.Solver(settings.w, settings.h, settings.mode); solverKey = key; }
-    return solver;
-  }
-
-  // ---------------------------------------------------------------- 対局の流れ
+  // ================================================================ 対局の流れ
   function newGame() {
     token++;
+    Engine.cancel();
     busy = false;
+    thinking = false;
+    analyzing = false;
+    resultHidden = false;
     state = G.createGame({ width: settings.w, height: settings.h, r: settings.r, mode: settings.mode, first: settings.first });
     history = [];
     logItems = [];
     last = [];
-    hoverCol = null;
+    cursorX = null;
     sel = { L: G.piecesFor(settings.mode, "L")[0], R: G.piecesFor(settings.mode, "R")[0] };
+    $("fx").innerHTML = "";
     buildBoard();
     buildPieces();
-    setMessage(`${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r} で開始。`);
+    updateLevelUI();
+    setMessage(`${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r} で開始。${NAME[settings.first]}が先手です。`);
     refresh();
     maybeCpu();
   }
+
+  /** 消去前の盤面 before → 詰めたあとの盤面 after で、残ったマスが何段落ちるか [x, 新しい y, 段数] */
+  function settleMoves(before, cleared, after) {
+    const gone = new Set(cleared.map(([x, y]) => x + "," + y));
+    const out = [];
+    for (let x = 0; x < before.w; x++) {
+      let k = 0;
+      for (let y = 0; y < before.h; y++) {
+        if (!before.owner[x][y] || gone.has(x + "," + y)) continue;
+        if (y > k && after.owner[x][k]) out.push([x, k, y - k]);
+        k++;
+      }
+    }
+    return out;
+  }
+
+  const dropDuration = (rows) => Math.round(170 + 75 * Math.sqrt(rows));
 
   async function play(move) {
     if (busy || G.winner(state) || !G.isLegal(state, move)) return;
     const my = ++token;
     busy = true;
+    const anim = !reduced();
     const mover = state.turn;
+    const base = G.landingRow(state.cols, state.h, move.piece, move.x);
     history.push({ state, logLen: logItems.length, last });
     const res = G.applyMove(state, move);
     addLog(mover, move, res);
     updateStatus(true);
+    showFloater(null);
 
-    // アニメーション：落下 → 連鎖の各段の消去 → 最終盤面
+    // 落下
+    const fall = state.h - base;
     const firstBoard = res.clears.length ? res.clears[0].before : res.state;
-    renderBoard(firstBoard, { drop: res.placed, last: res.placed });
-    await sleep(200);
+    renderBoard(firstBoard, { drop: res.placed, fall, dur: dropDuration(fall), last: res.placed });
+    await sleep(anim ? dropDuration(fall) * 0.74 : 60);
+    if (my !== token) return;
+    if (anim) dust(res.placed);
+    await sleep(anim ? 140 : 60);
+
+    // 連鎖の各段：消去 → 残りが落ちる
     for (let i = 0; i < res.clears.length; i++) {
       if (my !== token) return;
       const c = res.clears[i];
-      setMessage(`消去！${res.clears.length > 1 ? `（連鎖 ${i + 1}/${res.clears.length}）` : ""} 残り ${c.before.r - 1} 回`);
+      const n = res.clears.length;
+      setMessage(`<b>消去！</b>${n > 1 ? `（連鎖 ${i + 1}/${n}）` : ""} 残り ${c.before.r - 1} 回`);
       renderBoard(c.before, { clearing: c.cells });
-      await sleep(460);
+      bumpBudget(c.before.r - 1);
+      if (anim) burst(c.cells, c.before, i, n);
+      await sleep(anim ? 480 : 420);
+      if (my !== token) return;
+      const next = i + 1 < n ? res.clears[i + 1].before : res.state;
+      const moves = settleMoves(c.before, c.cells, next);
+      const maxFall = moves.reduce((m, s) => Math.max(m, s[2]), 0);
+      renderBoard(next, { settle: moves });
+      await sleep(anim && maxFall ? dropDuration(maxFall) + 60 : 120);
     }
     if (my !== token) return;
     state = res.state;
@@ -104,7 +379,10 @@
   function undo() {
     if (!history.length) return;
     token++;
+    Engine.cancel();
     busy = false;
+    thinking = false;
+    resultHidden = false;
     const pop = () => {
       const h = history.pop();
       state = h.state;
@@ -116,104 +394,198 @@
     if (settings.opp === "cpuR" || settings.opp === "cpuL") {
       while (history.length && isCpu(state.turn)) pop();
     }
+    $("fx").innerHTML = "";
     setMessage("1手戻しました。");
     refresh();
     maybeCpu();
+  }
+
+  const plain = (s) => ({ w: s.w, h: s.h, mode: s.mode, r: s.r, turn: s.turn, cols: s.cols.slice() });
+
+  function describeHow(res) {
+    if (res.level === "weak") return "よわい：直感で";
+    if (res.level === "normal") {
+      if (res.mistake) return "ふつう：うっかり";
+      return res.exact ? "ふつう：勝ちを見つけました" : `ふつう：${res.depth}手先まで読みました`;
+    }
+    if (res.exact) return res.winning ? "つよい：完全読みで CPU 必勝" : "つよい：完全読みで CPU 不利（粘ります）";
+    return `つよい：深さ ${res.depth} まで読みました`;
   }
 
   function maybeCpu() {
     if (G.winner(state) || !isCpu(state.turn)) return;
     const my = token;
     busy = true;
+    thinking = true;
     updateStatus();
-    setMessage(`CPU（${NAME[state.turn]}）が考えています…`);
-    setTimeout(() => {
-      if (my !== token) return;
-      const res = getSolver().chooseMove(state, { nodeBudget: 600000, timeMs: 900 });
-      if (my !== token) return;
-      busy = false;
-      const how = res.exact
-        ? (res.winning ? "完全読み：CPU 必勝" : "完全読み：CPU 不利（粘ります）")
-        : `深さ ${res.depth} まで読みました`;
-      play(res.move).then(() => { if (!G.winner(state) && !isCpu(state.turn)) setMessage(`CPU は ${describe(res.move)}（${how}）`); });
-    }, settings.opp === "cpuLR" ? 500 : 250);
+    refreshBoard();
+    const level = settings.level;
+    setMessage(`CPU（${NAME[state.turn]}・${G.LEVELS[level].name}）が考えています…`);
+    const t0 = performance.now();
+    const minDelay = settings.opp === "cpuLR" ? 600 : 420;
+    Engine.request({ type: "move", state: plain(state), level, opts: Engine.moveOpts(level) })
+      .then(async (res) => {
+        if (my !== token || !res) return;
+        const wait = minDelay - (performance.now() - t0);
+        if (wait > 0) await sleep(wait);
+        if (my !== token) return;
+        thinking = false;
+        updateStatus();
+        if (!reduced()) {
+          showFloater(res.move, true, state.turn, true);
+          await sleep(320);
+          if (my !== token) return;
+        }
+        busy = false;
+        const how = describeHow(res);
+        await play(res.move);
+        if (!G.winner(state) && !isCpu(state.turn) && !busy) setMessage(`CPU は ${describe(res.move)}（${how}）`);
+      })
+      .catch((err) => {
+        if (my !== token) return;
+        thinking = false;
+        busy = false;
+        console.error(err);
+        setMessage("CPU の思考でエラーが起きました：" + escapeHtml(err.message));
+        updateStatus();
+      });
   }
 
   function hint() {
-    if (busy) return;
+    if (busy || analyzing) return;
     if (G.winner(state)) { setMessage("対局は終わっています。"); return; }
-    const s = getSolver();
-    const res = s.tryWins(state.cols, state.r, state.turn, 3000000);
-    if (res === null) { setMessage("この局面は大きすぎて読み切れませんでした。"); return; }
-    const p = state.turn, winnerName = res ? NAME[p] : NAME[G.other(p)];
-    let msg = `完全読み：手番の${NAME[p]}が${res ? "必勝" : "必敗"}（${winnerName}の勝ち）。`;
-    if (res) {
-      const good = G.legalMoves(state).filter((mv) => {
-        const nx = G.applyCols(state.cols, state.h, state.r, mv.piece, mv.x);
-        return s.tryWins(nx.cols, nx.r, G.other(p), 3000000) === false;
-      });
-      msg += ` 勝ち手：${good.map(describe).join("、")}`;
-    }
-    setMessage(msg);
+    const my = token;
+    const snap = state;
+    analyzing = true;
+    updateStatus();
+    setMessage("完全読みで形勢を調べています…");
+    Engine.request({ type: "analyze", state: plain(snap), budget: 3000000 }).then((out) => {
+      analyzing = false;
+      updateStatus();
+      if (my !== token || !out || state !== snap) return;
+      if (out.result === null) { setMessage("この局面は大きすぎて読み切れませんでした。"); return; }
+      const p = snap.turn, winnerName = out.result ? NAME[p] : NAME[G.other(p)];
+      let msg = `完全読み：手番の${NAME[p]}が<b>${out.result ? "必勝" : "必敗"}</b>（${winnerName}の勝ち）。`;
+      if (out.result) msg += ` 勝ち手：${out.good.map(describe).join("、")}`;
+      setMessage(msg);
+    }).catch((err) => {
+      analyzing = false;
+      updateStatus();
+      setMessage("形勢判断でエラーが起きました：" + escapeHtml(err.message));
+    });
   }
 
-  // ---------------------------------------------------------------- 描画
+  // ================================================================ 盤面
+  function cellSize() {
+    const stage = $("stage");
+    const avail = Math.min(stage.clientWidth, 520);
+    const gap = settings.w >= 7 || avail < 380 ? 3 : 4;
+    const pad = avail < 380 ? 7 : 10;
+    const byW = Math.floor((avail - 2 * pad - gap * (settings.w - 1)) / settings.w);
+    const byH = Math.floor((Math.max(300, window.innerHeight * 0.58) - 2 * pad - gap * (settings.h - 1)) / settings.h);
+    return { size: Math.max(26, Math.min(68, byW, byH)), gap, pad };
+  }
+
+  function layoutBoard() {
+    if (!settings) return;
+    const { size, gap, pad } = cellSize();
+    const root = document.documentElement.style;
+    root.setProperty("--cell", size + "px");
+    root.setProperty("--gap", gap + "px");
+    root.setProperty("--pad", pad + "px");
+    // 浮かぶブロックは盤のマスの約半分の大きさ。縦 3 マス分が入る高さを盤の上に空ける
+    const fcell = Math.max(12, Math.round(size * 0.46));
+    root.setProperty("--fcell", fcell + "px");
+    root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + 24) + "px");
+    $("board").style.gridTemplateColumns = `repeat(${settings.w}, var(--cell))`;
+    refreshBoard();
+  }
+
   function buildBoard() {
     const b = $("board");
     b.innerHTML = "";
-    const size = Math.max(36, Math.min(64, Math.floor(420 / Math.max(settings.w, settings.h))));
-    document.documentElement.style.setProperty("--cell", size + "px");
-    b.style.gridTemplateColumns = `repeat(${settings.w}, var(--cell))`;
     for (let y = settings.h - 1; y >= 0; y--) {
       for (let x = 0; x < settings.w; x++) {
         const c = document.createElement("div");
         c.className = "cell";
         c.dataset.x = x;
         c.dataset.y = y;
+        c.setAttribute("role", "gridcell");
         b.appendChild(c);
       }
     }
-    b.onmousemove = (e) => {
+    layoutBoard();
+    const colOf = (e) => {
       const c = e.target.closest(".cell");
-      if (!c) return;
-      const x = +c.dataset.x;
-      if (x !== hoverCol) { hoverCol = x; refreshBoard(); }
+      return c ? +c.dataset.x : null;
     };
-    b.onmouseleave = () => { hoverCol = null; refreshBoard(); };
-    b.onclick = (e) => {
-      const c = e.target.closest(".cell");
-      if (!c) return;
-      hoverCol = +c.dataset.x;
+    b.onpointermove = (e) => {
+      if (e.pointerType !== "mouse" || !acceptsInput()) return;
+      const col = colOf(e);
+      if (col === null) return;
+      const x = leftFromColumn(col);
+      if (x !== cursorX) { cursorX = x; refreshBoard(); }
+    };
+    b.onpointerup = (e) => {
+      if (!acceptsInput()) return;
+      const col = colOf(e);
+      if (col === null) return;
+      const x = leftFromColumn(col);
+      // タッチ・ペンは1回目で位置を決め、同じ位置をもう1回で落とす
+      if (e.pointerType !== "mouse" && x !== cursorX) { cursorX = x; refreshBoard(); return; }
+      cursorX = x;
       const mv = currentMove();
       if (mv) play(mv);
     };
   }
 
-  function cellEl(x, y) {
+  /** 人間が操作できる状態か（CPU の手番・アニメーション中・決着後は受け付けない） */
+  const acceptsInput = () => !!state && !busy && !G.winner(state) && !isCpu(state.turn);
+
+  const pieceWidth = () => G.PIECES[sel[state.turn]].w;
+  const clampX = (x) => Math.max(0, Math.min(settings.w - pieceWidth(), x));
+  /** マウスの列を中心にブロックを置くときの左端 */
+  const leftFromColumn = (col) => clampX(col - Math.floor((pieceWidth() - 1) / 2));
+
+    function cellEl(x, y) {
     return $("board").children[(settings.h - 1 - y) * settings.w + x];
   }
 
-  /** 表示用の着手：カーソル列を中心に、盤内に収まるよう左端を決める */
+  /** 今の位置で落とす着手。位置が未定なら中央に置く */
   function currentMove() {
-    if (hoverCol === null) return null;
-    const id = sel[state.turn];
-    const pw = G.PIECES[id].w;
-    const x = Math.max(0, Math.min(settings.w - pw, hoverCol - Math.floor((pw - 1) / 2)));
-    return { piece: id, x };
+    if (cursorX === null) cursorX = Math.floor((settings.w - pieceWidth()) / 2);
+    cursorX = clampX(cursorX);
+    return { piece: sel[state.turn], x: cursorX };
   }
 
   function renderBoard(st, opts = {}) {
-    const b = $("board");
-    b.classList.toggle("hover-col", opts.hover != null);
+    const anim = !reduced();
     for (let x = 0; x < st.w; x++) {
       for (let y = 0; y < st.h; y++) {
         const el = cellEl(x, y);
         const o = st.owner[x][y];
         el.className = "cell" + (o ? " " + o : "");
+        el.style.removeProperty("--fall");
+        el.style.removeProperty("--dur");
       }
     }
     for (const [x, y] of opts.last || []) cellEl(x, y).classList.add("last");
-    for (const [x, y] of opts.drop || []) cellEl(x, y).classList.add("drop");
+    if (anim) {
+      for (const [x, y] of opts.drop || []) {
+        const el = cellEl(x, y);
+        el.style.setProperty("--fall", opts.fall);
+        el.style.setProperty("--dur", opts.dur + "ms");
+        void el.offsetWidth;
+        el.classList.add("drop");
+      }
+      for (const [x, y, f] of opts.settle || []) {
+        const el = cellEl(x, y);
+        el.style.setProperty("--fall", f);
+        el.style.setProperty("--dur", dropDuration(f) + "ms");
+        void el.offsetWidth;
+        el.classList.add("settle");
+      }
+    }
     for (const [x, y] of opts.clearing || []) cellEl(x, y).classList.add("clearing");
     if (opts.ghost) {
       for (const [x, y] of opts.ghost.cells) cellEl(x, y).classList.add("ghost", opts.ghost.owner);
@@ -221,27 +593,133 @@
     if (opts.badCols) {
       for (const x of opts.badCols) for (let y = 0; y < st.h; y++) if (!st.owner[x][y]) cellEl(x, y).classList.add("ghost-bad");
     }
-    if (opts.hover != null) {
-      for (let y = 0; y < st.h; y++) cellEl(opts.hover, y).classList.add("colhl");
+    for (const x of opts.hoverCols || []) for (let y = 0; y < st.h; y++) cellEl(x, y).classList.add("colhl");
+  }
+
+  let floaterKey = "";
+  /** 盤の上に「次に置くブロック」を浮かせて表示する。mv = null で隠す */
+  function showFloater(mv, ok, owner, cpu) {
+    const f = $("floater");
+    if (!mv) { f.classList.remove("show"); return; }
+    const pc = G.PIECES[mv.piece];
+    const key = mv.piece + owner;
+    if (key !== floaterKey) {
+      const box = $("floater-piece");
+      box.innerHTML = "";
+      box.style.gridTemplateColumns = `repeat(${pc.w}, var(--fcell))`;
+      for (let k = 0; k < pc.w * pc.h; k++) box.appendChild(document.createElement("i"));
+      floaterKey = key;
     }
+    const wrap = $("board-wrap").getBoundingClientRect();
+    const a = cellEl(mv.x, settings.h - 1).getBoundingClientRect();
+    const b = cellEl(mv.x + pc.w - 1, settings.h - 1).getBoundingClientRect();
+    f.style.width = (b.right - a.left) + "px";
+    f.style.transform = `translateX(${a.left - wrap.left}px)`;
+    f.classList.toggle("bad", !ok);
+    f.classList.toggle("cpu", !!cpu);
+    f.classList.remove("L", "R");
+    f.classList.add(owner, "show");
   }
 
   function refreshBoard() {
-    if (busy) return;
+    if (busy && !thinking) return;
     const opts = { last };
-    const over = G.winner(state);
-    if (!over && !isCpu(state.turn)) {
+    const human = acceptsInput();
+    $("board").classList.toggle("idle", !human);
+    if (human) {
+      // 今の位置で落としたときに止まる場所をゴーストで示す。置けない列は赤くする
       const mv = currentMove();
-      if (mv) {
-        opts.hover = hoverCol;
-        const cells = G.previewCells(state, mv);
-        if (cells) opts.ghost = { cells, owner: state.turn };
-        else opts.badCols = Array.from({ length: G.PIECES[mv.piece].w }, (_, i) => mv.x + i);
-      }
+      const pw = G.PIECES[mv.piece].w;
+      opts.hoverCols = Array.from({ length: pw }, (_, i) => mv.x + i);
+      const cells = G.previewCells(state, mv);
+      if (cells) opts.ghost = { cells, owner: state.turn };
+      else opts.badCols = opts.hoverCols;
+      renderBoard(state, opts);
+      showFloater(mv, !!cells, state.turn);
+    } else {
+      renderBoard(state, opts);
+      showFloater(null);
     }
-    renderBoard(state, opts);
   }
 
+  // ================================================================ エフェクト
+  function centerOf(x, y) {
+    const fx = $("fx").getBoundingClientRect();
+    const r = cellEl(x, y).getBoundingClientRect();
+    return [r.left + r.width / 2 - fx.left, r.top + r.height / 2 - fx.top, r.width];
+  }
+
+  function spawn(cls, left, top, style) {
+    const el = document.createElement("span");
+    el.className = cls;
+    el.style.left = left + "px";
+    el.style.top = top + "px";
+    for (const k in style) el.style.setProperty(k, style[k]);
+    $("fx").appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+    return el;
+  }
+
+  const colorOf = (o) => (o === "R" ? "var(--R-hi)" : o === "L" ? "var(--L-hi)" : "#fff");
+
+  function burst(cells, board, i, n) {
+    for (const [x, y] of cells) {
+      const [cx, cy, size] = centerOf(x, y);
+      spawn("ring", cx, cy, {});
+      for (let k = 0; k < 7; k++) {
+        const ang = Math.random() * Math.PI * 2, dist = size * (0.6 + Math.random() * 1.1);
+        spawn("spark", cx, cy, {
+          "--dx": Math.cos(ang) * dist + "px",
+          "--dy": Math.sin(ang) * dist - size * 0.3 + "px",
+          "--rot": Math.round(Math.random() * 720 - 360) + "deg",
+          background: k % 3 === 0 ? "#fff6cf" : colorOf(board.owner[x][y]),
+        });
+      }
+    }
+    const pop = document.createElement("div");
+    pop.className = "popup";
+    pop.innerHTML = n > 1 ? `連鎖 ${i + 1}<small>CHAIN</small>` : `消去！<small>CLEAR</small>`;
+    $("fx").appendChild(pop);
+    setTimeout(() => pop.remove(), 950);
+  }
+
+  function dust(cells) {
+    const minY = Math.min(...cells.map((c) => c[1]));
+    for (const [x, y] of cells) {
+      if (y !== minY) continue;
+      const [cx, cy, size] = centerOf(x, y);
+      for (const d of [-1, 1]) {
+        spawn("dust", cx + d * size * 0.3, cy + size * 0.48, { "--dx": d * size * 0.45 + "px", "--dy": -size * 0.12 + "px", "--rot": "0deg" });
+      }
+    }
+  }
+
+  function bumpBudget(n) {
+    const el = $("budget");
+    el.textContent = n;
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+  }
+
+  function confetti(winner) {
+    const box = $("confetti");
+    box.innerHTML = "";
+    if (reduced()) return;
+    const colors = winner === "L" ? ["var(--L)", "var(--L-hi)", "#fff", "#ffd86b"] : ["var(--R)", "var(--R-hi)", "#fff", "#ffd86b"];
+    for (let k = 0; k < 46; k++) {
+      const i = document.createElement("i");
+      i.style.left = Math.random() * 100 + "%";
+      i.style.background = colors[k % colors.length];
+      i.style.setProperty("--dx", Math.round(Math.random() * 120 - 60) + "px");
+      i.style.setProperty("--rot", Math.round(Math.random() * 900 - 450) + "deg");
+      i.style.setProperty("--d", (Math.random() * 0.5).toFixed(2) + "s");
+      i.style.setProperty("--t", (1.4 + Math.random() * 1.2).toFixed(2) + "s");
+      box.appendChild(i);
+    }
+  }
+
+  // ================================================================ パネル
   function buildPieces() {
     for (const p of ["L", "R"]) {
       const box = $("pieces-" + p);
@@ -251,16 +729,17 @@
         const btn = document.createElement("button");
         btn.className = "piece-btn";
         btn.dataset.piece = id;
-        btn.title = pc.name;
+        btn.title = `${pc.name}（キー ${KEYS[i]}）`;
+        btn.setAttribute("aria-label", pc.name);
         const mini = document.createElement("div");
         mini.className = "mini";
-        mini.style.gridTemplateColumns = `repeat(${pc.w}, 9px)`;
+        mini.style.gridTemplateColumns = `repeat(${pc.w}, auto)`;
         for (let k = 0; k < pc.w * pc.h; k++) mini.appendChild(document.createElement("i"));
         const label = document.createElement("span");
         label.textContent = pc.name;
         const key = document.createElement("span");
         key.className = "key";
-        key.textContent = `[${KEYS[i]}]`;
+        key.textContent = KEYS[i];
         btn.append(mini, label, key);
         btn.onclick = () => { if (state.turn === p) { sel[p] = id; refresh(); } };
         box.appendChild(btn);
@@ -268,27 +747,39 @@
     }
   }
 
+  function whoLabel(p) {
+    if (isCpu(p)) return `CPU・${levelName()}`;
+    return settings.opp === "human" ? "人間" : "あなた";
+  }
+
   function updateStatus(moving = false) {
     const over = G.winner(state);
     const t = $("turn");
+    const turnColor = over && !moving ? over : state.turn;
+    document.documentElement.style.setProperty("--turn", `var(--${turnColor})`);
     if (over && !moving) {
-      t.textContent = `${NAME[over]}の勝ち`;
+      t.innerHTML = `${NAME[over]}の勝ち`;
       t.className = "turn " + over;
     } else {
-      t.textContent = `手番：${NAME[state.turn]}${isCpu(state.turn) ? "（CPU）" : ""}`;
-      t.className = "turn " + state.turn;
+      const p = state.turn;
+      const sub = isCpu(p)
+        ? (thinking ? `<small>CPU 思考中</small><span class="dots"><i></i><i></i><i></i></span>` : "<small>CPU</small>")
+        : `<small>${settings.opp === "human" ? "" : "あなた"}</small>`;
+      t.innerHTML = `${NAME[p]}の番 ${sub}`;
+      t.className = "turn " + p;
     }
-    $("budget").textContent = state.r;
+    if (!moving) $("budget").textContent = state.r;
     for (const p of ["L", "R"]) {
       $("player-" + p).classList.toggle("active", !over && state.turn === p);
-      $("who-" + p).textContent = isCpu(p) ? "CPU" : "人間";
+      $("who-" + p).textContent = whoLabel(p);
       for (const btn of $("pieces-" + p).children) {
         btn.classList.toggle("selected", sel[p] === btn.dataset.piece);
-        btn.disabled = over || state.turn !== p || isCpu(p) || busy;
+        btn.disabled = !!over || state.turn !== p || isCpu(p) || busy;
       }
     }
     $("btn-undo").disabled = !history.length;
-    $("btn-hint").disabled = busy || !!over;
+    $("rb-undo").disabled = !history.length;
+    $("btn-hint").disabled = busy || analyzing || !!over;
   }
 
   function refresh() {
@@ -296,16 +787,40 @@
     refreshBoard();
     renderLog();
     const over = G.winner(state);
-    const ov = $("overlay");
-    if (over) {
-      ov.innerHTML = `<div>${NAME[over]}の勝ち！<br><small>${NAME[state.turn]}は置ける手がありません</small></div>`;
-      ov.classList.remove("hidden");
+    const ov = $("result");
+    if (over && !resultHidden) {
+      const wasHidden = ov.classList.contains("hidden");
+      const loser = state.turn;
+      const vsCpu = settings.opp === "cpuR" || settings.opp === "cpuL";
+      let title = `${NAME[over]}の勝ち！`, kicker = "対局終了";
+      if (vsCpu) {
+        title = isCpu(over) ? "CPU の勝ち" : "あなたの勝ち！";
+        kicker = `${NAME[over]}の勝ち・CPU（${levelName()}）${isCpu(over) ? "に負けました" : "に勝ちました"}`;
+      } else if (settings.opp === "cpuLR") kicker = `CPU 同士（${levelName()}）`;
+      $("result-kicker").textContent = kicker;
+      $("result-title").textContent = title;
+      $("result-sub").textContent = `${NAME[loser]}は置ける手がありません。`;
+      $("rs-moves").textContent = logItems.length;
+      $("rs-clears").textContent = logItems.reduce((s, it) => s + it.clears, 0);
+      $("rs-r").textContent = state.r;
+      ov.className = "result " + over;
+      // 紙吹雪は人間が勝ったとき（と2人対戦・観戦）だけ
+      if (wasHidden) {
+        if (vsCpu && isCpu(over)) $("confetti").innerHTML = "";
+        else confetti(over);
+      }
     } else {
       ov.classList.add("hidden");
+      $("confetti").innerHTML = "";
+      if (over) setMessage(`${NAME[over]}の勝ちです。<button class="link" data-show-result>結果を見る</button>`);
     }
   }
 
   function setMessage(html) { $("message").innerHTML = html; }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
 
   function describe(mv) {
     const pc = G.PIECES[mv.piece];
@@ -314,38 +829,59 @@
   }
 
   function addLog(p, mv, res) {
-    let text = `${NAME[p]}：${describe(mv)}`;
-    if (res.clears.length) text += ` <span class="clr">消去${res.clears.length > 1 ? "×" + res.clears.length : ""}（r→${res.state.r}）</span>`;
-    logItems.push({ p, text });
+    let html = `<span class="who-tag">${NAME[p]}</span> ${describe(mv)}`;
+    const n = res.clears.length;
+    if (n) html += ` <span class="clr">消去${n > 1 ? "×" + n : ""} r→${res.state.r}</span>`;
+    logItems.push({ p, html, clears: n });
   }
 
   function renderLog() {
     const ol = $("log");
-    ol.innerHTML = logItems.map((it) => `<li class="${it.p}">${it.text}</li>`).join("");
+    ol.innerHTML = logItems.map((it, i) => `<li class="${it.p}"><span class="n">${i + 1}</span><span class="t">${it.html}</span></li>`).join("");
     ol.scrollTop = ol.scrollHeight;
+    $("log-empty").hidden = logItems.length > 0;
   }
 
-  // ---------------------------------------------------------------- キーボード
+  // ================================================================ キーボード
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, select")) return;
-    if (e.key === "z" || e.key === "Z") { undo(); return; }
-    if (busy || G.winner(state) || isCpu(state.turn)) return;
+    const tgt = e.target instanceof Element ? e.target : null;
+    if (tgt && tgt.matches("input, select, textarea")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (k === "Backspace") { undo(); e.preventDefault(); return; }
+    const handled = ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Enter", " ", "z", "Z", "x", "X", ...KEYS];
+    if (!handled.includes(k)) return;
+    if ((k === "Enter" || k === " ") && tgt && tgt.matches("button, a")) return;
+    e.preventDefault();
+    if (!acceptsInput()) return; // CPU の手番やアニメーション中は受け付けない
     const p = state.turn, list = G.piecesFor(settings.mode, p);
-    const i = KEYS.indexOf(e.key);
-    if (i >= 0 && i < list.length) { sel[p] = list[i]; refresh(); return; }
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      const d = e.key === "ArrowLeft" ? -1 : 1;
-      hoverCol = hoverCol === null ? Math.floor(settings.w / 2) : Math.max(0, Math.min(settings.w - 1, hoverCol + d));
-      refreshBoard();
-      e.preventDefault();
-    } else if (e.key === "Enter" || e.key === " ") {
+    const select = (id) => { sel[p] = id; currentMove(); refresh(); };
+    const i = KEYS.indexOf(k);
+    if (i >= 0) { if (i < list.length) select(list[i]); return; }
+    if (k === "ArrowUp" || k === "x" || k === "X" || k === "z" || k === "Z") {
+      const d = k === "z" || k === "Z" ? -1 : 1;
+      select(list[(list.indexOf(sel[p]) + d + list.length) % list.length]);
+    } else if (k === "ArrowLeft" || k === "ArrowRight") {
       const mv = currentMove();
-      if (mv) play(mv);
-      e.preventDefault();
+      cursorX = clampX(mv.x + (k === "ArrowLeft" ? -1 : 1));
+      refreshBoard();
+    } else {
+      play(currentMove());
     }
   });
 
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutBoard, 80);
+  });
+
+  Engine.spawn();
+  Bgm.init();
   initSettingsUI();
   settings = readSettings();
   newGame();
+
+  // 動作確認用（コンソールから状態を見るため）
+  window.BlockDropApp = { get state() { return state; }, get settings() { return settings; }, engine: Engine, bgm: Bgm, play };
 })();

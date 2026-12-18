@@ -3,87 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>ブロック落とし（消去予算つき）</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>ブロック落とし <small>消去予算つき・通常プレイ</small></h1>
-    <p class="lead">交互にブロックを落とします。縦か横に4マス以上そろうと消えて、残り消去回数 r が1減ります。<strong>置ける手がなくなった人の負け</strong>です。</p>
-  </header>
-
-  <main>
-    <section class="panel settings" aria-label="設定">
-      <h2>設定</h2>
-      <div class="row">
-        <label>幅 <select id="opt-w"></select></label>
-        <label>高さ <select id="opt-h"></select></label>
-        <label>消去予算 r <input id="opt-r" type="number" min="0" max="99" value="1"></label>
-      </div>
-      <fieldset>
-        <legend>モード</legend>
-        <label><input type="radio" name="mode" value="partizan" checked> 非不偏（左: 縦・正方形／右: 横・正方形）</label>
-        <label><input type="radio" name="mode" value="impartial"> 不偏（両者: 縦・横・正方形）</label>
-      </fieldset>
-      <div class="row">
-        <label>対戦
-          <select id="opt-opp">
-            <option value="human">2人で対戦</option>
-            <option value="cpuR" selected>CPU が右</option>
-            <option value="cpuL">CPU が左</option>
-            <option value="cpuLR">CPU 同士（観戦）</option>
-          </select>
-        </label>
-        <label>先手
-          <select id="opt-first">
-            <option value="L">左</option>
-            <option value="R">右</option>
-          </select>
-        </label>
-      </div>
-      <button id="btn-new" class="primary">この設定で新しく始める</button>
-    </section>
-
-    <section class="play">
-      <div class="status">
-        <div id="turn" class="turn"></div>
-        <div class="budget">残り消去 <span id="budget">0</span> 回</div>
-      </div>
-
-      <div class="players">
-        <div class="player L" id="player-L">
-          <div class="pname"><span class="dot L"></span>左 <span class="who" id="who-L"></span></div>
-          <div class="pieces" id="pieces-L"></div>
-        </div>
-        <div class="player R" id="player-R">
-          <div class="pname"><span class="dot R"></span>右 <span class="who" id="who-R"></span></div>
-          <div class="pieces" id="pieces-R"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i class="L"></i><i class="L"></i><i class="R"></i><i></i><i class="L"></i><i class="R"></i><i class="R"></i><i class="R"></i><i class="L"></i></span>
+        <div>
+          <h1>ブロック落とし</h1>
+          <p class="subtitle">消去予算つき・通常プレイ</p>
         </div>
       </div>
+      <p class="lead">交互にブロックを落とします。縦か横に4マス以上そろうと消えて、残り消去回数 <var>r</var> が1減ります。<strong>置ける手がなくなった人の負け</strong>です。</p>
+    </header>
 
-      <div class="board-wrap">
-        <div id="board" class="board" role="grid" aria-label="盤面"></div>
-        <div id="overlay" class="overlay hidden"></div>
-      </div>
+    <main class="layout">
+      <section class="stage" id="stage" aria-label="対局">
+        <div class="scorebar">
+          <div class="player L" id="player-L">
+            <div class="pname">
+              <span class="chip" aria-hidden="true"></span>
+              <span class="side">左</span>
+              <span class="who" id="who-L"></span>
+              <span class="turn-badge">手番</span>
+            </div>
+            <div class="pieces" id="pieces-L" role="group" aria-label="左のブロック"></div>
+          </div>
 
-      <div class="message" id="message">&nbsp;</div>
+          <div class="center-stat">
+            <div id="turn" class="turn" aria-live="polite"></div>
+            <div class="budget" title="残り消去回数 r">
+              <span class="label">残り消去</span>
+              <span class="num" id="budget">0</span>
+              <span class="unit">回</span>
+            </div>
+          </div>
 
-      <div class="controls">
-        <button id="btn-undo">1手戻す</button>
-        <button id="btn-restart">リスタート</button>
-        <button id="btn-hint">形勢を調べる</button>
-      </div>
+          <div class="player R" id="player-R">
+            <div class="pname">
+              <span class="chip" aria-hidden="true"></span>
+              <span class="side">右</span>
+              <span class="who" id="who-R"></span>
+              <span class="turn-badge">手番</span>
+            </div>
+            <div class="pieces" id="pieces-R" role="group" aria-label="右のブロック"></div>
+          </div>
+        </div>
 
-      <p class="keys">操作：列にマウスを合わせるとプレビュー、クリックで落とす。キーボードは ← → で列、1/2/3 でブロック、Enter で落とす、Z で1手戻す。</p>
-    </section>
+        <div class="level-bar" id="level-bar">
+          <span class="level-label" id="level-label">CPU の強さ</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="level-label">
+            <label><input type="radio" name="level" value="weak"><span>よわい</span></label>
+            <label><input type="radio" name="level" value="normal"><span>ふつう</span></label>
+            <label><input type="radio" name="level" value="strong" checked><span>つよい</span></label>
+          </div>
+          <span class="level-desc" id="level-desc"></span>
+        </div>
 
-    <section class="panel log" aria-label="棋譜">
-      <h2>棋譜</h2>
-      <ol id="log"></ol>
-    </section>
-  </main>
+        <div class="board-wrap" id="board-wrap">
+          <div class="spawn" aria-hidden="true"><div class="floater" id="floater"><div class="floater-piece" id="floater-piece"></div><span class="floater-arrow"></span></div></div>
+          <div id="board" class="board" role="grid" aria-label="盤面"></div>
+          <div id="fx" class="fx" aria-hidden="true"></div>
+          <div id="result" class="result hidden" role="dialog" aria-modal="false" aria-labelledby="result-title">
+            <div class="confetti" id="confetti" aria-hidden="true"></div>
+            <div class="result-card">
+              <div class="result-kicker" id="result-kicker">対局終了</div>
+              <div class="result-title" id="result-title"></div>
+              <div class="result-sub" id="result-sub"></div>
+              <dl class="result-stats">
+                <div><dt>手数</dt><dd id="rs-moves">0</dd></div>
+                <div><dt>消去</dt><dd id="rs-clears">0</dd></div>
+                <div><dt>残り r</dt><dd id="rs-r">0</dd></div>
+              </dl>
+              <div class="result-actions">
+                <button id="rb-again" class="primary">もう一度</button>
+                <button id="rb-undo">1手戻す</button>
+                <button id="rb-view" class="ghost">盤面を見る</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <footer>ルールの正式な定義は <a href="../RULES.md">RULES.md</a>。遊び方は <a href="README.md">game/README.md</a>。</footer>
+        <div class="message" id="message" aria-live="polite">&nbsp;</div>
+
+        <div class="controls">
+          <button id="btn-undo" title="1手戻す（Backspace）"><span class="ico" aria-hidden="true">↶</span>1手戻す</button>
+          <button id="btn-restart"><span class="ico" aria-hidden="true">↻</span>リスタート</button>
+          <button id="btn-hint"><span class="ico" aria-hidden="true">◎</span>形勢を調べる</button>
+        </div>
+
+        <div class="keys" id="keys">
+          <div class="keys-title">キーボード操作</div>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd><span>ブロックを左右に動かす</span></li>
+            <li><kbd>↓</kbd><span>真下に落とす（<kbd>Enter</kbd><kbd>Space</kbd> も可）</span></li>
+            <li class="multi"><kbd>↑</kbd><kbd>X</kbd><span>次の種類</span><kbd>Z</kbd><span>前の種類</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>直接選ぶ</span></li>
+            <li><kbd>Backspace</kbd><span>1手戻す</span></li>
+          </ul>
+          <p class="keys-mouse">マウス：列に合わせてクリック。タッチ：1回目で位置を決め、同じ列をもう1回で落とす。</p>
+        </div>
+      </section>
+
+      <section class="panel settings" aria-labelledby="settings-h">
+        <h2 id="settings-h">設定</h2>
+        <div class="field-row">
+          <label class="field">幅<select id="opt-w"></select></label>
+          <label class="field">高さ<select id="opt-h"></select></label>
+          <label class="field"><span>消去予算 <var>r</var></span><input id="opt-r" type="number" min="0" max="99" value="1" inputmode="numeric"></label>
+        </div>
+        <fieldset class="field">
+          <legend>モード</legend>
+          <div class="choice">
+            <label><input type="radio" name="mode" value="partizan" checked><span><b>非不偏</b><small>左：縦・正方形／右：横・正方形</small></span></label>
+            <label><input type="radio" name="mode" value="impartial"><span><b>不偏</b><small>両者：縦・横・正方形</small></span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <label class="field grow">対戦
+            <select id="opt-opp">
+              <option value="human">2人で対戦</option>
+              <option value="cpuR" selected>CPU が右</option>
+              <option value="cpuL">CPU が左</option>
+              <option value="cpuLR">CPU 同士（観戦）</option>
+            </select>
+          </label>
+          <label class="field">先手
+            <select id="opt-first">
+              <option value="L">左</option>
+              <option value="R">右</option>
+            </select>
+          </label>
+        </div>
+        <button id="btn-new" class="primary wide">この設定で新しく始める</button>
+        <div class="sound">
+          <h3>サウンド</h3>
+          <div class="field-row">
+            <label class="field grow">BGM
+              <select id="opt-bgm">
+                <option value="off">オフ</option>
+                <option value="1">BGM 1</option>
+                <option value="2">BGM 2</option>
+                <option value="3">BGM 3</option>
+              </select>
+            </label>
+            <label class="field grow"><span>音量 <output id="vol-out" for="opt-vol">50</output></span>
+              <input id="opt-vol" type="range" min="0" max="100" step="5" value="50">
+            </label>
+          </div>
+          <p class="bgm-note" id="bgm-note" aria-live="polite"></p>
+        </div>
+        <p class="engine" id="engine-status"></p>
+      </section>
+
+      <section class="panel log" aria-labelledby="log-h">
+        <h2 id="log-h">棋譜</h2>
+        <ol id="log"></ol>
+        <p class="log-empty" id="log-empty">まだ手はありません。</p>
+      </section>
+    </main>
+
+    <footer>ルールの正式な定義は <a href="../RULES.md">RULES.md</a>。遊び方は <a href="README.md">game/README.md</a>。</footer>
+  </div>
 
   <script src="logic.js"></script>
   <script src="app.js"></script>

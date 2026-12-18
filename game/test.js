@@ -287,5 +287,182 @@ test("CPU：大きい盤面（7×7）では時間制限つき探索で合法手�
   assert.ok(res.depth >= 1);
 });
 
+// ---------------------------------------------------------------------------
+// CPU の強さ（よわい・ふつう・つよい）
+// ---------------------------------------------------------------------------
+
+/** 再現できる乱数（mulberry32） */
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** 2つの CPU（強さ指定）を対局させ、勝者を返す。各手の合法性も確かめる。 */
+function playOut(w, h, r, mode, first, levelL, levelR, rand, check) {
+  const solvers = { L: new G.Solver(w, h, mode), R: new G.Solver(w, h, mode) };
+  const lv = { L: levelL, R: levelR };
+  let s = G.createGame({ width: w, height: h, r, mode, first });
+  for (let ply = 0; ply < 500; ply++) {
+    const win = G.winner(s);
+    if (win) return win;
+    const res = solvers[s.turn].chooseMoveLevel(s, lv[s.turn], { random: rand, timeMs: 200, nodeBudget: 300000 });
+    if (check) check(s, res);
+    assert.ok(G.isLegal(s, res.move), `illegal ${JSON.stringify(res.move)}`);
+    s = G.applyMove(s, res.move).state;
+  }
+  throw new Error("game did not end");
+}
+
+test("よわい：いろいろな盤面・モードで合法手しか打たない（300 局）", () => {
+  const rand = rng(1);
+  let moves = 0;
+  for (let g = 0; g < 300; g++) {
+    const w = 3 + (g % 5), h = 3 + ((g * 3) % 5), mode = g % 2 ? "impartial" : "partizan";
+    playOut(w, h, g % 4, mode, g % 3 ? "L" : "R", "weak", "weak", rand, (s, res) => {
+      moves++;
+      assert.strictEqual(res.level, "weak");
+      assert.ok(G.legalMoves(s).some((m) => m.piece === res.move.piece && m.x === res.move.x));
+    });
+  }
+  assert.ok(moves > 1000);
+});
+
+test("よわい：ほぼランダムだが、即勝ちの手はランダムより高い確率で選ぶ", () => {
+  // ランダム対局から「即勝ちの手と、そうでない手が両方ある」局面を集める
+  const rand = rng(7), positions = [];
+  for (let g = 0; g < 400 && positions.length < 40; g++) {
+    let s = G.createGame({ width: 4, height: 4, r: 1, mode: "impartial" });
+    while (!G.winner(s)) {
+      const info = G.quickScan(s);
+      const k = info.filter((c) => c.immediateWin).length;
+      if (k > 0 && k <= info.length / 3) { positions.push({ s, frac: k / info.length }); break; }
+      const ms = G.legalMoves(s);
+      s = G.applyMove(s, ms[Math.floor(rand() * ms.length)]).state;
+    }
+  }
+  assert.ok(positions.length >= 20, "test positions");
+  const solver = new G.Solver(4, 4, "impartial");
+  let hit = 0, expectRandom = 0, trials = 0;
+  for (const { s, frac } of positions) {
+    for (let t = 0; t < 25; t++) {
+      const res = solver.chooseMoveLevel(s, "weak", { random: rand });
+      const nx = G.applyMove(s, res.move).state;
+      if (G.legalMoves(nx).length === 0) hit++;
+      expectRandom += frac;
+      trials++;
+    }
+  }
+  // 一様ランダムなら expectRandom/trials（1/3 以下）。よわいは半分以上の確率で即勝ちを拾うので明らかに上回る
+  assert.ok(hit / trials > 0.5, `hit rate ${hit / trials}`);
+  assert.ok(hit / trials > expectRandom / trials + 0.2);
+  // ただし毎回ではない（よわいので取りこぼす）
+  assert.ok(hit < trials, "weak should sometimes miss");
+});
+
+test("ふつう：合法手だけを打ち、即勝ちの手があれば必ず選ぶ", () => {
+  const rand = rng(11);
+  let wins = 0;
+  for (let g = 0; g < 60; g++) {
+    const w = 3 + (g % 4), mode = g % 2 ? "impartial" : "partizan";
+    playOut(w, w, g % 3, mode, "L", "normal", "weak", rand, (s, res) => {
+      if (res.level !== "normal") return;
+      const info = G.quickScan(s);
+      if (info.some((c) => c.immediateWin)) {
+        wins++;
+        const nx = G.applyMove(s, res.move).state;
+        assert.strictEqual(G.legalMoves(nx).length, 0, "normal missed an immediate win");
+      }
+    });
+  }
+  assert.ok(wins > 10);
+});
+
+test("ふつう：ときどきミスをする（ミス率 0 なら起きず、既定では起きる）", () => {
+  const s = G.createGame({ width: 5, height: 5, r: 1, mode: "partizan" });
+  const solver = new G.Solver(5, 5, "partizan");
+  const rand = rng(3);
+  let mistakes = 0;
+  for (let t = 0; t < 100; t++) if (solver.chooseMoveLevel(s, "normal", { random: rand, timeMs: 50 }).mistake) mistakes++;
+  assert.ok(mistakes > 5 && mistakes < 40, `mistakes ${mistakes}`);
+  for (let t = 0; t < 30; t++) assert.ok(!solver.chooseMoveLevel(s, "normal", { random: rand, timeMs: 50, mistakeRate: 0 }).mistake);
+});
+
+test("つよい：小さい盤面の必勝局面では勝ちを逃さない（3×3・4×4 のランダム局面）", () => {
+  const rand = rng(5);
+  let checked = 0;
+  for (const [n, mode] of [[3, "partizan"], [3, "impartial"], [4, "partizan"], [4, "impartial"]]) {
+    const oracle = new G.Solver(n, n, mode);
+    const cpu = new G.Solver(n, n, mode);
+    for (let g = 0; g < 40; g++) {
+      let s = G.createGame({ width: n, height: n, r: g % 5, mode, first: g % 2 ? "L" : "R" });
+      while (!G.winner(s)) {
+        if (oracle.wins(s.cols, s.r, s.turn)) {
+          const res = cpu.chooseMoveLevel(s, "strong", { random: rand });
+          assert.strictEqual(res.level, "strong");
+          assert.ok(res.exact && res.winning);
+          const nx = G.applyMove(s, res.move).state;
+          assert.strictEqual(oracle.wins(nx.cols, nx.r, nx.turn), false, "strong let a win slip");
+          checked++;
+        }
+        const ms = G.legalMoves(s);
+        s = G.applyMove(s, ms[Math.floor(rand() * ms.length)]).state;
+      }
+    }
+  }
+  assert.ok(checked > 200, `checked ${checked}`);
+});
+
+test("つよい：5×5 非不偏 r=1（左の必勝）で左を持てば、よわい・ふつう相手に全勝", () => {
+  const rand = rng(9);
+  for (const opp of ["weak", "normal"]) {
+    for (const first of ["L", "R"]) {
+      for (let g = 0; g < 3; g++) {
+        assert.strictEqual(playOut(5, 5, 1, "partizan", first, "strong", opp, rand), "L", `${opp} first=${first}`);
+      }
+    }
+  }
+});
+
+test("強さの順序：ふつうはよわいに、つよいはふつうに勝ち越す（4×4 不偏 r=2、先後入れ替え）", () => {
+  const rand = rng(13);
+  const score = (a, b, games) => {
+    let aw = 0;
+    for (let g = 0; g < games; g++) {
+      const aSide = g % 2 ? "L" : "R";
+      const win = playOut(4, 4, 2, "impartial", g % 4 < 2 ? "L" : "R",
+        aSide === "L" ? a : b, aSide === "L" ? b : a, rand);
+      if (win === aSide) aw++;
+    }
+    return aw / games;
+  };
+  const nw = score("normal", "weak", 40), sn = score("strong", "normal", 40);
+  assert.ok(nw > 0.55, `normal vs weak ${nw}`);
+  assert.ok(sn >= 0.5, `strong vs normal ${sn}`);
+});
+
+test("handleCpuRequest（Worker とメインスレッド共通）：強さ別の手と形勢判断を返す", () => {
+  const cache = new Map();
+  const s = G.createGame({ width: 3, height: 3, r: 2, mode: "partizan", first: "L" });
+  const st = { w: s.w, h: s.h, mode: s.mode, r: s.r, turn: s.turn, cols: s.cols };
+  for (const level of ["weak", "normal", "strong"]) {
+    const res = G.handleCpuRequest({ type: "move", state: st, level, opts: { random: rng(2) } }, cache);
+    assert.strictEqual(res.level, level);
+    assert.ok(G.isLegal(s, res.move));
+  }
+  const a = G.handleCpuRequest({ type: "analyze", state: st }, cache);
+  assert.strictEqual(a.result, true); // 3×3 非不偏は L の勝ち
+  assert.ok(a.good.length > 0);
+  // ふつう・よわいは完全読み用のソルバーと別のものを使う
+  assert.ok(cache.has("3x3:partizan:exact") && cache.has("3x3:partizan:light"));
+  // 結果は構造化複製できる（postMessage で送れる）
+  assert.deepStrictEqual(structuredClone(a), a);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
