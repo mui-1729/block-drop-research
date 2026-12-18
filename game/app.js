@@ -642,7 +642,11 @@
       }
     }
     busy = false;
-    if (!res.clears.length) setMessage("&nbsp;");
+    if (res.clears.length) {
+      const lines = res.clears.reduce((s, c) => s + c.lines, 0);
+      const chain = res.clears.length > 1 ? `（${res.clears.length}連鎖）` : "";
+      setMessage(`${NAME[mover]}が${lines}ライン消しました${chain}。残り消去 ${res.state.r} 回。`);
+    } else setMessage("&nbsp;");
     refresh();
     maybeCpu();
   }
@@ -749,6 +753,8 @@
   }
 
   // ================================================================ 盤面
+  // マスの最小の大きさ。背の低い画面（スマホの横向きなど）でも盤が上下にはみ出さないよう小さめにする
+  const MIN_CELL = 16;
   function cellSize() {
     const arena = $("arena");
     const W = arena.clientWidth, H = arena.clientHeight;
@@ -759,7 +765,7 @@
     // 高さ方向は、盤の上に浮かぶブロックの領域（約 1.25 マス + 余白）も入れる
     const under = $("under-board") ? $("under-board").offsetHeight + 6 : 0;   // 盤の下（ヒント表・設定バー）
     const byH = (H - 2 * pad - gap * (settings.h - 1) - 30 - under) / (settings.h + 1.25);
-    return { size: Math.floor(Math.max(24, Math.min(120, byW, byH))), gap, pad };
+    return { size: Math.floor(Math.max(MIN_CELL, Math.min(120, byW, byH))), gap, pad };
   }
 
   function layoutBoard() {
@@ -770,9 +776,9 @@
     // 盤の下（ヒント・設定バー）は幅によって折り返すので、はみ出したら少しずつ小さくする
     const arena = $("arena"), wrap = $("board-wrap");
     let cur = size;
-    for (let i = 0; i < 6 && cur > 24 && wrap.offsetHeight > arena.clientHeight; i++) {
+    for (let i = 0; i < 6 && cur > MIN_CELL && wrap.offsetHeight > arena.clientHeight; i++) {
       const over = wrap.offsetHeight - arena.clientHeight;
-      cur = Math.max(24, cur - Math.ceil(over / (settings.h + 1.25)) - 1);
+      cur = Math.max(MIN_CELL, cur - Math.ceil(over / (settings.h + 1.25)) - 1);
       applyCellSize(cur, gap, pad);
     }
     refreshBoard();
@@ -1042,7 +1048,7 @@
       rail.innerHTML = "";
       rail.classList.add("idle");
       const over = G.winner(state);
-      info.innerHTML = `<span class="hint-tag">ヒント</span> ${over ? "対局は終わりました。" : isCpu(state.turn) ? "相手（CPU）の番です。あなたの番になると表示します。" : ""}`;
+      info.innerHTML = `<span class="hint-tag">ヒント</span> ${over ? "対局は終わりました。" : settings.opp === "cpuLR" ? "CPU 同士の対局では出しません。" : isCpu(state.turn) ? "CPU の番です。あなたの番になると出します。" : ""}`;
       return;
     }
     const h = currentHint();
@@ -1097,8 +1103,8 @@
     }
     const cnt = (e) => h.moves.filter((m) => m.eval === e).length;
     parts.push(`<span class="counts"><i class="ev-win">○${cnt("win")}</i><i class="ev-lose">×${cnt("lose")}</i>${cnt("unknown") ? `<i class="ev-unknown">?${cnt("unknown")}</i>` : ""}</span>`);
-    if (!h.complete) parts.push(`<small class="honest">読み切れていない手は「?」（深さ制限つきの評価）</small>`);
-    info.innerHTML = `<span class="hint-tag">ヒント</span> ` + parts.join("<span class=\"sep\">/</span>");
+    const honest = h.complete ? "" : ` <small class="honest">「?」は読み切れていない手です（深さ制限つきの評価）。</small>`;
+    info.innerHTML = `<span class="hint-tag">ヒント</span> ` + parts.join("<span class=\"sep\">/</span>") + honest;
   }
 
   // ================================================================ エフェクト

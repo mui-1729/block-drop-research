@@ -24,7 +24,7 @@
   --surface-2: #e6e1d6;   /* 押された紙 */
   --ink: #1d1c1a;         /* 墨 */
   --ink-2: #44423d;
-  --muted: #76726a;
+  --muted: #69655d;
   --line: #d6d0c3;
   --line-2: #b9b2a3;
 
@@ -44,9 +44,9 @@
   --turn: var(--L);
 
   /* ヒントの評価：勝ち = 緑、負け = 灰（朱は右の色なので使わない）、不明 = 黄土 */
-  --ev-win: #2c7a4b; --ev-win-soft: #dcebdf;
-  --ev-lose: #6f6b63; --ev-lose-soft: #e4e0d8;
-  --ev-unk: #9a6c12; --ev-unk-soft: #f1e6cc;
+  --ev-win: #276e43; --ev-win-soft: #dcebdf;
+  --ev-lose: #65615a; --ev-lose-soft: #e4e0d8;
+  --ev-unk: #82590b; --ev-unk-soft: #f1e6cc;
 }
 
 * { box-sizing: border-box; }
@@ -872,7 +872,7 @@ body.hint-on .hint-info {
 /* 動作確認用：指定した時点のコマで止める（BlockDropApp.cutinFreeze） */
 .cutin.freeze, .cutin.freeze * { animation-play-state: paused !important; animation-delay: calc(var(--dur) * var(--freeze) * -1) !important; }
 /* 盤の下の文字は盤の幅に縛られず、画面の幅まで使って折り返す（盤が小さくなりすぎないように） */
-.under-board > .hint-info, .under-board > .config-bar { width: max-content; max-width: calc(100vw - 24px); }
+body .under-board > .hint-info, body .under-board > .config-bar { width: max-content; max-width: calc(100vw - 24px); }
 @media (max-width: 640px) {
   .ci-inner { gap: 10px; padding: 0 16px; }
   .ci-text { grid-template-columns: auto; justify-items: center; text-align: center; }
@@ -886,4 +886,16 @@ body.hint-on .hint-info {
 @media (max-width: 520px) {
   body.hint-on .hint-rail { --label: 0px; margin-left: calc(var(--pad) - var(--gap)); }
   .hr-label { visibility: hidden; }
+}
+/* 背の低い画面（スマホの横向きなど）：盤を優先し、盤の下の設定の1行・キーの早見・ヒントの補足を省く */
+@media (max-height: 520px) {
+  .game { padding-top: 6px; gap: 4px; }
+  .hud { padding-bottom: 4px; }
+  .icon-btn, .hint-toggle { height: 34px; min-height: 34px; }
+  .icon-btn { width: 34px; }
+  .piece-btn { width: 40px; height: 36px; }
+  .player { padding-top: 3px; padding-bottom: 3px; }
+  .config-bar, .keyhint, .hint-info .honest { display: none; }
+  body.hint-on .hint-info { min-height: 0; }
+  .statusline { min-height: 22px; padding-top: 3px; }
 }
