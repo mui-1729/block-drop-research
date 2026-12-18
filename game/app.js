@@ -131,17 +131,17 @@
       }
     }
 
+    const all = (sel) => document.querySelectorAll(sel);
     function ui() {
-      const selEl = $("opt-bgm");
-      for (const opt of selEl.options) {
-        if (opt.value === "off") continue;
-        opt.disabled = avail[opt.value] === false;
-        opt.textContent = `BGM ${opt.value}${avail[opt.value] === false ? "（ファイルなし）" : ""}`;
+      for (const input of all("input[data-bgm]")) {
+        const v = input.value;
+        input.disabled = v !== "off" && avail[v] === false;
+        input.checked = v === choice;
+        const label = input.nextElementSibling;
+        if (label) label.title = input.disabled ? "ファイルが見つかりません" : "";
       }
-      selEl.value = choice;
-      $("opt-vol").value = volume;
-      $("vol-out").textContent = volume;
-      const note = $("bgm-note");
+      for (const r of all("input[data-vol]")) r.value = volume;
+      for (const o of all("[data-vol-out]")) o.textContent = volume;
       const missing = Object.keys(TRACKS).filter((k) => avail[k] === false);
       let text = "", warn = false;
       if (missing.length === 3) {
@@ -153,12 +153,14 @@
       } else if (missing.length) {
         text = `見つからない曲は選べません：${missing.map((k) => "BGM " + k).join("・")}`;
       } else if (choice !== "off" && !unlocked) {
-        text = "画面をクリックするかキーを押すと再生が始まります（ブラウザの自動再生制限のため）。";
+        text = "スタートを押すと再生が始まります（ブラウザの自動再生制限のため）。";
       } else if (choice !== "off") {
         text = "ループ再生中。";
       }
-      note.textContent = text;
-      note.classList.toggle("warn", warn);
+      for (const note of all("[data-bgm-note]")) {
+        note.textContent = text;
+        note.classList.toggle("warn", warn);
+      }
     }
 
     function apply() {
@@ -184,13 +186,18 @@
       load();
       probe();
       ui();
-      $("opt-bgm").addEventListener("change", (e) => { choice = e.target.value; save(); unlocked = true; apply(); });
-      $("opt-vol").addEventListener("input", (e) => {
-        volume = +e.target.value;
-        $("vol-out").textContent = volume;
-        if (audio) audio.volume = (volume / 100) ** 2;
-      });
-      $("opt-vol").addEventListener("change", save);
+      for (const input of all("input[data-bgm]")) {
+        input.addEventListener("change", (e) => { if (!e.target.checked) return; choice = e.target.value; save(); unlocked = true; apply(); });
+      }
+      for (const r of all("input[data-vol]")) {
+        r.addEventListener("input", (e) => {
+          volume = +e.target.value;
+          for (const o of all("[data-vol-out]")) o.textContent = volume;
+          for (const x of all("input[data-vol]")) if (x !== e.target) x.value = volume;
+          if (audio) audio.volume = (volume / 100) ** 2;
+        });
+        r.addEventListener("change", save);
+      }
       for (const ev of ["pointerdown", "keydown"]) window.addEventListener(ev, unlock, { capture: true });
       document.addEventListener("visibilitychange", () => {
         if (!audio) return;
@@ -213,35 +220,97 @@
     if (el) el.checked = true;
   }
 
+  const SIZE_MIN = 3, SIZE_MAX = 7;
+  const radioValue = (name) => { const el = document.querySelector(`input[name=${name}]:checked`); return el ? el.value : null; };
+
+  function setLevelUI(level) {
+    for (const el of document.querySelectorAll("input[data-level]")) el.checked = el.value === level;
+    const lv = G.LEVELS[level];
+    for (const el of document.querySelectorAll("[data-level-desc]")) el.textContent = lv ? lv.short : "";
+  }
+
   function applyToUI(s) {
     if (!s || typeof s !== "object") return;
-    const inRange = (n) => Number.isInteger(n) && n >= 3 && n <= 7;
+    const inRange = (n) => Number.isInteger(n) && n >= SIZE_MIN && n <= SIZE_MAX;
     if (inRange(s.w)) $("opt-w").value = String(s.w);
     if (inRange(s.h)) $("opt-h").value = String(s.h);
     if (Number.isInteger(s.r) && s.r >= 0 && s.r <= 99) $("opt-r").value = String(s.r);
     if (G.MODES[s.mode]) setRadio("mode", s.mode);
-    if (["human", "cpuR", "cpuL", "cpuLR"].includes(s.opp)) $("opt-opp").value = s.opp;
-    if (s.first === "L" || s.first === "R") $("opt-first").value = s.first;
-    if (G.LEVELS[s.level]) setRadio("level", s.level);
+    if (["human", "cpuR", "cpuL", "cpuLR"].includes(s.opp)) setRadio("opp", s.opp);
+    if (s.first === "L" || s.first === "R") setRadio("first", s.first);
+    if (G.LEVELS[s.level]) setLevelUI(s.level);
+  }
+
+  /** スタート画面の盤面サイズ表示（数字・プレビュー・プリセット）を更新する */
+  function updateSizeUI() {
+    const w = +$("opt-w").value, h = +$("opt-h").value;
+    $("size-w").textContent = w;
+    $("size-h").textContent = h;
+    const pv = $("size-preview");
+    const box = 136, gap = 3;
+    const cell = Math.floor((box - gap * (Math.max(w, h) - 1)) / Math.max(w, h));
+    pv.style.gridTemplateColumns = `repeat(${w}, ${cell}px)`;
+    pv.style.gridAutoRows = cell + "px";
+    // 見本として少しブロックを置く
+    const sample = new Set(["0,0", "0,1", "0,2", "2,0", "3,0", "4,0", "3,1", "4,1"].filter((k) => { const [x, y] = k.split(",").map(Number); return x < w && y < h; }));
+    pv.innerHTML = "";
+    for (let y = h - 1; y >= 0; y--) for (let x = 0; x < w; x++) {
+      const i = document.createElement("i");
+      if (sample.has(x + "," + y)) i.className = x === 0 ? "L" : "R";
+      pv.appendChild(i);
+    }
+    for (const b of document.querySelectorAll("[data-preset]")) b.classList.toggle("on", b.dataset.preset === `${w}x${h}`);
+    for (const b of document.querySelectorAll("[data-step]")) {
+      const k = b.dataset.step, d = +b.dataset.d;
+      const v = k === "r" ? +$("opt-r").value : +$("opt-" + k).value;
+      const min = k === "r" ? 0 : SIZE_MIN, max = k === "r" ? 99 : SIZE_MAX;
+      b.disabled = d < 0 ? v <= min : v >= max;
+    }
+    const opp = radioValue("opp");
+    for (const el of document.querySelectorAll(".start .segmented")) el.classList.toggle("off", opp === "human");
   }
 
   function initSettingsUI() {
-    for (const id of ["opt-w", "opt-h"]) {
-      const s = $(id);
-      for (let n = 3; n <= 7; n++) s.add(new Option(String(n), String(n), n === 5, n === 5));
-    }
     applyToUI(loadSaved());
-    $("btn-new").onclick = () => { settings = readSettings(); save(); newGame(); };
+    if (!document.querySelector("input[data-level]:checked")) setLevelUI("strong");
+    setLevelUI(radioValue("level") || "strong");
+    for (const b of document.querySelectorAll("[data-step]")) {
+      b.addEventListener("click", () => {
+        const k = b.dataset.step, d = +b.dataset.d;
+        const el = $("opt-" + k);
+        const min = k === "r" ? 0 : SIZE_MIN, max = k === "r" ? 99 : SIZE_MAX;
+        el.value = String(Math.max(min, Math.min(max, (parseInt(el.value, 10) || 0) + d)));
+        updateSizeUI();
+      });
+    }
+    for (const b of document.querySelectorAll("[data-preset]")) {
+      b.addEventListener("click", () => {
+        const [w, h] = b.dataset.preset.split("x");
+        $("opt-w").value = w;
+        $("opt-h").value = h;
+        updateSizeUI();
+      });
+    }
+    $("opt-r").addEventListener("input", updateSizeUI);
+    for (const el of document.querySelectorAll("input[name=opp]")) el.addEventListener("change", updateSizeUI);
+    updateSizeUI();
+
+    $("btn-start").onclick = startGame;
+    $("btn-home").onclick = showStart;
+    $("rb-home").onclick = showStart;
     $("btn-restart").onclick = () => newGame();
     $("btn-undo").onclick = undo;
-    $("btn-hint").onclick = hint;
+    $("btn-hint").onclick = () => { closeMenu(); hint(); };
+    $("btn-menu").onclick = () => (menuOpen() ? closeMenu() : openMenu());
+    $("btn-menu-close").onclick = closeMenu;
+    $("scrim").onclick = closeMenu;
     $("rb-again").onclick = () => newGame();
     $("rb-undo").onclick = undo;
     $("rb-view").onclick = () => { resultHidden = true; refresh(); };
     $("message").addEventListener("click", (e) => {
       if (e.target.closest("[data-show-result]")) { resultHidden = false; refresh(); }
     });
-    for (const el of document.querySelectorAll("input[name=level]")) el.addEventListener("change", onLevelChange);
+    for (const el of document.querySelectorAll("input[data-level]")) el.addEventListener("change", onLevelChange);
   }
 
   function readSettings() {
@@ -253,16 +322,63 @@
       w: +$("opt-w").value,
       h: +$("opt-h").value,
       r,
-      mode: document.querySelector("input[name=mode]:checked").value,
-      opp: $("opt-opp").value,
-      first: $("opt-first").value,
-      level: document.querySelector("input[name=level]:checked").value,
+      mode: radioValue("mode"),
+      opp: radioValue("opp"),
+      first: radioValue("first"),
+      level: radioValue("level") || "strong",
     };
   }
 
+  // ================================================================ 画面の切り替え
+  const onGame = () => !$("game").hidden;
+
+  function startGame() {
+    settings = readSettings();
+    save();
+    $("start").hidden = true;
+    $("game").hidden = false;
+    document.body.classList.replace("on-start", "on-game");
+    newGame();
+  }
+
+  function showStart() {
+    token++;
+    Engine.cancel();
+    busy = false;
+    thinking = false;
+    closeMenu();
+    applyToUI(settings);
+    updateSizeUI();
+    $("game").hidden = true;
+    $("start").hidden = false;
+    document.body.classList.replace("on-game", "on-start");
+    window.scrollTo(0, 0);
+    $("btn-start").focus();
+  }
+
+  const menuOpen = () => !$("menu").hidden;
+  function openMenu() {
+    $("menu-game").textContent = `${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r}・${{ human: "2人対戦", cpuR: "CPU が右", cpuL: "CPU が左", cpuLR: "CPU 同士" }[settings.opp]}`;
+    $("menu").hidden = false;
+    $("scrim").hidden = false;
+    $("btn-menu").setAttribute("aria-expanded", "true");
+    $("btn-menu-close").focus();
+    renderLog();
+  }
+  function closeMenu() {
+    if ($("menu").hidden) return;
+    $("menu").hidden = true;
+    $("scrim").hidden = true;
+    $("btn-menu").setAttribute("aria-expanded", "false");
+  }
+
   /** 強さはゲーム中でも変えられる。考え中なら新しい強さで考え直す。 */
-  function onLevelChange() {
-    settings.level = document.querySelector("input[name=level]:checked").value;
+  function onLevelChange(e) {
+    if (!e.target.checked) return;
+    setLevelUI(e.target.value);
+    if (!settings) return;
+    settings.level = e.target.value;
+    if (!onGame()) return;
     save();
     updateLevelUI();
     updateStatus();
@@ -278,10 +394,10 @@
   }
 
   function updateLevelUI() {
-    const lv = G.LEVELS[settings.level];
+    setLevelUI(settings.level);
     const off = settings.opp === "human";
-    $("level-bar").classList.toggle("off", off);
-    $("level-desc").textContent = off ? "2人対戦では使いません" : lv.short;
+    for (const el of document.querySelectorAll(".menu .segmented")) el.classList.toggle("off", off);
+    for (const el of document.querySelectorAll(".menu [data-level-desc]")) el.textContent = off ? "2人対戦では使いません" : G.LEVELS[settings.level].short;
   }
 
   const isCpu = (p) =>
@@ -477,13 +593,15 @@
 
   // ================================================================ 盤面
   function cellSize() {
-    const stage = $("stage");
-    const avail = Math.min(stage.clientWidth, 520);
-    const gap = settings.w >= 7 || avail < 380 ? 3 : 4;
-    const pad = avail < 380 ? 7 : 10;
-    const byW = Math.floor((avail - 2 * pad - gap * (settings.w - 1)) / settings.w);
-    const byH = Math.floor((Math.max(300, window.innerHeight * 0.58) - 2 * pad - gap * (settings.h - 1)) / settings.h);
-    return { size: Math.max(26, Math.min(68, byW, byH)), gap, pad };
+    const arena = $("arena");
+    const W = arena.clientWidth, H = arena.clientHeight;
+    const n = Math.max(settings.w, settings.h);
+    const gap = n >= 7 || W < 420 ? 4 : 5;
+    const pad = W < 420 ? 8 : 12;
+    const byW = (W - 2 * pad - gap * (settings.w - 1) - 8) / settings.w;
+    // 高さ方向は、盤の上に浮かぶブロックの領域（約 1.25 マス + 余白）も入れる
+    const byH = (H - 2 * pad - gap * (settings.h - 1) - 30) / (settings.h + 1.25);
+    return { size: Math.floor(Math.max(24, Math.min(120, byW, byH))), gap, pad };
   }
 
   function layoutBoard() {
@@ -494,9 +612,9 @@
     root.setProperty("--gap", gap + "px");
     root.setProperty("--pad", pad + "px");
     // 浮かぶブロックは盤のマスの約半分の大きさ。縦 3 マス分が入る高さを盤の上に空ける
-    const fcell = Math.max(12, Math.round(size * 0.46));
+    const fcell = Math.max(10, Math.round(size * 0.38));
     root.setProperty("--fcell", fcell + "px");
-    root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + 24) + "px");
+    root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + 20) + "px");
     $("board").style.gridTemplateColumns = `repeat(${settings.w}, var(--cell))`;
     refreshBoard();
   }
@@ -540,7 +658,7 @@
   }
 
   /** 人間が操作できる状態か（CPU の手番・アニメーション中・決着後は受け付けない） */
-  const acceptsInput = () => !!state && !busy && !G.winner(state) && !isCpu(state.turn);
+  const acceptsInput = () => !!state && onGame() && !menuOpen() && !busy && !G.winner(state) && !isCpu(state.turn);
 
   const pieceWidth = () => G.PIECES[sel[state.turn]].w;
   const clampX = (x) => Math.max(0, Math.min(settings.w - pieceWidth(), x));
@@ -736,6 +854,7 @@
         mini.style.gridTemplateColumns = `repeat(${pc.w}, auto)`;
         for (let k = 0; k < pc.w * pc.h; k++) mini.appendChild(document.createElement("i"));
         const label = document.createElement("span");
+        label.className = "lbl";
         label.textContent = pc.name;
         const key = document.createElement("span");
         key.className = "key";
@@ -848,6 +967,12 @@
     if (tgt && tgt.matches("input, select, textarea")) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (!onGame()) {
+      if (k === "Enter" && !(tgt && tgt.matches("button, a"))) { e.preventDefault(); startGame(); }
+      return;
+    }
+    if (k === "Escape") { e.preventDefault(); if (menuOpen()) closeMenu(); else openMenu(); return; }
+    if (menuOpen()) return;
     if (k === "Backspace") { undo(); e.preventDefault(); return; }
     const handled = ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Enter", " ", "z", "Z", "x", "X", ...KEYS];
     if (!handled.includes(k)) return;
@@ -873,15 +998,15 @@
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layoutBoard, 80);
+    resizeTimer = setTimeout(() => { if (onGame()) layoutBoard(); }, 80);
   });
 
   Engine.spawn();
   Bgm.init();
   initSettingsUI();
   settings = readSettings();
-  newGame();
+  // 最初はスタート画面。ゲーム画面は「スタート」で作る
 
   // 動作確認用（コンソールから状態を見るため）
-  window.BlockDropApp = { get state() { return state; }, get settings() { return settings; }, engine: Engine, bgm: Bgm, play };
+  window.BlockDropApp = { get state() { return state; }, get settings() { return settings; }, engine: Engine, bgm: Bgm, play, startGame, showStart };
 })();
