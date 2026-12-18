@@ -298,7 +298,8 @@
     $("size-w").textContent = w;
     $("size-h").textContent = h;
     const pv = $("size-preview");
-    const box = 136, gap = 3;
+    // 見本の枠の実際の大きさ（狭い画面では小さくなる）から、内側の余白 6px×2 を引いて升目を決める
+    const box = (pv.clientWidth || 150) - 12, gap = 2;
     const cell = Math.floor((box - gap * (Math.max(w, h) - 1)) / Math.max(w, h));
     pv.style.gridTemplateColumns = `repeat(${w}, ${cell}px)`;
     pv.style.gridAutoRows = cell + "px";
@@ -565,7 +566,7 @@
     buildBoard();
     buildPieces();
     updateLevelUI();
-    setMessage(`${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r} で開始。${NAME[settings.first]}が先手です。`);
+    setMessage(`${NAME[settings.first]}の先手で始めます。`);
     refresh();
     maybeCpu();
   }
@@ -615,7 +616,7 @@
       if (my !== token) return;
       const c = res.clears[i];
       const n = res.clears.length;
-      setMessage(`<b>消去！</b>${n > 1 ? `（連鎖 ${i + 1}/${n}）` : ""} 残り ${c.before.r - 1} 回`);
+      setMessage(`<b>消去</b>${n > 1 ? `（連鎖 ${i + 1}/${n}）` : ""} 残り ${c.before.r - 1} 回`);
       renderBoard(c.before, { clearing: c.cells });
       bumpBudget(c.before.r - 1);
       if (anim) burst(c.cells, c.before, i, n, !isCpu(mover));
@@ -675,13 +676,13 @@
   const plain = (s) => ({ w: s.w, h: s.h, mode: s.mode, r: s.r, turn: s.turn, cols: s.cols.slice() });
 
   function describeHow(res) {
-    if (res.level === "weak") return "よわい：直感で";
+    if (res.level === "weak") return "読まずに打ちました。";
     if (res.level === "normal") {
-      if (res.mistake) return "ふつう：うっかり";
-      return res.exact ? "ふつう：勝ちを見つけました" : `ふつう：${res.depth}手先まで読みました`;
+      if (res.mistake) return "読み落としがあります。";
+      return res.exact ? "勝ち筋を見つけています。" : `${res.depth}手先まで読みました。`;
     }
-    if (res.exact) return res.winning ? "つよい：完全読みで CPU 必勝" : "つよい：完全読みで CPU 不利（粘ります）";
-    return `つよい：深さ ${res.depth} まで読みました`;
+    if (res.exact) return res.winning ? "完全読みで CPU の必勝です。" : "完全読みで CPU の負けです。いちばん長く粘る手を選びました。";
+    return `${res.depth}手先まで読みました（読み切れず）。`;
   }
 
   function maybeCpu() {
@@ -711,7 +712,7 @@
         busy = false;
         const how = describeHow(res);
         await play(res.move);
-        if (!G.winner(state) && !isCpu(state.turn) && !busy) setMessage(`CPU は ${describe(res.move)}（${how}）`);
+        if (!G.winner(state) && !isCpu(state.turn) && !busy) setMessage(`CPU：${describe(res.move)}。${how}`);
       })
       .catch((err) => {
         if (my !== token) return;
@@ -907,16 +908,15 @@
 
   let floaterKey = "";
   /** 盤の上に「次に置くブロック」を浮かせて表示する。mv = null で隠す。
-   *  横に「誰の番か・どのブロックか・（ヒントモードなら）その手の評価」の札を付ける。 */
+   *  横には「置けません」と、ヒントモードでのその手の評価だけを札で出す。 */
   function showFloater(mv, ok, owner, cpu, ev) {
     const f = $("floater");
     if (!mv) { f.classList.remove("show"); return; }
-    const pcName = G.PIECES[mv.piece].name;
-    const who = cpu ? `CPU（${NAME[owner]}）` : settings.opp === "human" ? `${NAME[owner]}の番` : `あなたの番`;
     let badge = "";
     if (!ok) badge = `<em class="ev ev-bad">置けません</em>`;
     else if (ev) badge = `<em class="ev ev-${ev}">${EV[ev].mark} ${EV[ev].name}</em>`;
-    $("floater-tag").innerHTML = `<b>${who}</b><span>${pcName}</span>${badge}`;
+    // 誰の番か・どのブロックかは上の段に出ているので、ここでは「置けない」と評価だけを出す
+    $("floater-tag").innerHTML = badge;
     const pc = G.PIECES[mv.piece];
     const key = mv.piece + owner;
     if (key !== floaterKey) {
@@ -972,7 +972,7 @@
     unknown: { mark: "?", name: "不明", desc: "読みの上限に達して読み切れていない" },
   };
   const CLS_DESC = {
-    N: "N（手番の人が勝つ）", P: "P（手番でない人が勝つ）", L: "L（どちらの手番でも左の勝ち）", R: "R（どちらの手番でも右の勝ち）",
+    N: "手番の人が勝つ", P: "手番でない人が勝つ", L: "どちらの手番でも左の勝ち", R: "どちらの手番でも右の勝ち",
   };
   let hintOn = false;
   let hintInflight = null;
@@ -1083,7 +1083,7 @@
       else if (h.cls) parts.push(`局面 <b class="cls">${h.cls}</b>（SG 値は読み切れず）`);
       else parts.push(`局面 <b class="cls unk">読み切れず</b>`);
     } else if (h.cls) {
-      parts.push(`局面 <b class="cls">${h.cls}</b> <small>${CLS_DESC[h.cls]}</small>`);
+      parts.push(`局面 <b class="cls">${h.cls}</b> <small>（${CLS_DESC[h.cls]}）</small>`);
     } else if (h.win !== null) {
       parts.push(`手番の${NAME[p]}が<b>${h.win ? "必勝" : "必敗"}</b>（分類は読み切れず）`);
     } else {
@@ -1098,7 +1098,7 @@
     const cnt = (e) => h.moves.filter((m) => m.eval === e).length;
     parts.push(`<span class="counts"><i class="ev-win">○${cnt("win")}</i><i class="ev-lose">×${cnt("lose")}</i>${cnt("unknown") ? `<i class="ev-unknown">?${cnt("unknown")}</i>` : ""}</span>`);
     if (!h.complete) parts.push(`<small class="honest">読み切れていない手は「?」（深さ制限つきの評価）</small>`);
-    info.innerHTML = `<span class="hint-tag">ヒント</span> ` + parts.join(" <span class=\"sep\">｜</span> ");
+    info.innerHTML = `<span class="hint-tag">ヒント</span> ` + parts.join("<span class=\"sep\">/</span>");
   }
 
   // ================================================================ エフェクト
@@ -1131,14 +1131,14 @@
           "--dx": Math.cos(ang) * dist + "px",
           "--dy": Math.sin(ang) * dist - size * 0.3 + "px",
           "--rot": Math.round(Math.random() * 720 - 360) + "deg",
-          background: k % 3 === 0 ? "#fff6cf" : colorOf(board.owner[x][y]),
+          background: k % 3 === 0 ? "#f8f6f1" : colorOf(board.owner[x][y]),
         });
       }
     }
     if (quiet) return;   // 人間の消去はカットインで見せるので、盤の上の小さな表示は出さない
     const pop = document.createElement("div");
     pop.className = "popup";
-    pop.innerHTML = n > 1 ? `連鎖 ${i + 1}<small>CHAIN</small>` : `消去！<small>CLEAR</small>`;
+    pop.innerHTML = n > 1 ? `連鎖 ${i + 1}` : "消去";
     $("fx").appendChild(pop);
     setTimeout(() => pop.remove(), 950);
   }
@@ -1185,7 +1185,7 @@
           <span class="ci-mark" aria-hidden="true">${tiles(4)}</span>
           <span class="ci-text">
             <span class="ci-kicker">${who}</span>
-            <b class="ci-main">${lines}ライン消去！</b>
+            <b class="ci-main">${lines}ライン消去</b>
             ${chain > 1 ? `<span class="ci-chain">連鎖<span class="x">×</span>${chain}</span>` : ""}
             <span class="ci-sub">残り消去 ${rAfter} 回</span>
           </span>
@@ -1245,7 +1245,7 @@
     const box = $("confetti");
     box.innerHTML = "";
     if (reduced()) return;
-    const colors = winner === "L" ? ["var(--L)", "var(--L-hi)", "#fff", "#ffd86b"] : ["var(--R)", "var(--R-hi)", "#fff", "#ffd86b"];
+    const colors = winner === "L" ? ["var(--L)", "var(--L-lo)", "var(--ink)", "var(--surface)"] : ["var(--R)", "var(--R-lo)", "var(--ink)", "var(--surface)"];
     for (let k = 0; k < 46; k++) {
       const i = document.createElement("i");
       i.style.left = Math.random() * 100 + "%";
@@ -1332,10 +1332,10 @@
       const wasHidden = ov.classList.contains("hidden");
       const loser = state.turn;
       const vsCpu = settings.opp === "cpuR" || settings.opp === "cpuL";
-      let title = `${NAME[over]}の勝ち！`, kicker = "対局終了";
+      let title = `${NAME[over]}の勝ち`, kicker = "対局終了";
       if (vsCpu) {
-        title = isCpu(over) ? "CPU の勝ち" : "あなたの勝ち！";
-        kicker = `${NAME[over]}の勝ち・CPU（${levelName()}）${isCpu(over) ? "に負けました" : "に勝ちました"}`;
+        title = isCpu(over) ? "CPU の勝ち" : "あなたの勝ち";
+        kicker = `対 CPU（${levelName()}）・${NAME[over]}の勝ち`;
       } else if (settings.opp === "cpuLR") kicker = `CPU 同士（${levelName()}）`;
       $("result-kicker").textContent = kicker;
       $("result-title").textContent = title;
@@ -1376,7 +1376,7 @@
     let html = `<span class="who-tag">${NAME[p]}<small>${escapeHtml(whoLabel(p))}</small></span>${icon}<span class="mv">${pc.name}<span class="arrow">→</span><b>${cols}</b></span>`;
     const n = res.clears.length;
     const lines = res.clears.reduce((a, c) => a + c.lines, 0);
-    if (n) html += `<span class="clr">★ ${lines}ライン消去${n > 1 ? `・連鎖×${n}` : ""}<span class="rr">r ${res.clears[0].before.r}→${res.state.r}</span></span>`;
+    if (n) html += `<span class="clr">${lines}ライン消去${n > 1 ? `・連鎖×${n}` : ""}<span class="rr">r ${res.clears[0].before.r}→${res.state.r}</span></span>`;
     logItems.push({ p, html, clears: n });
   }
 
@@ -1426,7 +1426,7 @@
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (onGame()) layoutBoard(); }, 80);
+    resizeTimer = setTimeout(() => { if (onGame()) layoutBoard(); else updateSizeUI(); }, 80);
   });
 
   // 盤の置き場所（arena）は、上の段（プレイヤー表示）や下のメッセージが折り返すと、

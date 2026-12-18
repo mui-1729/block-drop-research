@@ -12,8 +12,8 @@
   <section class="screen start" id="start" aria-labelledby="start-title">
     <div class="start-inner">
       <header class="start-head">
-        <span class="logo big" aria-hidden="true"><i class="L"></i><i class="L"></i><i class="R"></i><i></i><i class="L"></i><i class="R"></i><i class="R"></i><i class="R"></i><i class="L"></i></span>
         <h1 id="start-title">ブロック落とし</h1>
+        <span class="pieces-mark" aria-hidden="true"><span class="pm v"><i></i><i></i><i></i></span><span class="pm h"><i></i><i></i><i></i></span><span class="pm s"><i></i><i></i><i></i><i></i></span></span>
         <p class="subtitle">消去予算つき・通常プレイ</p>
         <p class="lead">交互にブロックを落とします。縦か横に4マス以上そろうと消えて、残り消去回数 <var>r</var> が1減ります。<strong>置ける手がなくなった人の負け</strong>です。</p>
       </header>
@@ -195,11 +195,11 @@
       </div>
       <div class="menu-body">
         <p class="menu-game" id="menu-game"></p>
-        <p class="hint">強さ・BGM・ヒントはすぐ反映されます。盤面の大きさ・r・ルール・対戦形式・先手は「設定を変える」から選び、「新しく始める」で反映されます。</p>
+        <p class="hint">盤面・r・ルール・対戦・先手は「設定を変える」から。</p>
 
         <h3>ヒントモード</h3>
         <label class="switch"><input type="checkbox" id="opt-hint"><span class="track" aria-hidden="true"></span><span>必勝法を表示する（<kbd>H</kbd>）</span></label>
-        <p class="hint">自分の手番で、各列・各ブロックの手を ○ 勝ち・× 負け・? 不明（読み切れていない）で盤の下に出します。局面の分類（N/P/L/R、不偏なら SG 値）と最善手も出します。</p>
+        <p class="hint">盤の下に各手の評価を出します。○ 勝ち、× 負け、? 読み切れず。</p>
 
         <h3>CPU の強さ</h3>
         <div class="segmented wide" role="radiogroup" aria-label="CPU の強さ">
