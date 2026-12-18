@@ -965,3 +965,33 @@ body .under-board > .hint-info, body .under-board > .config-bar { width: max-con
   .result-card > .primary { min-height: 34px; font-size: .92rem; }
   .result-actions button { min-height: 30px; }
 }
+
+/* ======================================================================
+ * 縦長で背の低い画面（幅 600px 未満・高さ 520px 以下）：上の段・盤の下・メッセージを詰めて盤に高さを回す
+ * ====================================================================== */
+@media (max-height: 520px) and (max-width: 599.98px) {
+  .game { padding: 6px 8px 4px; gap: 4px; }
+  .hud { gap: 4px 6px; padding-bottom: 4px; }
+  .icon-btn, .hint-toggle { width: 32px; height: 32px; min-height: 32px; }
+  .player { padding: 2px 6px; border-top-width: 3px; }
+  .pname { flex-direction: row; align-items: baseline; gap: 4px; }
+  .who { display: none; }
+  .piece-btn { width: 32px; height: 30px; }
+  .piece-btn .mini { gap: 1px; }
+  .piece-btn .mini i { width: 6px; height: 6px; }
+  .side { font-size: .95rem; }
+  /* 盤の下：ヒント表を低く、ヒントの文は1行（収まらない分は「…」） */
+  .under-board { margin-top: 6px; gap: 2px; }
+  body.hint-on .hint-rail { grid-template-rows: repeat(var(--rows, 2), 15px); gap: 2px var(--gap); }
+  .hm { height: 15px; font-size: .68rem; }
+  body.hint-on .hint-info { min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .72rem; line-height: 1.5; }
+  .hint-info small { display: none; }
+  /* メッセージは1行 */
+  .statusline { min-height: 0; padding-top: 3px; }
+  .message { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .76rem; text-align: center; }
+}
+/* 狭い画面の上の段：右のボタン群（3つ）が左のメニュー（1つ）より広いので、手番の表示を段の中央ではなく
+   メニューのすぐ右に置き、右のボタンと重ならないようにする */
+@media (max-width: 420px) {
+  .hud > .center-stat { justify-self: start; margin-left: 44px; }
+}

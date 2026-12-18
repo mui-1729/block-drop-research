@@ -755,6 +755,12 @@
   // ================================================================ 盤面
   // マスの最小の大きさ。背の低い画面（スマホの横向きなど）でも盤が上下にはみ出さないよう小さめにする
   const MIN_CELL = 16;
+  // 盤の上に浮かぶ「次のブロック」の大きさ。マスの k 倍（最小 min px）で、縦 3 マス分 + extra px の高さを空ける。
+  // 背の低い画面（高さ 520px 以下）では、盤を大きくするため見本を小さくする。
+  const shortScreen = window.matchMedia ? window.matchMedia("(max-height: 520px)") : null;
+  function spawnSpec() {
+    return shortScreen && shortScreen.matches ? { k: 0.28, min: 7, extra: 12 } : { k: 0.38, min: 10, extra: 20 };
+  }
   function cellSize() {
     const arena = $("arena");
     const W = arena.clientWidth, H = arena.clientHeight;
@@ -762,9 +768,10 @@
     const gap = n >= 7 || W < 420 ? 4 : 5;
     const pad = W < 420 ? 8 : 12;
     const byW = (W - 2 * pad - gap * (settings.w - 1) - 8) / settings.w;
-    // 高さ方向は、盤の上に浮かぶブロックの領域（約 1.25 マス + 余白）も入れる
-    const under = $("under-board") ? $("under-board").offsetHeight + 6 : 0;   // 盤の下（ヒント表・設定バー）
-    const byH = (H - 2 * pad - gap * (settings.h - 1) - 30 - under) / (settings.h + 1.25);
+    // 高さ方向は、盤の上に浮かぶブロックの領域（3 × k マス + 余白）と盤の下（ヒント表・設定バー）も入れる
+    const sp = spawnSpec();
+    const under = $("under-board") ? $("under-board").offsetHeight + 6 : 0;
+    const byH = (H - 2 * pad - gap * (settings.h - 1) - sp.extra - gap * 1.2 - 10 - under) / (settings.h + 3 * sp.k);
     return { size: Math.floor(Math.max(MIN_CELL, Math.min(120, byW, byH))), gap, pad };
   }
 
@@ -775,11 +782,20 @@
     applyCellSize(size, gap, pad);
     // 盤の下（ヒント・設定バー）は幅によって折り返すので、はみ出したら少しずつ小さくする
     const arena = $("arena"), wrap = $("board-wrap");
+    const fits = () => wrap.offsetHeight <= arena.clientHeight && wrap.offsetWidth <= arena.clientWidth;
     let cur = size;
-    for (let i = 0; i < 6 && cur > MIN_CELL && wrap.offsetHeight > arena.clientHeight; i++) {
+    for (let i = 0; i < 6 && cur > MIN_CELL && !fits(); i++) {
       const over = wrap.offsetHeight - arena.clientHeight;
-      cur = Math.max(MIN_CELL, cur - Math.ceil(over / (settings.h + 1.25)) - 1);
+      cur = Math.max(MIN_CELL, cur - Math.max(1, Math.ceil(over / (settings.h + 1)) ));
       applyCellSize(cur, gap, pad);
+    }
+    // 見積もりが控えめすぎたときは、収まる範囲で少しずつ大きくする
+    if (cur === size) {
+      for (let i = 0; i < 8 && cur < 120; i++) {
+        applyCellSize(cur + 1, gap, pad);
+        if (!fits()) { applyCellSize(cur, gap, pad); break; }
+        cur++;
+      }
     }
     refreshBoard();
   }
@@ -789,10 +805,10 @@
     root.setProperty("--cell", size + "px");
     root.setProperty("--gap", gap + "px");
     root.setProperty("--pad", pad + "px");
-    // 浮かぶブロックは盤のマスの約半分の大きさ。縦 3 マス分が入る高さを盤の上に空ける
-    const fcell = Math.max(10, Math.round(size * 0.38));
+    const sp = spawnSpec();
+    const fcell = Math.max(sp.min, Math.round(size * sp.k));
     root.setProperty("--fcell", fcell + "px");
-    root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + 20) + "px");
+    root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + sp.extra) + "px");
     $("board").style.gridTemplateColumns = `repeat(${settings.w}, var(--cell))`;
     $("hint-rail").style.setProperty("--w", settings.w);
   }
