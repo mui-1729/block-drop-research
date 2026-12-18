@@ -1438,6 +1438,24 @@
   // 盤の置き場所（arena）は、上の段（プレイヤー表示）や下のメッセージが折り返すと、
   // ウィンドウの大きさが変わらなくても縮む。そのとき盤が下にはみ出してメッセージや
   // 設定表示に重ならないよう、arena の大きさが変わるか盤のまとまりがはみ出したら計算し直す。
+  // 背が低く横に広い画面では、ヒントの1行（盤の下だと横にはみ出す）を右の列に移す。
+  // 条件は style.css の同じ @media と合わせる。
+  const sideLayout = window.matchMedia ? window.matchMedia("(max-height: 520px) and (min-width: 600px)") : null;
+  function placeHintInfo() {
+    const info = $("hint-info");
+    if (sideLayout && sideLayout.matches) {
+      if (info.parentElement !== $("game")) $("game").appendChild(info);
+    } else if (info.parentElement !== $("under-board")) {
+      $("under-board").insertBefore(info, $("config-bar"));
+    }
+  }
+  if (sideLayout) {
+    placeHintInfo();
+    const onChange = () => { placeHintInfo(); if (onGame()) layoutBoard(); };
+    if (sideLayout.addEventListener) sideLayout.addEventListener("change", onChange);
+    else if (sideLayout.addListener) sideLayout.addListener(onChange);
+  }
+
   if (typeof ResizeObserver !== "undefined") {
     let lastArena = "", fitQueued = false;
     const fit = () => {
