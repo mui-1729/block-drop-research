@@ -1429,6 +1429,28 @@
     resizeTimer = setTimeout(() => { if (onGame()) layoutBoard(); }, 80);
   });
 
+  // 盤の置き場所（arena）は、上の段（プレイヤー表示）や下のメッセージが折り返すと、
+  // ウィンドウの大きさが変わらなくても縮む。そのとき盤が下にはみ出してメッセージや
+  // 設定表示に重ならないよう、arena の大きさが変わるか盤のまとまりがはみ出したら計算し直す。
+  if (typeof ResizeObserver !== "undefined") {
+    let lastArena = "", fitQueued = false;
+    const fit = () => {
+      fitQueued = false;
+      if (!onGame() || !settings) return;
+      const arena = $("arena"), wrap = $("board-wrap");
+      const size = `${arena.clientWidth}x${arena.clientHeight}`;
+      if (size !== lastArena || wrap.offsetHeight > arena.clientHeight + 1) {
+        lastArena = size;
+        layoutBoard();
+      }
+    };
+    const ro = new ResizeObserver(() => {
+      if (!fitQueued) { fitQueued = true; requestAnimationFrame(fit); }
+    });
+    ro.observe($("arena"));
+    ro.observe($("board-wrap"));
+  }
+
   Engine.spawn();
   HintEngine.spawn();
   Bgm.init();
