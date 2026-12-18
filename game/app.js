@@ -22,10 +22,13 @@
   let analyzing = false; // 形勢判断中
   let token = 0;         // リスタート・戻すで古い非同期処理を無効化する
   let resultHidden = false;
+  let inflight = null;   // アニメーション中の着手（途中でスタート画面に戻ったら確定させる）
+  let cutinActive = false;
 
   // ================================================================ CPU エンジン
   // Web Worker（cpu-worker.js）で考える。file:// などで Worker が使えなければメインスレッドで同じ処理を動かす。
-  const Engine = (() => {
+  // CPU の手（Engine）とヒント（HintEngine）は別々の Worker で動かし、互いに待たせない。
+  function makeEngine(statusId) {
     const cache = new Map();
     let worker = null, reason = "", seq = 0;
     const pending = new Map(); // id -> { msg, resolve, reject }
@@ -92,14 +95,21 @@
     }
 
     function status() {
-      const el = $("engine-status");
+      const el = statusId && $(statusId);
       if (!el) return;
       el.textContent = worker ? "CPU は Web Worker で思考中（画面は固まりません）" : `CPU はメインスレッドで思考（${reason}）`;
       el.classList.toggle("main", !worker);
     }
 
-    return { spawn, request, cancel, moveOpts, get usingWorker() { return !!worker; } };
-  })();
+    /** ヒントの解析予算。メインスレッドでは画面が固まらないよう小さくする */
+    function hintOpts() {
+      return worker ? { nodeBudget: 400000, timeMs: 400 } : { nodeBudget: 60000, timeMs: 120 };
+    }
+
+    return { spawn, request, cancel, moveOpts, hintOpts, get usingWorker() { return !!worker; } };
+  }
+  const Engine = makeEngine("engine-status");
+  const HintEngine = makeEngine(null);
 
   // ================================================================ BGM
   // game/audio/ の mp3 をループ再生する。ブラウザの自動再生制限があるので、最初のクリックかキー操作のあとで鳴らす。
@@ -108,7 +118,7 @@
     const TRACKS = { 1: "audio/puzzle_bgm.mp3", 2: "audio/puzzle_bgm_2.mp3", 3: "audio/puzzle_bgm_3.mp3" };
     const AUDIO_KEY = "blockdrop.audio.v1";
     const avail = {};          // 曲番号 -> true（読める）/ false（ファイルなし）/ undefined（確認中）
-    let choice = "off", volume = 50, unlocked = false, audio = null;
+    let choice = "off", volume = 50, unlocked = false, audio = null, onChange = null;
 
     function load() {
       try {
@@ -187,7 +197,7 @@
       probe();
       ui();
       for (const input of all("input[data-bgm]")) {
-        input.addEventListener("change", (e) => { if (!e.target.checked) return; choice = e.target.value; save(); unlocked = true; apply(); });
+        input.addEventListener("change", (e) => { if (!e.target.checked) return; choice = e.target.value; save(); unlocked = true; apply(); if (onChange) onChange(); });
       }
       for (const r of all("input[data-vol]")) {
         r.addEventListener("input", (e) => {
@@ -205,7 +215,7 @@
       });
     }
 
-    return { init, get state() { return { choice, volume, unlocked, avail: { ...avail }, playing: !!audio && !audio.paused }; } };
+    return { init, set onChange(fn) { onChange = fn; }, get choice() { return choice; }, get state() { return { choice, volume, unlocked, avail: { ...avail }, playing: !!audio && !audio.paused }; } };
   })();
 
   // ================================================================ 設定
@@ -296,6 +306,11 @@
     updateSizeUI();
 
     $("btn-start").onclick = startGame;
+    $("btn-resume").onclick = resumeGame;
+    const startEl = $("start");
+    for (const ev of ["click", "change", "input"]) startEl.addEventListener(ev, () => requestAnimationFrame(updatePending));
+    $("btn-hintmode").onclick = () => setHintMode(!hintOn);
+    $("opt-hint").addEventListener("change", (e) => setHintMode(e.target.checked));
     $("btn-home").onclick = showStart;
     $("rb-home").onclick = showStart;
     $("btn-restart").onclick = () => newGame();
@@ -313,11 +328,11 @@
     for (const el of document.querySelectorAll("input[data-level]")) el.addEventListener("change", onLevelChange);
   }
 
-  function readSettings() {
+  function readSettings(peek = false) {
     let r = parseInt($("opt-r").value, 10);
     if (!Number.isFinite(r) || r < 0) r = 0;
     if (r > 99) r = 99;
-    $("opt-r").value = r;
+    if (!peek) $("opt-r").value = r;
     return {
       w: +$("opt-w").value,
       h: +$("opt-h").value,
@@ -327,6 +342,71 @@
       first: radioValue("first"),
       level: radioValue("level") || "strong",
     };
+  }
+
+  // ================================================================ 設定の表示（プレイ中の確認・未適用の変更）
+  const OPP_NAME = { human: "2人対戦", cpuR: "CPU が右", cpuL: "CPU が左", cpuLR: "CPU 同士" };
+  const BGM_NAME = (c) => (c === "off" ? "オフ" : "BGM " + c);
+
+  /** 設定の各項目を「ラベル・値」の並びにする（ゲーム画面の設定バーとスタート画面の両方で使う） */
+  function configItems(s) {
+    return [
+      ["size", "盤面", `${s.w}×${s.h}`],
+      ["r", "消去予算", `r=${s.r}`],
+      ["mode", "ルール", G.MODES[s.mode].name],
+      ["opp", "対戦", OPP_NAME[s.opp]],
+      ["first", "先手", NAME[s.first]],
+      ["level", "CPU", s.opp === "human" ? "なし" : G.LEVELS[s.level].name],
+      ["bgm", "BGM", BGM_NAME(Bgm.choice)],
+    ];
+  }
+  const chipsHtml = (items) => items.map(([k, label, v]) =>
+    `<span class="cfg" data-k="${k}"><small>${label}</small>${escapeHtml(v)}</span>`).join("");
+
+  /** ゲーム画面：盤の下に今のゲームの設定を常に表示する */
+  function updateConfigBar() {
+    if (!settings) return;
+    const items = configItems(settings);
+    items.push(["hint", "ヒント", hintOn ? "オン" : "オフ"]);
+    $("config-bar").innerHTML = chipsHtml(items);
+    $("config-bar").setAttribute("aria-label", "このゲームの設定：" + items.map(([, l, v]) => `${l} ${v}`).join("、"));
+  }
+
+  const gameExists = () => !!state;
+  const PENDING_FIELDS = {
+    size: (a, b) => a.w === b.w && a.h === b.h,
+    r: (a, b) => a.r === b.r,
+    mode: (a, b) => a.mode === b.mode,
+    opp: (a, b) => a.opp === b.opp,
+    first: (a, b) => a.first === b.first,
+    level: (a, b) => a.level === b.level,
+  };
+
+  /** スタート画面：対局中のゲームがあれば、その設定と「未適用」の変更を区別して見せる */
+  function updatePending() {
+    const bar = $("resume-bar");
+    const active = gameExists() && settings;
+    bar.hidden = !active;
+    $("btn-start").textContent = active ? "新しく始める" : "スタート";
+    document.body.classList.toggle("has-game", !!active);
+    const changed = [];
+    if (active) {
+      const cur = readSettings(true);
+      const nowItems = Object.fromEntries(configItems(cur).map(([k, l, v]) => [k, [l, v]]));
+      const oldItems = Object.fromEntries(configItems(settings).map(([k, l, v]) => [k, [l, v]]));
+      for (const k of Object.keys(PENDING_FIELDS)) {
+        if (!PENDING_FIELDS[k](cur, settings)) changed.push(`${oldItems[k][0]} ${oldItems[k][1]} → <b>${nowItems[k][1]}</b>`);
+        for (const el of document.querySelectorAll(`[data-pending="${k}"]`)) el.hidden = PENDING_FIELDS[k](cur, settings);
+      }
+      $("resume-current").innerHTML = chipsHtml(configItems(settings).filter(([k]) => k !== "bgm"));
+    } else {
+      for (const el of document.querySelectorAll("[data-pending]")) el.hidden = true;
+    }
+    const note = $("pending-note");
+    note.innerHTML = changed.length
+      ? `<span class="pending-badge">未適用</span> ${changed.join("、")}<br><small>「新しく始める」を押すと反映されます。「ゲームに戻る」と変更は取り消されます。</small>`
+      : "変更はありません。BGM と音量はすぐ反映されます。";
+    note.classList.toggle("has-changes", changed.length > 0);
   }
 
   // ================================================================ 画面の切り替え
@@ -344,11 +424,15 @@
   function showStart() {
     token++;
     Engine.cancel();
+    hideCutin();
+    // アニメーションの途中なら、その着手を確定させておく（「ゲームに戻る」で続きから遊べるように）
+    if (inflight) { state = inflight.state; last = []; inflight = null; }
     busy = false;
     thinking = false;
     closeMenu();
     applyToUI(settings);
     updateSizeUI();
+    updatePending();
     $("game").hidden = true;
     $("start").hidden = false;
     document.body.classList.replace("on-game", "on-start");
@@ -356,9 +440,24 @@
     $("btn-start").focus();
   }
 
+  /** スタート画面から、設定を変えずに今のゲームへ戻る（未適用の変更は捨てる） */
+  function resumeGame() {
+    if (!gameExists()) return;
+    applyToUI(settings);
+    updateSizeUI();
+    $("start").hidden = true;
+    $("game").hidden = false;
+    document.body.classList.replace("on-start", "on-game");
+    updateLevelUI();
+    layoutBoard();
+    setMessage("ゲームに戻りました。");
+    refresh();
+    maybeCpu();
+  }
+
   const menuOpen = () => !$("menu").hidden;
   function openMenu() {
-    $("menu-game").textContent = `${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r}・${{ human: "2人対戦", cpuR: "CPU が右", cpuL: "CPU が左", cpuLR: "CPU 同士" }[settings.opp]}`;
+    $("menu-game").textContent = `${settings.w}×${settings.h}・${G.MODES[settings.mode].name}・r=${settings.r}・${OPP_NAME[settings.opp]}・先手 ${NAME[settings.first]}`;
     $("menu").hidden = false;
     $("scrim").hidden = false;
     $("btn-menu").setAttribute("aria-expanded", "true");
@@ -376,10 +475,10 @@
   function onLevelChange(e) {
     if (!e.target.checked) return;
     setLevelUI(e.target.value);
-    if (!settings) return;
+    if (!settings || !onGame()) { if (!onGame()) updatePending(); return; }   // スタート画面では「新しく始める」まで未適用
     settings.level = e.target.value;
-    if (!onGame()) return;
     save();
+    updateConfigBar();
     updateLevelUI();
     updateStatus();
     if (thinking) {
@@ -419,6 +518,9 @@
     cursorX = null;
     sel = { L: G.piecesFor(settings.mode, "L")[0], R: G.piecesFor(settings.mode, "R")[0] };
     $("fx").innerHTML = "";
+    hideCutin();
+    inflight = null;
+    updateConfigBar();
     buildBoard();
     buildPieces();
     updateLevelUI();
@@ -453,6 +555,7 @@
     const base = G.landingRow(state.cols, state.h, move.piece, move.x);
     history.push({ state, logLen: logItems.length, last });
     const res = G.applyMove(state, move);
+    inflight = res;
     addLog(mover, move, res);
     updateStatus(true);
     showFloater(null);
@@ -474,7 +577,7 @@
       setMessage(`<b>消去！</b>${n > 1 ? `（連鎖 ${i + 1}/${n}）` : ""} 残り ${c.before.r - 1} 回`);
       renderBoard(c.before, { clearing: c.cells });
       bumpBudget(c.before.r - 1);
-      if (anim) burst(c.cells, c.before, i, n);
+      if (anim) burst(c.cells, c.before, i, n, !isCpu(mover));
       await sleep(anim ? 480 : 420);
       if (my !== token) return;
       const next = i + 1 < n ? res.clears[i + 1].before : res.state;
@@ -485,7 +588,17 @@
     }
     if (my !== token) return;
     state = res.state;
+    inflight = null;
     last = res.clears.length ? [] : res.placed;
+    // 消去のカットイン：人間が消したときは画面を横切る演出（その間は入力を受け付けない）。CPU は控えめな表示だけ
+    if (res.clears.length) {
+      const info = { lines: res.clears.reduce((a, c) => a + c.lines, 0), chain: res.clears.length, player: mover, rAfter: res.state.r };
+      if (isCpu(mover)) showCpuToast(info);
+      else {
+        await showCutin(info);
+        if (my !== token) return;
+      }
+    }
     busy = false;
     if (!res.clears.length) setMessage("&nbsp;");
     refresh();
@@ -499,6 +612,8 @@
     busy = false;
     thinking = false;
     resultHidden = false;
+    hideCutin();
+    inflight = null;
     const pop = () => {
       const h = history.pop();
       state = h.state;
@@ -548,7 +663,7 @@
         thinking = false;
         updateStatus();
         if (!reduced()) {
-          showFloater(res.move, true, state.turn, true);
+          showFloater(res.move, true, state.turn, true, null);
           await sleep(320);
           if (my !== token) return;
         }
@@ -600,13 +715,28 @@
     const pad = W < 420 ? 8 : 12;
     const byW = (W - 2 * pad - gap * (settings.w - 1) - 8) / settings.w;
     // 高さ方向は、盤の上に浮かぶブロックの領域（約 1.25 マス + 余白）も入れる
-    const byH = (H - 2 * pad - gap * (settings.h - 1) - 30) / (settings.h + 1.25);
+    const under = $("under-board") ? $("under-board").offsetHeight + 6 : 0;   // 盤の下（ヒント表・設定バー）
+    const byH = (H - 2 * pad - gap * (settings.h - 1) - 30 - under) / (settings.h + 1.25);
     return { size: Math.floor(Math.max(24, Math.min(120, byW, byH))), gap, pad };
   }
 
   function layoutBoard() {
     if (!settings) return;
+    if (state) renderHint();   // 盤の下の高さを先に決める
     const { size, gap, pad } = cellSize();
+    applyCellSize(size, gap, pad);
+    // 盤の下（ヒント・設定バー）は幅によって折り返すので、はみ出したら少しずつ小さくする
+    const arena = $("arena"), wrap = $("board-wrap");
+    let cur = size;
+    for (let i = 0; i < 6 && cur > 24 && wrap.offsetHeight > arena.clientHeight; i++) {
+      const over = wrap.offsetHeight - arena.clientHeight;
+      cur = Math.max(24, cur - Math.ceil(over / (settings.h + 1.25)) - 1);
+      applyCellSize(cur, gap, pad);
+    }
+    refreshBoard();
+  }
+
+  function applyCellSize(size, gap, pad) {
     const root = document.documentElement.style;
     root.setProperty("--cell", size + "px");
     root.setProperty("--gap", gap + "px");
@@ -616,7 +746,7 @@
     root.setProperty("--fcell", fcell + "px");
     root.setProperty("--spawn-h", Math.round(3 * fcell + 2 * gap * 0.6 + 20) + "px");
     $("board").style.gridTemplateColumns = `repeat(${settings.w}, var(--cell))`;
-    refreshBoard();
+    $("hint-rail").style.setProperty("--w", settings.w);
   }
 
   function buildBoard() {
@@ -655,6 +785,16 @@
       const mv = currentMove();
       if (mv) play(mv);
     };
+    // ヒント表のマス：1回目でその種類・位置を選び、同じマスをもう一度押すと落とす
+    $("hint-rail").onclick = (e) => {
+      const b = e.target.closest(".hm");
+      if (!b || !acceptsInput() || b.classList.contains("none") || b.classList.contains("wait")) return;
+      const mv = { piece: b.dataset.piece, x: +b.dataset.x };
+      if (sel[state.turn] === mv.piece && cursorX === mv.x) { play(mv); return; }
+      sel[state.turn] = mv.piece;
+      cursorX = mv.x;
+      refresh();
+    };
   }
 
   /** 人間が操作できる状態か（CPU の手番・アニメーション中・決着後は受け付けない） */
@@ -683,6 +823,7 @@
         const el = cellEl(x, y);
         const o = st.owner[x][y];
         el.className = "cell" + (o ? " " + o : "");
+        if (el.dataset.mark) delete el.dataset.mark;
         el.style.removeProperty("--fall");
         el.style.removeProperty("--dur");
       }
@@ -706,7 +847,16 @@
     }
     for (const [x, y] of opts.clearing || []) cellEl(x, y).classList.add("clearing");
     if (opts.ghost) {
-      for (const [x, y] of opts.ghost.cells) cellEl(x, y).classList.add("ghost", opts.ghost.owner);
+      for (const [x, y] of opts.ghost.cells) {
+        const el = cellEl(x, y);
+        el.classList.add("ghost", opts.ghost.owner);
+        if (opts.ghost.ev) el.classList.add("ev-" + opts.ghost.ev);
+      }
+      // ヒントモード：ゴーストのいちばん上のマスに、その手の評価の印を出す
+      if (opts.ghost.ev) {
+        const top = opts.ghost.cells.reduce((a, b) => (b[1] > a[1] || (b[1] === a[1] && b[0] < a[0]) ? b : a));
+        cellEl(top[0], top[1]).dataset.mark = EV[opts.ghost.ev].mark;
+      }
     }
     if (opts.badCols) {
       for (const x of opts.badCols) for (let y = 0; y < st.h; y++) if (!st.owner[x][y]) cellEl(x, y).classList.add("ghost-bad");
@@ -715,10 +865,17 @@
   }
 
   let floaterKey = "";
-  /** 盤の上に「次に置くブロック」を浮かせて表示する。mv = null で隠す */
-  function showFloater(mv, ok, owner, cpu) {
+  /** 盤の上に「次に置くブロック」を浮かせて表示する。mv = null で隠す。
+   *  横に「誰の番か・どのブロックか・（ヒントモードなら）その手の評価」の札を付ける。 */
+  function showFloater(mv, ok, owner, cpu, ev) {
     const f = $("floater");
     if (!mv) { f.classList.remove("show"); return; }
+    const pcName = G.PIECES[mv.piece].name;
+    const who = cpu ? `CPU（${NAME[owner]}）` : settings.opp === "human" ? `${NAME[owner]}の番` : `あなたの番`;
+    let badge = "";
+    if (!ok) badge = `<em class="ev ev-bad">置けません</em>`;
+    else if (ev) badge = `<em class="ev ev-${ev}">${EV[ev].mark} ${EV[ev].name}</em>`;
+    $("floater-tag").innerHTML = `<b>${who}</b><span>${pcName}</span>${badge}`;
     const pc = G.PIECES[mv.piece];
     const key = mv.piece + owner;
     if (key !== floaterKey) {
@@ -733,6 +890,8 @@
     const b = cellEl(mv.x + pc.w - 1, settings.h - 1).getBoundingClientRect();
     f.style.width = (b.right - a.left) + "px";
     f.style.transform = `translateX(${a.left - wrap.left}px)`;
+    // 札は盤の中央から遠い側に出す（ブロックと重ならないように）
+    f.classList.toggle("tag-left", mv.x + pc.w / 2 > settings.w / 2);
     f.classList.toggle("bad", !ok);
     f.classList.toggle("cpu", !!cpu);
     f.classList.remove("L", "R");
@@ -750,14 +909,155 @@
       const pw = G.PIECES[mv.piece].w;
       opts.hoverCols = Array.from({ length: pw }, (_, i) => mv.x + i);
       const cells = G.previewCells(state, mv);
-      if (cells) opts.ghost = { cells, owner: state.turn };
+      const ev = moveEval(mv);
+      if (cells) opts.ghost = { cells, owner: state.turn, ev };
       else opts.badCols = opts.hoverCols;
       renderBoard(state, opts);
-      showFloater(mv, !!cells, state.turn);
+      showFloater(mv, !!cells, state.turn, false, ev);
     } else {
       renderBoard(state, opts);
       showFloater(null);
     }
+    renderHint();
+  }
+
+  // ================================================================ ヒントモード（必勝法の表示）
+  // 自分の手番のとき、各列・各ブロックの手を「勝ち・負け・不明」に分けて盤の下に出す。
+  // 計算は別の Web Worker（HintEngine）で logic.js の analyzeHint を動かす。結果は局面ごとにキャッシュする。
+  const HINT_KEY = "blockdrop.hint.v1";
+  const EV = {
+    win: { mark: "○", name: "勝ち", desc: "この手を打てば必勝" },
+    lose: { mark: "×", name: "負け", desc: "相手が正しく打てば負け" },
+    unknown: { mark: "?", name: "不明", desc: "読みの上限に達して読み切れていない" },
+  };
+  const CLS_DESC = {
+    N: "N（手番の人が勝つ）", P: "P（手番でない人が勝つ）", L: "L（どちらの手番でも左の勝ち）", R: "R（どちらの手番でも右の勝ち）",
+  };
+  let hintOn = false;
+  let hintInflight = null;
+  let hintError = "";
+  const hintCache = new Map();   // 局面のキー → analyzeHint の結果
+  const hintKey = (s) => `${s.w}x${s.h}:${s.mode}:${s.r}:${s.turn}:${s.cols.join(",")}`;
+
+  function loadHintSetting() {
+    try { hintOn = !!(JSON.parse(localStorage.getItem(HINT_KEY) || "null") || {}).on; } catch (e) { hintOn = false; }
+  }
+  function setHintMode(on) {
+    hintOn = !!on;
+    try { localStorage.setItem(HINT_KEY, JSON.stringify({ on: hintOn })); } catch (e) { /* 無視 */ }
+    syncHintUI();
+    if (onGame()) { layoutBoard(); updateConfigBar(); }
+  }
+  function syncHintUI() {
+    const b = $("btn-hintmode");
+    b.classList.toggle("on", hintOn);
+    b.setAttribute("aria-pressed", String(hintOn));
+    $("opt-hint").checked = hintOn;
+    document.body.classList.toggle("hint-on", hintOn);
+  }
+
+  /** ヒントを出す場面か：ヒントオン・人間の手番・対局中 */
+  const hintWanted = () => hintOn && !!state && !!settings && onGame() && !G.winner(state) && !isCpu(state.turn);
+  const currentHint = () => (hintWanted() && !busy ? hintCache.get(hintKey(state)) || null : null);
+  function moveEval(mv) {
+    const h = currentHint();
+    if (!h) return null;
+    const m = h.moves.find((x) => x.piece === mv.piece && x.x === mv.x);
+    return m ? m.eval : null;
+  }
+
+  function requestHint() {
+    if (!hintWanted() || hintInflight) return;
+    const key = hintKey(state);
+    if (hintCache.has(key)) return;
+    hintInflight = key;
+    hintError = "";
+    HintEngine.request({ type: "hint", state: plain(state), opts: HintEngine.hintOpts() }).then((res) => {
+      hintInflight = null;
+      if (res) {
+        hintCache.set(key, res);
+        if (hintCache.size > 400) hintCache.delete(hintCache.keys().next().value);
+      }
+      if (onGame()) refreshBoard();
+      requestHint();   // 計算中に局面が変わっていたら、今の局面を計算する
+    }).catch((err) => {
+      hintInflight = null;
+      hintError = err.message;
+      console.error(err);
+      renderHint();
+    });
+  }
+
+  const pointerCol = (m) => m.x + Math.floor((G.PIECES[m.piece].w - 1) / 2);
+
+  /** 盤の下のヒント表（行 = ブロックの種類、列 = 盤の列）と、局面の分類・最善手の1行 */
+  function renderHint() {
+    const rail = $("hint-rail"), info = $("hint-info");
+    if (!hintOn || !settings || !state) { rail.innerHTML = ""; info.innerHTML = ""; return; }
+    requestHint();
+    const rows = Math.max(G.piecesFor(settings.mode, "L").length, G.piecesFor(settings.mode, "R").length);
+    rail.style.setProperty("--rows", rows);
+    if (!hintWanted()) {
+      rail.innerHTML = "";
+      rail.classList.add("idle");
+      const over = G.winner(state);
+      info.innerHTML = `<span class="hint-tag">ヒント</span> ${over ? "対局は終わりました。" : isCpu(state.turn) ? "相手（CPU）の番です。あなたの番になると表示します。" : ""}`;
+      return;
+    }
+    const h = currentHint();
+    const p = state.turn, list = G.piecesFor(settings.mode, p);
+    const mv = cursorX === null ? null : { piece: sel[p], x: cursorX };
+    rail.classList.toggle("idle", !h);
+    let html = "";
+    list.forEach((id, row) => {
+      const pc = G.PIECES[id];
+      const selRow = sel[p] === id;
+      html += `<div class="hr-label${selRow ? " sel" : ""}" style="grid-row:${row + 1}" title="${pc.name}"><span class="mini-ico ${p}" style="grid-template-columns:repeat(${pc.w},auto)">${"<i></i>".repeat(pc.w * pc.h)}</span></div>`;
+      for (let col = 0; col < settings.w; col++) {
+        const x = col - Math.floor((pc.w - 1) / 2);
+        const m = h && h.moves.find((q) => q.piece === id && q.x === x);
+        let cls = "hm", mark = "", title = "";
+        if (!h) { cls += " wait"; }
+        else if (!m) { cls += " none"; title = "置けない"; }
+        else {
+          cls += " ev-" + m.eval; mark = EV[m.eval].mark;
+          title = `${describe(m)}：${EV[m.eval].name}（${EV[m.eval].desc}）`;
+          if (m.eval === "unknown" && m.depth) title += `・深さ ${m.depth} の評価 ${m.score > 0 ? "+" : ""}${m.score}`;
+          if (h.best && h.best.piece === m.piece && h.best.x === m.x) cls += " best";
+          if (mv && m.piece === mv.piece && m.x === mv.x) cls += " cur";
+        }
+        if (selRow) cls += " sel";
+        html += `<button type="button" class="${cls}" style="grid-row:${row + 1};grid-column:${col + 2}" data-piece="${id}" data-x="${x}" title="${title}" aria-label="${title || "計算中"}" tabindex="-1">${mark}</button>`;
+      }
+    });
+    rail.innerHTML = html;
+
+    if (!h) {
+      info.innerHTML = `<span class="hint-tag">ヒント</span> ${hintError ? "計算でエラー：" + escapeHtml(hintError) : `<span class="dots"><i></i><i></i><i></i></span> 読んでいます（${HintEngine.usingWorker ? "Web Worker" : "メインスレッド・予算小"}）`}`;
+      return;
+    }
+    const parts = [];
+    if (settings.mode === "impartial") {
+      if (h.sg !== null) parts.push(`局面 <b class="cls">SG = ${h.sg}</b>（${h.sg > 0 ? "N：手番が勝ち" : "P：手番が負け"}）`);
+      else if (h.cls) parts.push(`局面 <b class="cls">${h.cls}</b>（SG 値は読み切れず）`);
+      else parts.push(`局面 <b class="cls unk">読み切れず</b>`);
+    } else if (h.cls) {
+      parts.push(`局面 <b class="cls">${h.cls}</b> <small>${CLS_DESC[h.cls]}</small>`);
+    } else if (h.win !== null) {
+      parts.push(`手番の${NAME[p]}が<b>${h.win ? "必勝" : "必敗"}</b>（分類は読み切れず）`);
+    } else {
+      parts.push(`局面 <b class="cls unk">読み切れず</b>`);
+    }
+    if (h.best) {
+      const bm = describe(h.best);
+      if (h.best.kind === "win") parts.push(`最善手 <b class="best-mv ev-win">${bm}</b>`);
+      else if (h.best.kind === "lost") parts.push(`どの手も負け。粘る手 <b class="best-mv">${bm}</b>`);
+      else parts.push(`最善手（推定・深さ ${h.depth} まで） <b class="best-mv ev-unknown">${bm}</b>`);
+    }
+    const cnt = (e) => h.moves.filter((m) => m.eval === e).length;
+    parts.push(`<span class="counts"><i class="ev-win">○${cnt("win")}</i><i class="ev-lose">×${cnt("lose")}</i>${cnt("unknown") ? `<i class="ev-unknown">?${cnt("unknown")}</i>` : ""}</span>`);
+    if (!h.complete) parts.push(`<small class="honest">読み切れていない手は「?」（深さ制限つきの評価）</small>`);
+    info.innerHTML = `<span class="hint-tag">ヒント</span> ` + parts.join(" <span class=\"sep\">｜</span> ");
   }
 
   // ================================================================ エフェクト
@@ -780,7 +1080,7 @@
 
   const colorOf = (o) => (o === "R" ? "var(--R-hi)" : o === "L" ? "var(--L-hi)" : "#fff");
 
-  function burst(cells, board, i, n) {
+  function burst(cells, board, i, n, quiet) {
     for (const [x, y] of cells) {
       const [cx, cy, size] = centerOf(x, y);
       spawn("ring", cx, cy, {});
@@ -794,6 +1094,7 @@
         });
       }
     }
+    if (quiet) return;   // 人間の消去はカットインで見せるので、盤の上の小さな表示は出さない
     const pop = document.createElement("div");
     pop.className = "popup";
     pop.innerHTML = n > 1 ? `連鎖 ${i + 1}<small>CHAIN</small>` : `消去！<small>CLEAR</small>`;
@@ -810,6 +1111,85 @@
         spawn("dust", cx + d * size * 0.3, cy + size * 0.48, { "--dx": d * size * 0.45 + "px", "--dy": -size * 0.12 + "px", "--rot": "0deg" });
       }
     }
+  }
+
+  // ---------------------------------------------------------------- 消去のカットイン
+  // 帯が画面を斜めに横切り、「nライン消去！」「連鎖×n」を大きく出す。4つの小さなマスが1列にそろう印は
+  // このゲームの「4つ並ぶと消える」を表す。消した本数・連鎖が多いほど段階（t1〜t3）が上がって派手になる。
+  function cutinTier(lines, chain) {
+    if (chain >= 3 || lines >= 4 || (chain >= 2 && lines >= 3)) return 3;
+    if (chain >= 2 || lines >= 2) return 2;
+    return 1;
+  }
+
+  let cutinTimer = 0, cutinDone = null;
+  let cutinSlow = 1, cutinFreeze = null;   // 動作確認用（スクリーンショットのためにコンソールから遅くする・止める）
+  function showCutin({ lines, chain, player, rAfter }) {
+    const el = $("cutin");
+    const tier = cutinTier(lines, chain);
+    const simple = reduced();
+    const dur = Math.round((simple ? 900 : [0, 1050, 1300, 1500][tier]) * cutinSlow);
+    const who = settings.opp === "human" ? `${NAME[player]}のプレイヤー` : "あなた";
+    const tiles = (k) => Array.from({ length: k }, (_, j) => `<i style="--j:${j}"></i>`).join("");
+    el.className = `cutin ${player} t${tier}${simple ? " simple" : ""}`;
+    el.style.setProperty("--dur", dur + "ms");
+    // 動作確認用：cutinFreeze に 0〜1 を入れると、その時点のコマで止める（スクリーンショット用）
+    if (cutinFreeze !== null) { el.classList.add("freeze"); el.style.setProperty("--freeze", cutinFreeze); } else el.style.removeProperty("--freeze");
+    el.innerHTML = `
+      <div class="ci-flash"></div>
+      ${tier >= 2 && !simple ? `<div class="ci-band ci-back"></div>` : ""}
+      ${tier >= 3 && !simple ? `<div class="ci-band ci-back2"></div>` : ""}
+      <div class="ci-band ci-main-band">
+        <div class="ci-inner">
+          <span class="ci-mark" aria-hidden="true">${tiles(4)}</span>
+          <span class="ci-text">
+            <span class="ci-kicker">${who}</span>
+            <b class="ci-main">${lines}ライン消去！</b>
+            ${chain > 1 ? `<span class="ci-chain">連鎖<span class="x">×</span>${chain}</span>` : ""}
+            <span class="ci-sub">残り消去 ${rAfter} 回</span>
+          </span>
+        </div>
+      </div>
+      ${simple ? "" : `<div class="ci-bits" aria-hidden="true">${tiles(6 + tier * 6)}</div>`}`;
+    if (!simple) {
+      for (const b of el.querySelectorAll(".ci-bits i")) {
+        b.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+        b.style.setProperty("--y", (35 + Math.random() * 30).toFixed(1) + "%");
+        b.style.setProperty("--dx", Math.round((Math.random() - 0.3) * 260) + "px");
+        b.style.setProperty("--dy", Math.round((Math.random() - 0.5) * 180) + "px");
+        b.style.setProperty("--d", (Math.random() * 0.25).toFixed(2) + "s");
+      }
+    }
+    el.setAttribute("aria-label", `${lines}ライン消去${chain > 1 ? `、連鎖${chain}` : ""}`);
+    el.hidden = false;
+    cutinActive = true;
+    const wrap = $("board-wrap");
+    wrap.classList.remove("quake1", "quake2", "quake3");
+    if (!simple && tier >= 2) { void wrap.offsetWidth; wrap.classList.add("quake" + tier); }
+    return new Promise((resolve) => {
+      cutinDone = resolve;
+      cutinTimer = setTimeout(hideCutin, dur);
+    });
+  }
+  function hideCutin() {
+    clearTimeout(cutinTimer);
+    const el = $("cutin");
+    el.hidden = true;
+    el.innerHTML = "";
+    $("board-wrap").classList.remove("quake1", "quake2", "quake3");
+    cutinActive = false;
+    if (cutinDone) { const d = cutinDone; cutinDone = null; d(); }
+  }
+
+  /** CPU が消したときは控えめに：盤の上に小さな札を出すだけ（入力は止めない） */
+  let toastTimer = 0;
+  function showCpuToast({ lines, chain, player }) {
+    const t = $("cpu-toast");
+    t.className = `cpu-toast ${player}`;
+    t.textContent = `CPU（${NAME[player]}）が ${lines}ライン消去${chain > 1 ? `・連鎖×${chain}` : ""}`;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 1600);
   }
 
   function bumpBudget(n) {
@@ -947,16 +1327,21 @@
     return `${pc.name}を${cols}`;
   }
 
+  /** 棋譜の1行：誰が（左右と、あなた／CPU）、どのブロックを、どの列に置いたか。消去が起きた手は目立たせる */
   function addLog(p, mv, res) {
-    let html = `<span class="who-tag">${NAME[p]}</span> ${describe(mv)}`;
+    const pc = G.PIECES[mv.piece];
+    const cols = pc.w === 1 ? `${mv.x + 1}列` : `${mv.x + 1}〜${mv.x + pc.w}列`;
+    const icon = `<span class="mini-ico ${p}" style="grid-template-columns:repeat(${pc.w},auto)" aria-hidden="true">${"<i></i>".repeat(pc.w * pc.h)}</span>`;
+    let html = `<span class="who-tag">${NAME[p]}<small>${escapeHtml(whoLabel(p))}</small></span>${icon}<span class="mv">${pc.name}<span class="arrow">→</span><b>${cols}</b></span>`;
     const n = res.clears.length;
-    if (n) html += ` <span class="clr">消去${n > 1 ? "×" + n : ""} r→${res.state.r}</span>`;
+    const lines = res.clears.reduce((a, c) => a + c.lines, 0);
+    if (n) html += `<span class="clr">★ ${lines}ライン消去${n > 1 ? `・連鎖×${n}` : ""}<span class="rr">r ${res.clears[0].before.r}→${res.state.r}</span></span>`;
     logItems.push({ p, html, clears: n });
   }
 
   function renderLog() {
     const ol = $("log");
-    ol.innerHTML = logItems.map((it, i) => `<li class="${it.p}"><span class="n">${i + 1}</span><span class="t">${it.html}</span></li>`).join("");
+    ol.innerHTML = logItems.map((it, i) => `<li class="${it.p}${it.clears ? " clear" : ""}"><span class="n">${i + 1}</span><span class="t">${it.html}</span></li>`).join("");
     ol.scrollTop = ol.scrollHeight;
     $("log-empty").hidden = logItems.length > 0;
   }
@@ -971,6 +1356,8 @@
       if (k === "Enter" && !(tgt && tgt.matches("button, a"))) { e.preventDefault(); startGame(); }
       return;
     }
+    if (cutinActive) { e.preventDefault(); return; }   // カットイン中は入力を受け付けない
+    if ((k === "h" || k === "H") && !menuOpen()) { e.preventDefault(); setHintMode(!hintOn); return; }
     if (k === "Escape") { e.preventDefault(); if (menuOpen()) closeMenu(); else openMenu(); return; }
     if (menuOpen()) return;
     if (k === "Backspace") { undo(); e.preventDefault(); return; }
@@ -1002,11 +1389,20 @@
   });
 
   Engine.spawn();
+  HintEngine.spawn();
   Bgm.init();
+  Bgm.onChange = () => { updateConfigBar(); updatePending(); };
+  loadHintSetting();
   initSettingsUI();
+  syncHintUI();
+  updatePending();
   settings = readSettings();
   // 最初はスタート画面。ゲーム画面は「スタート」で作る
 
   // 動作確認用（コンソールから状態を見るため）
-  window.BlockDropApp = { get state() { return state; }, get settings() { return settings; }, engine: Engine, bgm: Bgm, play, startGame, showStart };
+  window.BlockDropApp = {
+    get state() { return state; }, get settings() { return settings; }, engine: Engine, hintEngine: HintEngine, bgm: Bgm,
+    play, startGame, showStart, resumeGame, setHintMode, get hint() { return currentHint(); }, showCutin,
+    set cutinSlow(v) { cutinSlow = v; }, set cutinFreeze(v) { cutinFreeze = v; }, get cutinActive() { return cutinActive; },
+  };
 })();

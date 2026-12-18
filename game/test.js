@@ -464,5 +464,138 @@ test("handleCpuRequest（Worker とメインスレッド共通）：強さ別の
   assert.deepStrictEqual(structuredClone(a), a);
 });
 
+// ---------------------------------------------------------------------------
+// 消去のライン数（カットイン演出で使う）
+test("ライン数：横4連は1本、5連も1本、縦横の交差は2本", () => {
+  assert.strictEqual(G.countLines(colsFrom(["....", "....", "....", "####"]), 4), 1);
+  assert.strictEqual(G.countLines(colsFrom([".....", "#####"]), 2), 1);
+  assert.strictEqual(G.countLines(colsFrom(["..#.", "..#.", "..#.", "####"]), 4), 2);
+  assert.strictEqual(G.countLines(colsFrom(["###.", "...."]), 2), 0);
+  // applyMove の clears に本数が入る
+  const st = { ...G.createGame({ width: 4, height: 4, r: 1, mode: "impartial" }), cols: colsFrom(["....", "....", "....", "###."]) };
+  st.owner = st.cols.map((c) => Array.from({ length: 4 }, (_, y) => ((c >>> y) & 1 ? "L" : 0)));
+  const res = G.applyMove(st, { piece: "V", x: 3 });
+  assert.strictEqual(res.clears.length, 1);
+  assert.strictEqual(res.clears[0].lines, 1);
+});
+
+// ---------------------------------------------------------------------------
+// ヒント（必勝法の表示）：analyzeHint の結果を、別に作ったソルバーの完全読みと照合する
+function randomPosition(w, h, mode, r, plies, rand) {
+  let st = G.createGame({ width: w, height: h, r, mode, first: rand() < 0.5 ? "L" : "R" });
+  for (let i = 0; i < plies; i++) {
+    const ms = G.legalMoves(st);
+    if (!ms.length) break;
+    st = G.applyMove(st, ms[Math.floor(rand() * ms.length)]).state;
+  }
+  return st;
+}
+const plainState = (s) => ({ w: s.w, h: s.h, mode: s.mode, r: s.r, turn: s.turn, cols: s.cols.slice() });
+
+/** 参照：予算なしの完全読みで、各合法手が勝ちか（相手が必敗になるか） */
+function referenceHint(st) {
+  const ref = new G.Solver(st.w, st.h, st.mode);
+  const opp = G.other(st.turn);
+  const moves = G.legalMovesCols(st.cols, st.h, st.mode, st.turn).map((mv) => {
+    const nx = G.applyCols(st.cols, st.h, st.r, mv.piece, mv.x);
+    return { key: mv.piece + mv.x, win: !ref.wins(nx.cols, nx.r, opp) };
+  });
+  const lWins = ref.wins(st.cols, st.r, "L"), rWins = ref.wins(st.cols, st.r, "R");
+  return { moves, win: ref.wins(st.cols, st.r, st.turn), cls: G.outcomeClass(lWins, rWins) };
+}
+
+test("ヒント：既知の小さい盤面で「勝ち」と出る手が完全読みの必勝手と一致する（3×3〜5×5・両モード・ランダム局面 約 120 個）", () => {
+  const rand = rng(11);
+  let checked = 0, winMoves = 0;
+  for (const [w, h, mode, r] of [[3, 3, "partizan", 2], [4, 4, "partizan", 3], [4, 4, "impartial", 2], [5, 5, "partizan", 1], [5, 4, "impartial", 1], [4, 5, "partizan", 4]]) {
+    const solver = new G.Solver(w, h, mode);   // ゲームと同じく memo を使い回す
+    for (let k = 0; k < 20; k++) {
+      const st = randomPosition(w, h, mode, r, Math.floor(rand() * 6), rand);
+      if (G.winner(st)) continue;
+      const hint = G.analyzeHint(solver, plainState(st), { nodeBudget: 5e6 });
+      const ref = referenceHint(st);
+      assert.strictEqual(hint.complete, true, "小さい盤面は読み切れる");
+      assert.strictEqual(hint.win, ref.win);
+      assert.strictEqual(hint.cls, ref.cls, `分類 ${w}x${h} ${mode}`);
+      assert.strictEqual(hint.moves.length, ref.moves.length);
+      for (const m of hint.moves) {
+        const rm = ref.moves.find((x) => x.key === m.piece + m.x);
+        assert.ok(rm, "合法手だけを評価する");
+        assert.strictEqual(m.eval, rm.win ? "win" : "lose", `${m.piece}${m.x} @ ${w}x${h} ${mode}`);
+        if (rm.win) winMoves++;
+      }
+      // 最善手：勝ちがあれば勝ち手、なければ「負け確定」
+      if (ref.win) assert.ok(hint.best.kind === "win" && ref.moves.find((x) => x.key === hint.best.piece + hint.best.x).win);
+      else assert.strictEqual(hint.best.kind, "lost");
+      checked++;
+    }
+  }
+  assert.ok(checked >= 90 && winMoves > 20, `checked=${checked} winMoves=${winMoves}`);
+});
+
+test("ヒント：空盤面の分類が既知の結果と一致（4×4 非不偏 r=0..7、5×5 非不偏 r=0..2、不偏の SG 値）", () => {
+  const s4 = new G.Solver(4, 4, "partizan");
+  const empty = (w) => new Array(w).fill(0);
+  for (let r = 0; r <= 7; r++) {
+    const hint = G.analyzeHint(s4, { w: 4, h: 4, mode: "partizan", r, turn: "L", cols: empty(4) }, { nodeBudget: 5e6 });
+    assert.strictEqual(hint.cls, r <= 3 ? "L" : "P", `4x4 r=${r}`);
+  }
+  const s5 = new G.Solver(5, 5, "partizan");
+  for (const [r, cls] of [[0, "R"], [1, "L"], [2, "L"]]) {
+    assert.strictEqual(G.analyzeHint(s5, { w: 5, h: 5, mode: "partizan", r, turn: "R", cols: empty(5) }, { nodeBudget: 5e6 }).cls, cls, `5x5 r=${r}`);
+  }
+  for (const [n, maxR] of [[3, 6], [4, 8]]) {
+    const s = new G.Solver(n, n, "impartial");
+    for (let r = 0; r <= maxR; r++) {
+      const hint = G.analyzeHint(s, { w: n, h: n, mode: "impartial", r, turn: "L", cols: empty(n) }, { nodeBudget: 5e6 });
+      const g = knownSG(n, r);
+      assert.strictEqual(hint.sg, g, `SG ${n}x${n} r=${r}`);
+      assert.strictEqual(hint.cls, g > 0 ? "N" : "P");
+      assert.strictEqual(hint.moves.some((m) => m.eval === "win"), g > 0);
+    }
+  }
+});
+
+test("ヒント：予算が足りないときは「不明」にし、確定させた手は完全読みと矛盾しない（5×5 小予算）", () => {
+  const rand = rng(5);
+  let unknown = 0, decided = 0;
+  for (const mode of ["partizan", "impartial"]) {
+    for (let k = 0; k < 8; k++) {
+      const st = randomPosition(5, 5, mode, 2, Math.floor(rand() * 3), rand);
+      if (G.winner(st)) continue;
+      const hint = G.analyzeHint(new G.Solver(5, 5, mode), plainState(st), { nodeBudget: 300, timeMs: 20 });
+      const ref = referenceHint(st);
+      for (const m of hint.moves) {
+        const rm = ref.moves.find((x) => x.key === m.piece + m.x);
+        if (m.eval === "unknown") { unknown++; assert.strictEqual(m.exact, false); continue; }
+        decided++;
+        assert.strictEqual(m.eval, rm.win ? "win" : "lose", `${mode} ${m.piece}${m.x}`);
+      }
+      if (hint.win !== null) assert.strictEqual(hint.win, ref.win);
+      if (hint.cls !== null) assert.strictEqual(hint.cls, ref.cls);
+      if (!hint.complete) assert.ok(hint.moves.some((m) => !m.exact) || hint.cls === null);
+    }
+  }
+  assert.ok(unknown > 0, "小予算では読み切れない手が出る");
+});
+
+test("ヒント：7×7 では読み切れず、不明の手に深さ制限つきの評価（深さ・点数）を付ける", () => {
+  const st = G.createGame({ width: 7, height: 7, r: 3, mode: "partizan" });
+  const t0 = Date.now();
+  const hint = G.analyzeHint(new G.Solver(7, 7, "partizan"), plainState(st), { nodeBudget: 30000, timeMs: 150 });
+  assert.ok(Date.now() - t0 < 3000, "予算内で返る");
+  assert.strictEqual(hint.complete, false);
+  assert.strictEqual(hint.cls, null);
+  assert.ok(hint.depth >= 1);
+  for (const m of hint.moves) {
+    assert.strictEqual(m.eval, "unknown");
+    assert.ok(Number.isFinite(m.score) && m.depth >= 1);
+  }
+  assert.strictEqual(hint.best.kind, "estimate");
+  // Worker から返せる形（構造化複製）
+  const viaReq = G.handleCpuRequest({ type: "hint", state: plainState(st), opts: { nodeBudget: 2000, timeMs: 30 } }, new Map());
+  assert.deepStrictEqual(structuredClone(viaReq), viaReq);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

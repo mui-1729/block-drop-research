@@ -18,10 +18,20 @@
         <p class="lead">交互にブロックを落とします。縦か横に4マス以上そろうと消えて、残り消去回数 <var>r</var> が1減ります。<strong>置ける手がなくなった人の負け</strong>です。</p>
       </header>
 
+      <!-- 対局中にスタート画面へ来たとき：今のゲームの設定と、まだ反映していない変更 -->
+      <div class="resume-bar" id="resume-bar" hidden>
+        <div class="resume-head">
+          <span class="resume-title">対局中のゲームの設定</span>
+          <button type="button" id="btn-resume" class="resume-btn">ゲームに戻る</button>
+        </div>
+        <div class="cfg-chips" id="resume-current"></div>
+        <p class="pending-note" id="pending-note" aria-live="polite"></p>
+      </div>
+
       <div class="start-grid">
         <!-- 盤面サイズ -->
         <div class="card size-card">
-          <h2>盤面の大きさ</h2>
+          <h2>盤面の大きさ <span class="pending-badge" data-pending="size" hidden>未適用</span></h2>
           <div class="size-row">
             <div class="size-preview" id="size-preview" aria-hidden="true"></div>
             <div class="size-controls">
@@ -49,7 +59,7 @@
           <input type="hidden" id="opt-w" value="5">
           <input type="hidden" id="opt-h" value="5">
           <div class="r-row">
-            <span class="r-label">消去予算 <var>r</var></span>
+            <span class="r-label">消去予算 <var>r</var> <span class="pending-badge" data-pending="r" hidden>未適用</span></span>
             <div class="stepper compact" role="group" aria-label="消去予算">
               <button type="button" data-step="r" data-d="-1" aria-label="消去予算を減らす">−</button>
               <input id="opt-r" type="number" min="0" max="99" value="1" inputmode="numeric" aria-label="消去予算 r">
@@ -61,19 +71,19 @@
 
         <!-- ルール・対戦 -->
         <div class="card">
-          <h2>モード</h2>
+          <h2>モード <span class="pending-badge" data-pending="mode" hidden>未適用</span></h2>
           <div class="choice">
             <label><input type="radio" name="mode" value="partizan" checked><span><b>非不偏</b><small>左：縦・正方形／右：横・正方形</small></span></label>
             <label><input type="radio" name="mode" value="impartial"><span><b>不偏</b><small>両者：縦・横・正方形</small></span></label>
           </div>
-          <h2 class="mt">対戦</h2>
+          <h2 class="mt">対戦 <span class="pending-badge" data-pending="opp" hidden>未適用</span></h2>
           <div class="chips" role="radiogroup" aria-label="対戦">
             <label><input type="radio" name="opp" value="cpuR" checked><span>CPU が右</span></label>
             <label><input type="radio" name="opp" value="cpuL"><span>CPU が左</span></label>
             <label><input type="radio" name="opp" value="human"><span>2人で対戦</span></label>
             <label><input type="radio" name="opp" value="cpuLR"><span>CPU 同士</span></label>
           </div>
-          <h2 class="mt">先手</h2>
+          <h2 class="mt">先手 <span class="pending-badge" data-pending="first" hidden>未適用</span></h2>
           <div class="chips" role="radiogroup" aria-label="先手">
             <label><input type="radio" name="first" value="L" checked><span class="sideL">左</span></label>
             <label><input type="radio" name="first" value="R"><span class="sideR">右</span></label>
@@ -82,7 +92,7 @@
 
         <!-- CPU・BGM -->
         <div class="card">
-          <h2>CPU の強さ</h2>
+          <h2>CPU の強さ <span class="pending-badge" data-pending="level" hidden>未適用</span></h2>
           <div class="segmented wide" role="radiogroup" aria-label="CPU の強さ">
             <label><input type="radio" name="level" value="weak" data-level><span>よわい</span></label>
             <label><input type="radio" name="level" value="normal" data-level><span>ふつう</span></label>
@@ -129,6 +139,7 @@
       </div>
 
       <div class="hud-actions">
+        <button class="hint-toggle" id="btn-hintmode" aria-pressed="false" title="ヒントモード：各手の勝ち・負けを表示（H）"><span class="bulb" aria-hidden="true"></span><span class="ht-label">ヒント</span><span class="ht-state" aria-hidden="true"></span></button>
         <button class="icon-btn" id="btn-undo" aria-label="1手戻す" title="1手戻す（Backspace）">↶</button>
         <button class="icon-btn" id="btn-restart" aria-label="リスタート" title="リスタート">↻</button>
       </div>
@@ -136,9 +147,15 @@
 
     <div class="arena" id="arena">
       <div class="board-wrap" id="board-wrap">
-        <div class="spawn" aria-hidden="true"><div class="floater" id="floater"><div class="floater-piece" id="floater-piece"></div><span class="floater-arrow"></span></div></div>
+        <div class="spawn" aria-hidden="true"><div class="floater" id="floater"><div class="floater-tag" id="floater-tag"></div><div class="floater-piece" id="floater-piece"></div><span class="floater-arrow"></span></div></div>
         <div id="board" class="board" role="grid" aria-label="盤面"></div>
         <div id="fx" class="fx" aria-hidden="true"></div>
+        <div class="cpu-toast" id="cpu-toast" role="status" hidden></div>
+        <div class="under-board" id="under-board">
+          <div class="hint-rail" id="hint-rail" aria-label="ヒント：各列・各ブロックの評価（○ 勝ち・× 負け・? 不明）"></div>
+          <div class="hint-info" id="hint-info" aria-live="polite"></div>
+          <div class="config-bar cfg-chips" id="config-bar" role="note"></div>
+        </div>
         <div id="result" class="result hidden" role="dialog" aria-modal="false" aria-labelledby="result-title">
           <div class="confetti" id="confetti" aria-hidden="true"></div>
           <div class="result-card">
@@ -163,8 +180,11 @@
 
     <footer class="statusline">
       <div class="message" id="message" aria-live="polite">&nbsp;</div>
-      <div class="keyhint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> 移動 <kbd>↓</kbd> 落とす <kbd>↑</kbd> 種類 <kbd>Esc</kbd> メニュー</div>
+      <div class="keyhint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> 移動 <kbd>↓</kbd> 落とす <kbd>↑</kbd> 種類 <kbd>H</kbd> ヒント <kbd>Esc</kbd> メニュー</div>
     </footer>
+
+    <!-- 消去のカットイン（表示中は入力を受け付けない） -->
+    <div class="cutin" id="cutin" role="status" aria-live="assertive" hidden></div>
 
     <!-- メニュー（ゲーム中の設定・形勢・棋譜） -->
     <div class="scrim" id="scrim" hidden></div>
@@ -175,6 +195,11 @@
       </div>
       <div class="menu-body">
         <p class="menu-game" id="menu-game"></p>
+        <p class="hint">強さ・BGM・ヒントはすぐ反映されます。盤面の大きさ・r・ルール・対戦形式・先手は「設定を変える」から選び、「新しく始める」で反映されます。</p>
+
+        <h3>ヒントモード</h3>
+        <label class="switch"><input type="checkbox" id="opt-hint"><span class="track" aria-hidden="true"></span><span>必勝法を表示する（<kbd>H</kbd>）</span></label>
+        <p class="hint">自分の手番で、各列・各ブロックの手を ○ 勝ち・× 負け・? 不明（読み切れていない）で盤の下に出します。局面の分類（N/P/L/R、不偏なら SG 値）と最善手も出します。</p>
 
         <h3>CPU の強さ</h3>
         <div class="segmented wide" role="radiogroup" aria-label="CPU の強さ">
@@ -208,11 +233,12 @@
           <li><kbd>↑</kbd><kbd>X</kbd><span>次の種類</span><kbd>Z</kbd><span>前の種類</span></li>
           <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>種類を直接選ぶ</span></li>
           <li><kbd>Backspace</kbd><span>1手戻す</span><kbd>Esc</kbd><span>メニュー</span></li>
+          <li><kbd>H</kbd><span>ヒントモードのオン／オフ</span></li>
           <li class="mouse">マウス：列に合わせてクリック。タッチ：1回目で位置を決め、同じ列をもう1回で落とす。</li>
         </ul>
 
         <p class="engine" id="engine-status"></p>
-        <button id="btn-home" class="wide">スタート画面に戻る</button>
+        <button id="btn-home" class="wide">設定を変える（スタート画面へ）</button>
         <p class="hint center"><a href="../RULES.md">RULES.md</a>・<a href="README.md">遊び方</a></p>
       </div>
     </aside>

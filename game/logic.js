@@ -95,6 +95,27 @@
     return any ? clear : null;
   }
 
+  /** 4マス以上並んだ「ライン」（縦・横の極大な連続）の本数。消去の演出で使う */
+  function countLines(cols, h) {
+    const w = cols.length;
+    let n = 0;
+    const runs = (m, len) => {
+      let k = 0, c = 0;
+      for (let i = 0; i <= len; i++) {
+        if (i < len && ((m >>> i) & 1)) k++;
+        else { if (k >= 4) c++; k = 0; }
+      }
+      return c;
+    };
+    for (let x = 0; x < w; x++) n += runs(cols[x], h);
+    for (let y = 0; y < h; y++) {
+      let row = 0;
+      for (let x = 0; x < w; x++) if ((cols[x] >>> y) & 1) row |= 1 << x;
+      n += runs(row, w);
+    }
+    return n;
+  }
+
   /** 消去マスを除き、各列を下に詰める */
   function compactCols(cols, clear) {
     return cols.map((c, x) => {
@@ -176,7 +197,7 @@
   /**
    * 着手を適用する。元の state は変更しない。
    * 返り値: { state, placed: [[x,y]...], clears: [{ before, cells: [[x,y]...] }...] }
-   *   clears の各要素は連鎖の1段（before はその消去直前の盤面 state）。
+   *   clears の各要素は連鎖の1段（before はその消去直前の盤面 state、lines は消えたラインの本数）。
    */
   function applyMove(state, move) {
     if (!isLegal(state, move)) throw new Error("illegal move: " + JSON.stringify(move));
@@ -192,7 +213,7 @@
       const cells = [];
       for (let x = 0; x < state.w; x++)
         for (let y = 0; y < state.h; y++) if ((clear[x] >>> y) & 1) cells.push([x, y]);
-      clears.push({ before: { ...state, cols, owner, r }, cells });
+      clears.push({ before: { ...state, cols, owner, r }, cells, lines: countLines(cols, state.h) });
       owner = owner.map((col, x) => {
         const kept = col.filter((o, y) => o && !((clear[x] >>> y) & 1));
         while (kept.length < state.h) kept.push(0);
@@ -252,12 +273,56 @@
       return res;
     }
 
+    /** memo が大きくなりすぎたら捨てる（Map の上限とメモリ対策） */
+    trimMemo(limit = MEMO_LIMIT) {
+      let n = 0;
+      for (const m of this.memo) if (m) n += m.size;
+      for (const m of this.sgMemo || []) if (m) n += m.size;
+      if (n > limit) { this.memo = []; this.sgMemo = []; }
+    }
+
     /** 予算つき完全読み。決着がつけば true/false、予算切れなら null。 */
     tryWins(cols, r, turn, budget) {
+      this.trimMemo();
       this.nodes = 0;
       this.budget = budget;
       try {
         return this.wins(cols, r, turn);
+      } catch (e) {
+        if (e instanceof BudgetExceeded) return null;
+        throw e;
+      } finally {
+        this.budget = Infinity;
+      }
+    }
+
+    /** 不偏モードの SG 値（完全読み）。node 予算を超えたら BudgetExceeded。 */
+    sg(cols, r) {
+      if (!this.sgMemo) this.sgMemo = [];
+      let m = this.sgMemo[r];
+      if (!m) m = this.sgMemo[r] = new Map();
+      const k = this.key(cols, "L");
+      const hit = m.get(k);
+      if (hit !== undefined) return hit;
+      if (++this.nodes > this.budget) throw new BudgetExceeded();
+      const seen = new Set();
+      for (const mv of legalMovesCols(cols, this.h, this.mode, "L")) {
+        const nx = applyCols(cols, this.h, r, mv.piece, mv.x);
+        seen.add(this.sg(nx.cols, nx.r));
+      }
+      let g = 0;
+      while (seen.has(g)) g++;
+      m.set(k, g);
+      return g;
+    }
+
+    /** 予算つき SG 値。予算切れなら null。 */
+    trySG(cols, r, budget) {
+      this.trimMemo();
+      this.nodes = 0;
+      this.budget = budget;
+      try {
+        return this.sg(cols, r);
       } catch (e) {
         if (e instanceof BudgetExceeded) return null;
         throw e;
@@ -418,6 +483,7 @@
   }
 
   const WIN = 1e6;
+  const MEMO_LIMIT = 6000000; // memo の合計がこれを超えたら捨てる（Map の上限は約 1600 万）
 
   /** 各合法手について「即勝ち（相手に手がない）」「1手負け（相手に即勝ちの返し手がある）」を調べる */
   function quickScan(state) {
@@ -436,6 +502,127 @@
     });
   }
 
+  /** 左手番・右手番それぞれの勝敗から分類 N / P / L / R を決める（どちらか不明なら null） */
+  function outcomeClass(lWins, rWins) {
+    if (lWins === null || rWins === null) return null;
+    if (lWins && rWins) return "N";
+    if (!lWins && !rWins) return "P";
+    return lWins ? "L" : "R";
+  }
+
+  /**
+   * ヒント（必勝法の表示）用の解析。手番側の各合法手を「勝ち・負け・不明」に分類する。
+   *   win     : その手を打てば手番側の必勝（相手から見て必敗の局面に移る）
+   *   lose    : その手を打つと、相手が正しく打てば手番側の負け
+   *   unknown : 予算（ノード数・時間）の範囲では読み切れなかった
+   * 完全読みは Solver の memo を使い回す。読み切れなかった手は、時間制限つきの深さ制限 αβ 探索で
+   * 評価し（score・depth）、その深さの中で決着が見えれば win / lose に確定させる。
+   * opts: { nodeBudget, perMoveBudget, timeMs }
+   * 返り値（構造化複製できる素のオブジェクト）:
+   *   { turn, moves: [{ piece, x, eval, exact, score?, depth? }], win: true|false|null,
+   *     cls: "N"|"P"|"L"|"R"|null, lWins, rWins, sg: number|null, best: { piece, x, kind }|null,
+   *     complete: boolean, depth: number }
+   */
+  function analyzeHint(solver, st, opts = {}) {
+    const budget = opts.nodeBudget ?? 400000;    // この解析全体で使うノード数の目安
+    let left = budget;
+    const spend = (fn, cap) => {
+      const res = fn(Math.max(1, Math.min(cap, left)));
+      left -= Math.min(solver.nodes, left);
+      return res;
+    };
+    const timeMs = opts.timeMs ?? 600;
+    const { cols, r, turn, h, mode } = st;
+    const opp = other(turn);
+    const legal = legalMovesCols(cols, h, mode, turn);
+    const children = legal.map((mv) => ({ mv, nx: applyCols(cols, h, r, mv.piece, mv.x) }));
+
+    // 1. 局面全体の勝敗（手番側）
+    let win = legal.length ? spend((b) => solver.tryWins(cols, r, turn, b), Math.floor(budget / 2)) : false;
+    const perMove = opts.perMoveBudget ?? Math.max(5000, Math.floor(left / Math.max(1, legal.length)));
+
+    // 2. 各手の勝敗（子局面は相手の手番）
+    const moves = children.map((c) => {
+      const oppWins = left > 0 ? spend((b) => solver.tryWins(c.nx.cols, c.nx.r, opp, b), perMove) : null;
+      const ev = oppWins === false ? "win" : oppWins === true ? "lose" : "unknown";
+      return { piece: c.mv.piece, x: c.mv.x, eval: ev, exact: ev !== "unknown" };
+    });
+    if (moves.some((m) => m.eval === "win")) win = true;
+    else if (moves.every((m) => m.eval === "lose")) win = false;
+
+    // 3. 読み切れなかった手：深さ制限つき反復深化 αβ で評価する
+    let depthDone = 0;
+    const unknown = moves.map((m, i) => i).filter((i) => moves[i].eval === "unknown");
+    if (unknown.length) {
+      const deadline = Date.now() + timeMs;
+      for (let depth = 1; depth <= 64; depth++) {
+        try {
+          solver.nodes = 0;
+          const scores = unknown.map((i) => {
+            const c = children[i];
+            return -solver.negamax(c.nx.cols, c.nx.r, opp, depth - 1, -Infinity, Infinity, 1, deadline);
+          });
+          unknown.forEach((i, k) => { moves[i].score = scores[k]; moves[i].depth = depth; });
+          depthDone = depth;
+          if (scores.every((v) => Math.abs(v) > WIN - 1000)) break;
+        } catch (e) {
+          if (e instanceof BudgetExceeded) break;
+          throw e;
+        }
+      }
+      for (const i of unknown) {
+        const m = moves[i];
+        if (m.score === undefined) continue;
+        // 深さ制限の中で強制勝ち・強制負けが見えたら確定（αβ は窓を狭めていないので値は正確）
+        if (m.score > WIN - 1000) { m.eval = "win"; m.exact = true; }
+        else if (m.score < -WIN + 1000) { m.eval = "lose"; m.exact = true; }
+      }
+      if (moves.some((m) => m.eval === "win")) win = true;
+      else if (moves.every((m) => m.eval === "lose")) win = false;
+    }
+
+    // 4. 局面の分類（非不偏：N/P/L/R、不偏：SG 値）
+    let lWins = null, rWins = null, sg = null, cls = null;
+    if (mode === "impartial") {
+      sg = spend((b) => solver.trySG(cols, r, b), budget);
+      if (sg !== null) win = sg > 0;
+      cls = win === null ? null : win ? "N" : "P";
+      lWins = rWins = win;
+    } else {
+      const otherWins = !legalMovesCols(cols, h, mode, opp).length ? false
+        : left > 0 ? spend((b) => solver.tryWins(cols, r, opp, b), budget) : null;
+      if (turn === "L") { lWins = win; rWins = otherWins; } else { rWins = win; lWins = otherWins; }
+      cls = outcomeClass(lWins, rWins);
+    }
+
+    // 5. 最善手：勝ち手があればその1つ。なければ深さ制限の評価がいちばん高い手（負け確定なら粘る手）
+    let best = null;
+    const winning = moves.filter((m) => m.eval === "win");
+    if (winning.length) {
+      best = { piece: winning[0].piece, x: winning[0].x, kind: "win" };
+    } else if (moves.length) {
+      const pool = moves.filter((m) => m.eval === "unknown");
+      if (pool.length) {
+        const top = pool.reduce((a, b) => ((b.score ?? -Infinity) > (a.score ?? -Infinity) ? b : a));
+        best = { piece: top.piece, x: top.x, kind: "estimate" };
+      } else {
+        // すべて負け：相手の手が多く残る（すぐには終わらない）手を選ぶ
+        let top = null, topScore = -Infinity;
+        children.forEach((c, i) => {
+          const v = solver.evaluate(c.nx.cols, c.nx.r, turn);
+          if (v > topScore) { topScore = v; top = moves[i]; }
+        });
+        best = { piece: top.piece, x: top.x, kind: "lost" };
+      }
+    }
+
+    return {
+      turn, moves, win, cls, lWins, rWins, sg, best,
+      complete: moves.every((m) => m.exact) && cls !== null,
+      depth: depthDone,
+    };
+  }
+
   const LEVELS = {
     weak: { name: "よわい", short: "ほぼランダム" },
     normal: { name: "ふつう", short: "浅い読み・たまにミス" },
@@ -447,6 +634,7 @@
    * cache は Solver を盤面サイズ・モード・強さごとに保持する Map。
    *  { type: "move", state, level, opts }   → { move, ... } | null
    *  { type: "analyze", state, budget }     → { result: true|false|null, good: move[] }
+   *  { type: "hint", state, opts }          → analyzeHint の結果
    */
   function handleCpuRequest(msg, cache) {
     const st = msg.state;
@@ -474,13 +662,16 @@
       }
       return { result, good };
     }
+    if (msg.type === "hint") {
+      return analyzeHint(getSolver("exact"), st, msg.opts || {});
+    }
     throw new Error("unknown request: " + msg.type);
   }
 
   return {
     PIECES, MODES, LEVELS, other, piecesFor, colHeight,
-    landingRow, placeCols, findClearMask, compactCols, applyCols, legalMovesCols,
+    landingRow, placeCols, findClearMask, countLines, compactCols, applyCols, legalMovesCols,
     createGame, legalMoves, isLegal, previewCells, applyMove, winner,
-    Solver, quickScan, handleCpuRequest,
+    Solver, quickScan, handleCpuRequest, analyzeHint, outcomeClass,
   };
 });
