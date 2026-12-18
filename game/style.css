@@ -406,8 +406,21 @@ body.on-game { overflow: hidden; }
   background: repeating-linear-gradient(135deg, #3a3434 0 6px, #2f2b2b 6px 12px);
 }
 
-/* 落下・詰め */
-.cell.drop, .cell.settle { animation: fall var(--dur, 300ms) both; z-index: 1; }
+/* 落下・詰め
+ * マス自体は動かさず、空きマスの色のままその場に残す。動くブロックはマスに重ねた ::after で描く。
+ * （マスごと動かすと、元の位置に盤の地の色がのぞいて暗く見えるため） */
+.board .cell.drop, .board .cell.settle { background: var(--hole); box-shadow: none; z-index: 1; }
+.cell.drop::after, .cell.settle::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  box-shadow: inset 0 calc(var(--cell) * -.07) 0 var(--c-lo), inset 0 1px 0 var(--c-hi);
+  transform-origin: 50% 100%;
+  animation: fall var(--dur, 300ms) both;
+  pointer-events: none;
+}
+.cell.last.drop::after { box-shadow: inset 0 calc(var(--cell) * -.07) 0 var(--c-lo), inset 0 0 0 2px rgba(255, 255, 255, .55); }
 @keyframes fall {
   0% { transform: translateY(calc(var(--fall, 1) * -1 * var(--pitch))); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   80% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
